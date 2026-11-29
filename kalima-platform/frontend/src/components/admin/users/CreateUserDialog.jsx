@@ -104,11 +104,6 @@ export default function CreateUserDialog({ onSuccess }) {
             }
         }
 
-        if (data.type === 'Assistant') {
-            if (!data.lecturer_user_id || data.lecturer_user_id.length === 0) {
-                ctx.addIssue({ code: z.ZodIssueCode.custom, message: t('common:validation.required', 'Required'), path: ['lecturer_user_id'] });
-            }
-        }
 
         if (data.type === 'Student') {
             if (!data.level_id || data.level_id.length === 0) {
@@ -182,7 +177,9 @@ export default function CreateUserDialog({ onSuccess }) {
             payload.zone_id = parseInt(values.zone_id);
             payload.level_id = parseInt(values.level_id);
         } else if (values.type === 'Assistant') {
-            payload.lecturer_user_id = parseInt(values.lecturer_user_id);
+            // The lecturer is optional; exam assistants are linked to teachers afterwards.
+            if (values.lecturer_user_id) payload.lecturer_user_id = parseInt(values.lecturer_user_id);
+            else delete payload.lecturer_user_id;
         }
         
         if (values.type !== 'Teacher') {
