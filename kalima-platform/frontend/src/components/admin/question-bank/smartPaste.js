@@ -1,6 +1,7 @@
 // Splits a question copied from Word or a PDF into the question text and its
 // options. Options are lines that start with a marker such as "أ)", "ب-",
-// "a.", "B)", "1-", "(2)", "-" or "•"; when no line has a marker, the first
+// "a.", "B)", "1-", "(2)", "-" or "•" (a letter may carry a tatweel, as in
+// "هـ)"); when no line has a marker, the first
 // line is the question and every other line is an option, but only if one of
 // them is marked correct (otherwise the whole paste is the question, as in an
 // essay question). A trailing "*" or "(صح)" / "(correct)" on an option marks
@@ -10,7 +11,7 @@
 
 const ARABIC_LETTERS = 'أابجدهوزحطيكلمنسعفصقرشتثخذضظغ';
 const MARKER = new RegExp(
-    String.raw`^\s*(?:[(\[]?\s*(?:[${ARABIC_LETTERS}]|[a-zA-Z]|\d{1,2}|[٠-٩]{1,2})\s*[)\].\-:ـ–]|[-•●▪◦*–])\s*`,
+    String.raw`^\s*(?:[(\[]?\s*(?:[${ARABIC_LETTERS}]ـ?|[a-zA-Z]|\d{1,2}|[٠-٩]{1,2})\s*[)\].\-:ـ–]|[-•●▪◦*–])\s*`,
 );
 const CORRECT = /\s*(?:\*|\(\s*(?:صح|صحيح|الإجابة|correct|answer)\s*\)|✓|✔)\s*$/i;
 // "الشرح:" / "التوضيح:" / "Explanation:" before an explanation line is dropped.
