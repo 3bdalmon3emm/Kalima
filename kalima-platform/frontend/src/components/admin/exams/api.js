@@ -14,11 +14,27 @@ export async function exSend(method, path, body) {
     return res.data;
 }
 
+// The teacher an assistant of several teachers is working for now (empty =
+// all of them), kept in this browser.
+const PICKED_TEACHER_KEY = 'examPickedTeacher';
+export function pickedTeacher() {
+    try { return localStorage.getItem(PICKED_TEACHER_KEY) || ''; } catch { return ''; }
+}
+export function setPickedTeacher(id) {
+    try { if (id) localStorage.setItem(PICKED_TEACHER_KEY, String(id)); else localStorage.removeItem(PICKED_TEACHER_KEY); } catch { /* private mode */ }
+    window.dispatchEvent(new Event('exam-teacher-picked'));
+}
+const withTeacher = (params) => (pickedTeacher() ? { ...params, teacher_id: pickedTeacher() } : params);
+const withTeacherUrl = (path) => {
+    const id = pickedTeacher();
+    return id ? `${path}${path.includes('?') ? '&' : '?'}teacher_id=${id}` : path;
+};
+
 // The same helpers for the teacher's side (/api/v2/exam-teacher).
 export const teacherApi = {
-    url: (path) => `/exam-teacher${path}`,
-    get: async (path, params) => (await axios.get(`/exam-teacher${path}`, { params })).data.data,
-    send: async (method, path, body) => (await axios({ method, url: `/exam-teacher${path}`, data: body })).data,
+    url: (path) => withTeacherUrl(`/exam-teacher${path}`),
+    get: async (path, params) => (await axios.get(`/exam-teacher${path}`, { params: withTeacher(params) })).data.data,
+    send: async (method, path, body) => (await axios({ method, url: `/exam-teacher${path}`, params: withTeacher(), data: body })).data,
 };
 export const adminApi = { url: ex, get: exGet, send: exSend };
 

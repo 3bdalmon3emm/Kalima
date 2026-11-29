@@ -677,5 +677,9 @@
     "passed": "Passed",
     "failed": "Failed",
     "passLine": "Pass mark"
+  },
+  "assistantPicker": {
+    "label": "Working for:",
+    "all": "All teachers"
   }
 }

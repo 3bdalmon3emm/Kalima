@@ -23,7 +23,20 @@ router.use(authenticateToken, requireRole([role_enum.Teacher, role_enum.Assistan
 
 const ok = (data?: unknown, message?: string) => ({ success: true, ...(message && { message }), ...(data !== undefined && { data }) });
 
-const teachersOf = (req: Request) => teacherPortalService.teacherIdsFor(userId(req), (req as any).user?.roles ?? []);
+// ?teacher_id= narrows an assistant of several teachers to one of them; a
+// teacher they do not work for leaves nothing.
+const teachersOf = async (req: Request) => {
+  const ids = await teacherPortalService.teacherIdsFor(userId(req), (req as any).user?.roles ?? []);
+  const picked = Number(req.query.teacher_id);
+  if (!Number.isInteger(picked) || picked <= 0) return ids;
+  return ids.includes(picked) ? [picked] : [];
+};
+
+// The teachers this account works for (an assistant picks one of them).
+router.get("/teachers", handle(async (req, res) => {
+  const ids = await teacherPortalService.teacherIdsFor(userId(req), (req as any).user?.roles ?? []);
+  res.json(ok(await teacherPortalService.teacherCards(ids)));
+}));
 
 router.get("/exams", handle(async (req, res) => {
   res.json(ok(await teacherPortalService.myExams(await teachersOf(req))));

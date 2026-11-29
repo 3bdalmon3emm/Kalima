@@ -4,11 +4,22 @@ import { useTranslation } from 'react-i18next';
 import { Menu } from 'lucide-react';
 import TeacherSidebar from '../components/teacher/TeacherSidebar';
 import GlobalBackButton from '../components/GlobalBackButton';
+import AssistantTeacherPicker from '../components/exams/AssistantTeacherPicker';
+import useRole from '../hooks/useRole';
+import { pickedTeacher } from '../components/admin/exams/api';
 
 export default function TeacherLayout() {
     const { t } = useTranslation('teacher');
     const location = useLocation();
     const [isMobileOpen, setIsMobileOpen] = useState(false);
+    const { isTeacher, isAssistant } = useRole();
+    // An assistant's pages reload when they pick another teacher.
+    const [teacherKey, setTeacherKey] = useState(pickedTeacher());
+    useEffect(() => {
+        const onPick = () => setTeacherKey(pickedTeacher());
+        window.addEventListener('exam-teacher-picked', onPick);
+        return () => window.removeEventListener('exam-teacher-picked', onPick);
+    }, []);
 
     // Close sidebar on navigation on mobile
     useEffect(() => {
@@ -45,7 +56,8 @@ export default function TeacherLayout() {
                     <div className="mb-6">
                         <GlobalBackButton />
                     </div>
-                    <Outlet />
+                    {isAssistant && !isTeacher && <AssistantTeacherPicker />}
+                    <Outlet key={teacherKey || 'all'} />
                 </main>
             </div>
         </div>

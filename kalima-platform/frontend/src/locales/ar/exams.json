@@ -750,5 +750,9 @@
     "passed": "ناجح",
     "failed": "لم ينجح",
     "passLine": "درجة النجاح"
+  },
+  "assistantPicker": {
+    "label": "شغلك مع:",
+    "all": "كل المدرسين"
   }
 }
