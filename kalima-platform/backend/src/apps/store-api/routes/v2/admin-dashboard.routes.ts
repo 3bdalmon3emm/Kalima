@@ -34,6 +34,7 @@ router.get("/response-time", ...adminAnalyticsAuth, adminDashboardController.get
 router.get("/staff-report", ...employeePerformanceAuth, adminDashboardController.getStaffPerformanceReport);
 
 // User Stats (total users, by role, verified)
-router.get("/user-stats", ...adminAnalyticsAuth, adminDashboardController.getUserStats);
+// The counts over the users page: the Admin, the SubAdmin and the Moderator.
+router.get("/user-stats", ...adminAuth, adminDashboardController.getUserStats);
 
 export default router;
