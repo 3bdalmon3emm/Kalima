@@ -10,6 +10,7 @@ import { soundsService } from "./sounds.service";
 import { teacherLinksService } from "./teacherLinks.service";
 import { cancelledIn, rescore } from "./scoring";
 import { examNotify } from "./examNotify";
+import { remember } from "./shortCache";
 
 // A student's attempts at an exam, reached through a link. An attempt keeps
 // its own list of questions and a copy of their content from the moment it
@@ -24,6 +25,9 @@ type AttemptQuestion = { section_id: number; question_id: number; mark: number }
 const GRACE_MS = 30_000;
 const MAX_ESSAY_TEXT = 20_000;
 const MAX_FILES_PER_ANSWER = 10;
+// How long what all students read alike is kept (see shortCache).
+const SHARED_TTL_MS = 5_000;
+const MEDIA_TTL_MS = 60_000;
 
 const num = (d: unknown) => Number(d ?? 0);
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -43,11 +47,14 @@ class AttemptsService {
 
   // ---------- The link ----------
 
+  // Kept a few seconds (see shortCache): closing a link or unpublishing an
+  // exam reaches students starting right then within that time.
   private async openLink(code: string) {
-    const link = await this.db.ex_links.findUnique({
-      where: { code: code.trim().toUpperCase() },
+    const clean = code.trim().toUpperCase();
+    const link = await remember(`link:${clean}`, SHARED_TTL_MS, () => this.db.ex_links.findUnique({
+      where: { code: clean },
       include: { exam: { include: { folder: { select: { path: true } }, subjects: { select: { id: true, title: true } } } } },
-    });
+    }));
     if (!link) throw new NotFoundError("Exam link not found");
     return link;
   }
@@ -72,8 +79,10 @@ class AttemptsService {
     override: { ends_at: Date | null } | null = null,
   ) {
     const exam = link.exam;
-    if (link.closed_at || exam.archived_at || (await examFoldersService.isHidden(exam.folder.path))) return "closed";
-    if (!(await teacherLinksService.linkCovered(link))) return "closed";
+    if (link.closed_at || exam.archived_at) return "closed";
+    const reachable = await remember(`link-reachable:${link.id}`, SHARED_TTL_MS, async () =>
+      !(await examFoldersService.isHidden(exam.folder.path)) && (await teacherLinksService.linkCovered(link)));
+    if (!reachable) return "closed";
     if (!exam.published_at) return "not_published";
     if (now < link.starts_at) return "not_started";
     if (now > this.endFor(link, override)) return "ended";
@@ -89,15 +98,13 @@ class AttemptsService {
     const state = await this.linkState(link, new Date(), override);
 
     const [questions, attempts, teacher, student] = await Promise.all([
-      this.db.ex_exam_questions.findMany({ where: { exam_id: exam.id }, select: { mark: true } }),
+      remember(`exam-marks:${exam.id}`, SHARED_TTL_MS, () => this.db.ex_exam_questions.findMany({ where: { exam_id: exam.id }, select: { mark: true } })),
       this.db.ex_attempts.findMany({
         where: { link_id: link.id, student_user_id: studentId },
         orderBy: { attempt_no: "asc" },
         select: { id: true, attempt_no: true, status: true, started_at: true, submitted_at: true, score: true, total: true, redo_locked: true },
       }),
-      link.teacher_user_id
-        ? this.db.users.findUnique({ where: { id: link.teacher_user_id }, select: { id: true, name: true, profile_pic_url: true, cover_url: true } })
-        : null,
+      link.teacher_user_id ? this.teacherCard(link.teacher_user_id) : null,
       this.studentCard(studentId),
     ]);
 
@@ -158,6 +165,11 @@ class AttemptsService {
     return { available: percent < exam.redo_percent, left };
   }
 
+  private teacherCard(userId: number) {
+    return remember(`teacher-card:${userId}`, SHARED_TTL_MS, () =>
+      this.db.users.findUnique({ where: { id: userId }, select: { id: true, name: true, profile_pic_url: true, cover_url: true } }));
+  }
+
   private async studentCard(userId: number) {
     const user = await this.db.users.findUnique({
       where: { id: userId },
@@ -198,7 +210,10 @@ class AttemptsService {
     const isRedo = attempts.length > 0;
     const picked = await this.pickQuestions(exam, isRedo, attempts);
     if (!picked.length) throw new BadRequestError("This exam has no questions");
-    const content = await this.snapshot(exam.id, picked);
+    // Everyone gets the exam's questions, except a redo with new questions
+    // drawn for this student alone.
+    const shared = !(isRedo && exam.mode === "random" && exam.redo_new_questions);
+    const content = await this.snapshot(exam.id, picked, shared);
     const now = new Date();
     // The student's own end date and extra minutes count; extra minutes and
     // an extra attempt are used up by this attempt.
@@ -248,19 +263,15 @@ class AttemptsService {
       const { picks } = await examsService.drawQuestions(exam.id, seen);
       list = picks.map(({ section_id, question_id, mark, passage_id }) => ({ section_id, question_id, mark, passage_id }));
     } else {
-      const rows = await this.db.ex_exam_questions.findMany({
+      const rows = await remember(`exam-questions:${exam.id}`, SHARED_TTL_MS, () => this.db.ex_exam_questions.findMany({
         where: { exam_id: exam.id },
         orderBy: [{ sort_order: "asc" }, { id: "asc" }],
         include: { question: { select: { passage_id: true, archived_at: true } } },
-      });
+      }));
       list = rows.map((r) => ({ section_id: r.section_id, question_id: r.question_id, mark: num(r.mark), passage_id: r.question.passage_id }));
     }
 
-    const sections = await this.db.ex_sections.findMany({
-      where: { exam_id: exam.id },
-      orderBy: [{ sort_order: "asc" }, { id: "asc" }],
-      select: { id: true },
-    });
+    const sections = await this.sectionsOf(exam.id);
     const out: AttemptQuestion[] = [];
     for (const s of sections) {
       const inSection = groupPassages(list.filter((q) => q.section_id === s.id), (q) => q.passage_id);
@@ -278,15 +289,32 @@ class AttemptsService {
 
   // What the student sees, frozen at the start: no answer keys. Media are
   // kept as ids and turned into links on every load.
-  private async snapshot(examId: number, picked: AttemptQuestion[]) {
-    const rows = await questionsService.loadFull({ id: { in: picked.map((p) => p.question_id) } });
-    const passageIds = [...new Set(rows.map((q) => q.passage_id).filter((p): p is number => p !== null))];
-    const passages = passageIds.length ? await questionsService.loadFull({ id: { in: passageIds } }) : [];
-    const sections = await this.db.ex_sections.findMany({
+  private sectionsOf(examId: number) {
+    return remember(`exam-sections:${examId}`, SHARED_TTL_MS, () => this.db.ex_sections.findMany({
       where: { exam_id: examId },
       orderBy: [{ sort_order: "asc" }, { id: "asc" }],
       select: { id: true, name: true },
-    });
+    }));
+  }
+
+  // The bank content of these questions and their passages. Shared reads
+  // are kept a few seconds under the exact list of questions.
+  private loadContent(examId: number, questionIds: number[], shared: boolean) {
+    const read = async () => {
+      const rows = await questionsService.loadFull({ id: { in: questionIds } });
+      const passageIds = [...new Set(rows.map((q) => q.passage_id).filter((p): p is number => p !== null))];
+      const passages = passageIds.length ? await questionsService.loadFull({ id: { in: passageIds } }) : [];
+      return { rows, passages };
+    };
+    if (!shared) return read();
+    return remember(`exam-content:${examId}:${[...questionIds].sort((a, b) => a - b).join(",")}`, SHARED_TTL_MS, read);
+  }
+
+  private async snapshot(examId: number, picked: AttemptQuestion[], shared = false) {
+    const [{ rows, passages }, sections] = await Promise.all([
+      this.loadContent(examId, picked.map((p) => p.question_id), shared),
+      this.sectionsOf(examId),
+    ]);
     const byId = new Map(rows.map((q) => [q.id, q]));
 
     const questions: Record<number, any> = {};
@@ -362,14 +390,14 @@ class AttemptsService {
       for (const m of [...q.matching.left, ...q.matching.right]) ids.push(m.image_id, m.audio_id);
     }
     for (const p of Object.values<any>(content.passages)) ids.push(p.stem_image_id, p.stem_audio_id);
-    const media = await mediaService.resolve(ids);
+    // Signed media links last far longer than this cache keeps them.
+    const wanted = [...new Set(ids.filter((x): x is number => !!x))].sort((a, b) => a - b);
+    const media = await remember(`media:${wanted.join(",")}`, MEDIA_TTL_MS, () => mediaService.resolve(wanted));
     const m = (mid: number | null) => (mid ? media.get(mid) ?? null : null);
 
     const files = await this.db.ex_answer_files.findMany({ where: { attempt_id: id } });
     const fileUrls = new Map(await Promise.all(files.map(async (f) => [f.id, await mediaService.url(f.storage_key)] as const)));
-    const teacher = attempt.link.teacher_user_id
-      ? await this.db.users.findUnique({ where: { id: attempt.link.teacher_user_id }, select: { name: true } })
-      : null;
+    const teacher = attempt.link.teacher_user_id ? await this.teacherCard(attempt.link.teacher_user_id) : null;
 
     return {
       id: attempt.id,
@@ -418,13 +446,22 @@ class AttemptsService {
   // deadline comes back so an open page learns of extra minutes.
   async saveAnswers(id: number, studentId: number, token: string | null, raw: unknown) {
     const attempt = await this.runningAttempt(id, studentId, token);
-    const answers = await this.checkAnswers(attempt, raw);
-    await this.db.$transaction(answers.map((a) => this.db.ex_attempt_answers.upsert({
-      where: { attempt_id_question_id: { attempt_id: id, question_id: a.question_id } },
-      create: { attempt_id: id, question_id: a.question_id, answer: a.answer, flagged: a.flagged },
-      update: { answer: a.answer, flagged: a.flagged },
-    })));
-    return { saved: answers.length, deadline_at: attempt.deadline_at };
+    const saved = await this.writeAnswers(attempt, raw);
+    return { saved, deadline_at: attempt.deadline_at };
+  }
+
+  // The checked answers in one statement, so a crowd saving at once holds
+  // each database connection for one round trip. The same question twice in
+  // one batch keeps the last.
+  private async writeAnswers(attempt: { id: number; content: unknown }, raw: unknown) {
+    const answers = [...new Map((await this.checkAnswers(attempt, raw)).map((a) => [a.question_id, a])).values()];
+    if (!answers.length) return 0;
+    await this.db.$executeRaw`
+      INSERT INTO kalima.ex_attempt_answers (attempt_id, question_id, answer, flagged, updated_at)
+      SELECT ${attempt.id}, t.q, t.a::jsonb, t.f, now()
+      FROM unnest(${answers.map((a) => a.question_id)}::int[], ${answers.map((a) => JSON.stringify(a.answer))}::text[], ${answers.map((a) => a.flagged)}::boolean[]) AS t(q, a, f)
+      ON CONFLICT (attempt_id, question_id) DO UPDATE SET answer = EXCLUDED.answer, flagged = EXCLUDED.flagged, updated_at = now()`;
+    return answers.length;
   }
 
   // Keeps only what fits the question: options of that question, pairs of
@@ -483,7 +520,7 @@ class AttemptsService {
   async submit(id: number, studentId: number, token: string | null, auto = false, lastAnswers?: unknown) {
     const attempt = auto ? await this.ownAttempt(id, studentId) : await this.runningAttempt(id, studentId, token);
     if (attempt.status !== "in_progress") return this.result(id, studentId);
-    if (lastAnswers !== undefined) await this.saveAnswers(id, studentId, token, lastAnswers);
+    if (lastAnswers !== undefined) await this.writeAnswers(attempt, lastAnswers);
 
     const claimed = await this.db.ex_attempts.updateMany({
       where: { id, status: "in_progress" },
@@ -512,7 +549,7 @@ class AttemptsService {
     const keyById = new Map(keys.map((k) => [k.id, k]));
     const answerById = new Map(attempt.answers.map((a) => [a.question_id, a]));
 
-    const writes = [];
+    const marks = new Map<number, number | null>();
     for (const item of list) {
       const key = keyById.get(item.question_id);
       const saved = answerById.get(item.question_id);
@@ -525,13 +562,18 @@ class AttemptsService {
       } else if (key) {
         mark = round2(item.mark * this.fraction(key, answer));
       }
-      writes.push(this.db.ex_attempt_answers.upsert({
-        where: { attempt_id_question_id: { attempt_id: id, question_id: item.question_id } },
-        create: { attempt_id: id, question_id: item.question_id, answer: {}, mark, graded_at: mark === null ? null : new Date() },
-        update: { mark, graded_at: mark === null ? null : new Date() },
-      }));
+      marks.set(item.question_id, mark);
     }
-    await this.db.$transaction(writes);
+    // One statement for every mark. A mark a person saved meanwhile stays.
+    if (marks.size) {
+      const qids = [...marks.keys()];
+      await this.db.$executeRaw`
+        INSERT INTO kalima.ex_attempt_answers (attempt_id, question_id, answer, mark, graded_at, updated_at)
+        SELECT ${id}, t.q, '{}'::jsonb, t.m, CASE WHEN t.m IS NULL THEN NULL ELSE now() END, now()
+        FROM unnest(${qids}::int[], ${qids.map((q) => marks.get(q) ?? null)}::numeric[]) AS t(q, m)
+        ON CONFLICT (attempt_id, question_id) DO UPDATE SET mark = EXCLUDED.mark, graded_at = EXCLUDED.graded_at, updated_at = now()
+        WHERE kalima.ex_attempt_answers.graded_by IS NULL`;
+    }
     return rescore(id, this.db);
   }
 
