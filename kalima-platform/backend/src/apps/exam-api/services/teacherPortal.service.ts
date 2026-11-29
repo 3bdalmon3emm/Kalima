@@ -31,6 +31,12 @@ class TeacherPortalService {
     return [...ids];
   }
 
+  // Name and photo of each teacher, by name.
+  async teacherCards(ids: number[]) {
+    if (!ids.length) return [];
+    return this.db.users.findMany({ where: { id: { in: ids } }, select: { id: true, name: true, profile_pic_url: true }, orderBy: { name: "asc" } });
+  }
+
   // Every exam given to these teachers, with its link and counts.
   private async allExams(teacherIds: number[]) {
     if (!teacherIds.length) return [];

@@ -40,7 +40,8 @@ export function useRole() {
     // Any staff role opens the admin dashboard.
     const isStaff = isAdmin || isSubAdmin || isModerator;
     const isTeacher = storeRoles.includes("Teacher");
-    const isAssistant = storeRoles.includes("Assistant");
+    // Assistants are made on the academy portal only.
+    const isAssistant = storeRoles.includes("Assistant") || academyRoles.includes("Assistant");
     const isStudent = storeRoles.includes("Student") || academyRoles.includes("Student");
     const isParent = storeRoles.includes("Parent") || academyRoles.includes("Parent");
     const hasAdminAccess = isStaff;

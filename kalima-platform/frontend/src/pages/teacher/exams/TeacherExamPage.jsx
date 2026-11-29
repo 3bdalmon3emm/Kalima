@@ -13,7 +13,7 @@ import ExamPreview from '@/components/exams/ExamPreview';
 import LinkQrDialog from '@/components/exams/LinkQrDialog';
 import ReopenDialog from '@/components/exams/ReopenDialog';
 import { formatDate } from '@/components/admin/exams/FolderTeachersPanel';
-import { examLink, formatMark, teacherApi } from '@/components/admin/exams/api';
+import { examLink, formatMark, teacherApi, pickedTeacher } from '@/components/admin/exams/api';
 import { useExport } from '@/hooks/useExport';
 import Pager, { usePagedList } from '@/components/exams/Pager';
 import ResultsSummary from '@/components/exams/ResultsSummary';
@@ -56,7 +56,7 @@ export default function TeacherExamPage() {
         format: 'xlsx',
         lang: i18n.language === 'ar' ? 'ar' : 'en',
         serializedFilters: true,
-        filters: { exam_id: exam.id },
+        filters: { exam_id: exam.id, ...(pickedTeacher() && { teacher_id: pickedTeacher() }) },
     });
 
     return (
