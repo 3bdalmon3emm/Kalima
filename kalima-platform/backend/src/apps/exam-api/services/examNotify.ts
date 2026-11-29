@@ -43,6 +43,30 @@ const send = (users: number[], key: notification_key_enum, attemptId: number, ta
     .catch(log);
 };
 
+// Papers waiting for essay marks, per teacher and exam, until sent.
+const GRADING_WINDOW_MS = 2 * 60_000;
+const gradingBatches = new Map<string, { count: number }>();
+
+// "N new papers" in Arabic, the platform's language.
+function papersText(n: number) {
+  if (n === 1) return "ورقة واحدة جديدة";
+  if (n === 2) return "ورقتين جداد";
+  if (n <= 10) return `${n} ورقات جديدة`;
+  return `${n} ورقة جديدة`;
+}
+
+async function flushGrading(key: string, teacherId: number, examId: number) {
+  const batch = gradingBatches.get(key);
+  gradingBatches.delete(key);
+  if (!batch) return;
+  const exam = await prisma.ex_exams.findUnique({ where: { id: examId }, select: { name: true } });
+  await notificationService.sendToUsers(io, await teamOf(teacherId), NOTIFICATION_CATEGORY.CUSTOM, notification_key_enum.EXAM_ESSAY_TO_GRADE, {
+    targetLink: `/teacher/exams/${examId}?filter=ungraded`,
+    title: "أوراق مقالي محتاجة تصحيح",
+    body: `${papersText(batch.count)} في امتحان «${exam?.name ?? ""}»`,
+  });
+}
+
 export const examNotify = {
   // The result shows: to the student (unless they just saw it on submit) and
   // to their parents.
@@ -72,11 +96,21 @@ export const examNotify = {
     } catch (err) { log(err); }
   },
 
-  // A submitted attempt waits for essay marks: the teacher and assistants.
+  // A submitted attempt waits for essay marks: the teacher and assistants
+  // hear once per exam for the papers of the next two minutes, not once per
+  // paper (a big exam would bury them). The count lives in memory, so a
+  // restart inside the window drops that one notice; the papers still show
+  // as ungraded on the exam page.
   async essayToGrade(attemptId: number) {
     try {
       const a = await attemptInfo(attemptId);
-      if (a?.link.teacher_user_id) send(await teamOf(a.link.teacher_user_id), notification_key_enum.EXAM_ESSAY_TO_GRADE, a.id, `/teacher/exams/attempts/${a.id}`);
+      const teacherId = a?.link.teacher_user_id;
+      if (!a || !teacherId) return;
+      const key = `${teacherId}:${a.exam_id}`;
+      const batch = gradingBatches.get(key);
+      if (batch) { batch.count++; return; }
+      gradingBatches.set(key, { count: 1 });
+      setTimeout(() => { flushGrading(key, teacherId, a.exam_id).catch(log); }, GRADING_WINDOW_MS);
     } catch (err) { log(err); }
   },
 

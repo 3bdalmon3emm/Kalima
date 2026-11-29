@@ -41,7 +41,8 @@ export default function TeacherExamPage() {
     const load = () => teacherApi.get(`/exams/${id}`).then(setData).catch((err) => showError(err, t('errors.load')));
     useEffect(() => { setData(null); load(); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
     // Who to show: everyone, graded or not yet, passed or failed.
-    const [filter, setFilter] = useState('all');
+    // The "papers to grade" notification opens the page on ?filter=ungraded.
+    const [filter, setFilter] = useState(() => (['graded', 'ungraded', 'passed', 'failed'].includes(params.get('filter')) ? params.get('filter') : 'all'));
     const list = usePagedList(({ q, page }) => teacherApi.get(`/exams/${id}/students`, { q, page, ...(filter !== 'all' && { filter }) }), [id, filter], (err) => showError(err, t('errors.load')));
     const students = list.data?.items || [];
     const search = list.term;
