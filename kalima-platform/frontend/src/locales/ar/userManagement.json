@@ -202,7 +202,7 @@
     "parentPhone": "هاتف ولي الأمر",
     "faction": "الفئة",
     "assistantFields": "بيانات المساعد",
-    "lecturerId": "معرف المحاضر",
+    "lecturerId": "معرف المحاضر (اختياري)",
     "selectType": "اختر النوع",
     "namePlaceholder": "جون دو",
     "selectGender": "اختر الجنس",

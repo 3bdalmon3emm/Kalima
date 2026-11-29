@@ -753,16 +753,15 @@ class UserManagementService {
 
     const email = this.normalizeEmail(input.email);
 
-    // Verify both email uniqueness and lecturer existence concurrently
+    // Verify email and phone uniqueness, and the lecturer when one is given
+    const lecturerId = input.lecturer_user_id;
     const [, , lecturer] = await Promise.all([
       this.ensureEmailNotExists(email),
       this.ensurePhoneNotExists(input.phone),
-      this.db.lecturers.findUnique({
-        where: { user_id: input.lecturer_user_id },
-      }),
+      lecturerId ? this.db.lecturers.findUnique({ where: { user_id: lecturerId } }) : null,
     ]);
 
-    if (!lecturer) {
+    if (lecturerId && !lecturer) {
       throw new NotFoundError("Lecturer not found");
     }
 
@@ -787,11 +786,13 @@ class UserManagementService {
               provider_email: email,
             },
           },
-          assistants: {
-            create: {
-              lecturer_user_id: input.lecturer_user_id,
+          ...(lecturerId && {
+            assistants: {
+              create: {
+                lecturer_user_id: lecturerId,
+              },
             },
-          },
+          }),
           user_roles: {
             create: {
               portal: portal_enum.academy,
@@ -1601,7 +1602,7 @@ class UserManagementService {
 
   private ensureCreatorCanCreateAssistant(
     creator: CreatorContext,
-    lecturerUserId: number,
+    lecturerUserId: number | undefined,
   ): void {
     const isAdminOrSubAdmin = this.hasRole(
       creator,
@@ -1611,6 +1612,7 @@ class UserManagementService {
     );
     const isLecturerCreatingOwn =
       this.hasRole(creator, role_enum.Lecturer) &&
+      lecturerUserId !== undefined &&
       creator.userId === lecturerUserId;
 
     if (!isAdminOrSubAdmin && !isLecturerCreatingOwn) {

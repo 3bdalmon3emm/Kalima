@@ -92,10 +92,12 @@ export class CreateAssistantDto {
   @IsNotEmpty()
   gender: gender_enum;
 
+  // Optional: an assistant may belong to a lecturer, or only be linked to
+  // teachers later (exam assistants).
   @IsInt()
   @IsPositive()
-  @IsNotEmpty()
-  lecturer_user_id: number;
+  @IsOptional()
+  lecturer_user_id?: number;
 }
 
 export class CreateTeacherDto extends CreateAdminDto {
