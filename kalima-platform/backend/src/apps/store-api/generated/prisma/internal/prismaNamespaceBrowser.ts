@@ -1547,6 +1547,7 @@ export const Qb_question_optionsScalarFieldEnum = {
   label: 'label',
   is_correct: 'is_correct',
   explanation_text: 'explanation_text',
+  explanation_audio_id: 'explanation_audio_id',
   removed_at: 'removed_at'
 } as const
 

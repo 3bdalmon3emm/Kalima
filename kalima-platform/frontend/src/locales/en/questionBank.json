@@ -25,7 +25,15 @@
     "addImage": "Add image",
     "addAudio": "Add audio",
     "remove": "Remove",
-    "uploadError": "Could not upload the file"
+    "uploadError": "Could not upload the file",
+    "record": "Record audio",
+    "stop": "Stop recording",
+    "use": "Save recording",
+    "retake": "Record again",
+    "upload": "Upload audio file",
+    "micError": "Could not reach the microphone. Allow the browser to use it.",
+    "unsupported": "This browser cannot record audio.",
+    "discard": "Delete recording"
   },
   "font": {
     "font": "Font",
@@ -105,7 +113,7 @@
     "modelAnswerHint": "Text or an image; students see it after grading.",
     "explanation": "Explanation",
     "explanationHint": "Students see it after the exam ends.",
-    "perOptionHint": "Write each option's explanation under it in the options section.",
+    "perOptionHint": "Write each option's explanation, or record it, under it in the options section.",
     "optionLabel": "Label",
     "optionLabelHint": "Shown to students instead of the numbering. Only for numbered shapes in the question image.",
     "essayExplanationHint": "The explanation is the model answer; students see it with their result."

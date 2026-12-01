@@ -199,7 +199,10 @@ class MediaService {
         ] },
         select: { stem_image_id: true, stem_audio_id: true, explanation_image_id: true, model_answer_image_id: true },
       }),
-      this.db.qb_question_options.findMany({ where: { image_id: { in: wanted } }, select: { image_id: true } }),
+      this.db.qb_question_options.findMany({
+        where: { OR: [{ image_id: { in: wanted } }, { explanation_audio_id: { in: wanted } }] },
+        select: { image_id: true, explanation_audio_id: true },
+      }),
       this.db.qb_matching_items.findMany({
         where: { OR: [{ image_id: { in: wanted } }, { audio_id: { in: wanted } }] },
         select: { image_id: true, audio_id: true },
@@ -207,7 +210,7 @@ class MediaService {
     ]);
     [
       ...questions.flatMap((q) => [q.stem_image_id, q.stem_audio_id, q.explanation_image_id, q.model_answer_image_id]),
-      ...options.map((o) => o.image_id),
+      ...options.flatMap((o) => [o.image_id, o.explanation_audio_id]),
       ...items.flatMap((i) => [i.image_id, i.audio_id]),
     ].forEach((id) => id && stillUsed.add(id));
 

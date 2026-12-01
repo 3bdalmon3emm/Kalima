@@ -17,6 +17,7 @@ export interface OptionInput {
   label: string | null;
   is_correct: boolean;
   explanation_text: string | null;
+  explanation_audio_id: number | null;
 }
 
 export interface MatchingItemInput {
@@ -106,6 +107,7 @@ export function parseQuestionInput(body: any): QuestionInput {
       label: text(o?.label),
       is_correct: o?.is_correct === true,
       explanation_text: text(o?.explanation_text),
+      explanation_audio_id: id(o?.explanation_audio_id),
     }));
     const correct = input.options.filter((o) => o.is_correct).length;
     if (type === "true_false") {
@@ -168,11 +170,11 @@ export function parseQuestionInput(body: any): QuestionInput {
   if (input.explanation_mode === "image" && !input.explanation_image_id) errors.push("Upload the explanation image");
   if (input.explanation_mode === "per_option") {
     if (!input.options.length) errors.push("Per-option explanation is only for questions with options");
-    else if (input.options.some((o) => !o.explanation_text)) errors.push("Write an explanation for every option");
+    else if (input.options.some((o) => !o.explanation_text && !o.explanation_audio_id)) errors.push("Write or record an explanation for every option");
   }
   if (input.explanation_mode !== "combined_text") input.explanation_text = null;
   if (input.explanation_mode !== "image") input.explanation_image_id = null;
-  if (input.explanation_mode !== "per_option") input.options.forEach((o) => (o.explanation_text = null));
+  if (input.explanation_mode !== "per_option") input.options.forEach((o) => { o.explanation_text = null; o.explanation_audio_id = null; });
 
   if (errors.length) throw new ValidationError(errors);
   return input;

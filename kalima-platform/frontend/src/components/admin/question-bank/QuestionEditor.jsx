@@ -175,13 +175,15 @@ function OptionsEditor({ value, set, bankId }) {
                         </div>
                     )}
                     {explanation_mode === 'per_option' && (
-                        <div className="ps-12">
+                        <div className="ps-12 space-y-2">
                             <MathInput
                                 rows={2}
                                 value={o.explanation_text}
                                 onChange={(explanation_text) => update(o.key, { explanation_text })}
                                 placeholder={t('editor.optionExplanation')}
                             />
+                            {/* Spoken explanation: recorded here or uploaded. */}
+                            <MediaField compact recordable kind="audio" bankId={bankId} value={o.explanation_audio} onChange={(explanation_audio) => update(o.key, { explanation_audio })} />
                         </div>
                     )}
                 </div>
@@ -334,18 +336,8 @@ export default function QuestionEditor({ value, onChange, bankId, categories = [
         <div className="space-y-4">
             {/* Basics */}
             <Section title={t('editor.basics')}>
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    {!isPassage && (
-                        <div className="space-y-1">
-                            <Label>{t('editor.difficulty')} *</Label>
-                            <Select value={value.difficulty || ''} onValueChange={(difficulty) => set({ difficulty })}>
-                                <SelectTrigger><SelectValue placeholder={t('editor.pickDifficulty')} /></SelectTrigger>
-                                <SelectContent>
-                                    {DIFFICULTIES.map((d) => <SelectItem key={d} value={d}>{t(`difficulty.${d}`)}</SelectItem>)}
-                                </SelectContent>
-                            </Select>
-                        </div>
-                    )}
+                {/* Category, subcategory and reference above; font and difficulty below. */}
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {!isPassage && (
                         <div className="space-y-1">
                             <Label>{t('editor.category')}</Label>
@@ -387,6 +379,17 @@ export default function QuestionEditor({ value, onChange, bankId, categories = [
                         />
                     </div>
                     <FontFields value={value} set={set} locked={fontLocked} />
+                    {!isPassage && (
+                        <div className="space-y-1">
+                            <Label>{t('editor.difficulty')} *</Label>
+                            <Select value={value.difficulty || ''} onValueChange={(difficulty) => set({ difficulty })}>
+                                <SelectTrigger><SelectValue placeholder={t('editor.pickDifficulty')} /></SelectTrigger>
+                                <SelectContent>
+                                    {DIFFICULTIES.map((d) => <SelectItem key={d} value={d}>{t(`difficulty.${d}`)}</SelectItem>)}
+                                </SelectContent>
+                            </Select>
+                        </div>
+                    )}
                 </div>
             </Section>
 

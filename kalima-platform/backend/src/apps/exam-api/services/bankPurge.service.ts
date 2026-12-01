@@ -59,13 +59,13 @@ class BankPurgeService {
       where: { id: { in: unique } },
       select: {
         stem_image_id: true, stem_audio_id: true, explanation_image_id: true, model_answer_image_id: true,
-        options: { select: { image_id: true } },
+        options: { select: { image_id: true, explanation_audio_id: true } },
         matching_items: { select: { image_id: true, audio_id: true } },
       },
     }) : [];
     const mediaIds = rows.flatMap((q) => [
       q.stem_image_id, q.stem_audio_id, q.explanation_image_id, q.model_answer_image_id,
-      ...q.options.map((o) => o.image_id),
+      ...q.options.flatMap((o) => [o.image_id, o.explanation_audio_id]),
       ...q.matching_items.flatMap((i) => [i.image_id, i.audio_id]),
     ]).filter((id): id is number => !!id);
 

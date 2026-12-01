@@ -763,7 +763,7 @@ class AttemptsService {
           stem_text: q.stem_text, stem_image: q.stem_image, stem_audio: q.stem_audio,
           explanation_mode: key(q.explanation_mode), explanation_text: key(q.explanation_text), explanation_image: key(q.explanation_image),
           model_answer_text: key(q.model_answer_text), model_answer_image: key(q.model_answer_image),
-          options: q.options.map((o) => ({ id: o.id, text: o.text, image: o.image, label: o.label, is_correct: key(o.is_correct), explanation_text: key(o.explanation_text) })),
+          options: q.options.map((o) => ({ id: o.id, text: o.text, image: o.image, label: o.label, is_correct: key(o.is_correct), explanation_text: key(o.explanation_text), explanation_audio: key(o.explanation_audio) })),
           matching_items: q.matching_items.map((mi) => ({ id: mi.id, side: mi.side, text: mi.text, image: mi.image, audio: mi.audio, match_item_id: key(mi.match_item_id) })),
         },
       };

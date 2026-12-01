@@ -6,7 +6,7 @@ export const newKey = () => `new-${Date.now()}-${++counter}`;
 const media = (obj, id) => (obj ? obj : id ? { id, url: null } : null);
 
 export function emptyOption(text = '') {
-    return { id: null, key: newKey(), text, image: null, label: '', is_correct: false, explanation_text: '' };
+    return { id: null, key: newKey(), text, image: null, label: '', is_correct: false, explanation_text: '', explanation_audio: null };
 }
 
 export function trueFalseOptions(t) {
@@ -102,6 +102,7 @@ export function fromApi(q) {
             label: o.label || '',
             is_correct: o.is_correct,
             explanation_text: o.explanation_text || '',
+            explanation_audio: media(o.explanation_audio, o.explanation_audio_id),
         })),
         matching_items: (q.matching_items || []).map((m) => ({
             id: m.id,
@@ -137,6 +138,7 @@ export function toApi(state, passageId) {
             label: o.label,
             is_correct: o.is_correct,
             explanation_text: o.explanation_text,
+            explanation_audio_id: o.explanation_audio?.id ?? null,
         })),
         matching_items: state.matching_items.map((m) => ({
             id: m.id,

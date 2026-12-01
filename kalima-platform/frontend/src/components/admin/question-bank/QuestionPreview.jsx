@@ -78,6 +78,7 @@ export default function QuestionPreview({ q }) {
                                 {details && o.explanation_text && (
                                     <p className="text-xs text-muted-foreground"><MathText text={o.explanation_text} /></p>
                                 )}
+                                {details && <Media audio={o.explanation_audio} />}
                             </div>
                         </li>
                     ))}

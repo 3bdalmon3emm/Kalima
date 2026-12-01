@@ -123,7 +123,7 @@ class QuestionsService {
   async presentFlat(all: FullQuestion[]) {
     const media = await mediaService.resolve(all.flatMap((q) => [
       q.stem_image_id, q.stem_audio_id, q.explanation_image_id, q.model_answer_image_id,
-      ...q.options.map((o) => o.image_id),
+      ...q.options.flatMap((o) => [o.image_id, o.explanation_audio_id]),
       ...q.matching_items.flatMap((m) => [m.image_id, m.audio_id]),
     ]));
     const m = (id: number | null) => (id ? media.get(id) ?? null : null);
@@ -133,7 +133,7 @@ class QuestionsService {
       stem_audio: m(q.stem_audio_id),
       explanation_image: m(q.explanation_image_id),
       model_answer_image: m(q.model_answer_image_id),
-      options: q.options.map((o) => ({ ...o, image: m(o.image_id) })),
+      options: q.options.map((o) => ({ ...o, image: m(o.image_id), explanation_audio: m(o.explanation_audio_id) })),
       matching_items: q.matching_items.map((i) => ({ ...i, image: m(i.image_id), audio: m(i.audio_id) })),
     });
     return all.map(shape);
@@ -166,6 +166,7 @@ class QuestionsService {
     ], "image");
     await mediaService.assertExists([
       input.stem_audio_id, ...input.matching_items.map((i) => i.audio_id),
+      ...input.options.map((o) => o.explanation_audio_id),
     ], "audio");
   }
 
@@ -273,6 +274,7 @@ class QuestionsService {
         label: o.label,
         is_correct: o.is_correct,
         explanation_text: o.explanation_text,
+        explanation_audio_id: o.explanation_audio_id,
       };
       if (o.id && known.has(o.id)) {
         kept.add(o.id);

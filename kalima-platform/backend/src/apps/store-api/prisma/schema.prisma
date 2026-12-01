@@ -1945,6 +1945,7 @@ model qb_media {
   question_explanation_imgs  qb_questions[]        @relation("QbQuestionExplanationImage")
   question_model_answer_imgs qb_questions[]        @relation("QbQuestionModelAnswerImage")
   option_images              qb_question_options[] @relation("QbOptionImage")
+  option_explanation_audios  qb_question_options[] @relation("QbOptionExplanationAudio")
   matching_images            qb_matching_items[]   @relation("QbMatchingImage")
   matching_audios            qb_matching_items[]   @relation("QbMatchingAudio")
 }
@@ -2079,10 +2080,13 @@ model qb_question_options {
   label            String?   @db.VarChar(20)
   is_correct       Boolean   @default(false)
   explanation_text String?
+  // A recorded or uploaded explanation, beside or instead of the text.
+  explanation_audio_id Int?
   removed_at       DateTime? @db.Timestamptz(6)
 
-  question qb_questions @relation(fields: [question_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  image    qb_media?    @relation("QbOptionImage", fields: [image_id], references: [id], onUpdate: NoAction)
+  question          qb_questions @relation(fields: [question_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  image             qb_media?    @relation("QbOptionImage", fields: [image_id], references: [id], onUpdate: NoAction)
+  explanation_audio qb_media?    @relation("QbOptionExplanationAudio", fields: [explanation_audio_id], references: [id], onUpdate: NoAction)
 
   @@index([question_id, sort_order], map: "ix_qb_question_options_question")
 }

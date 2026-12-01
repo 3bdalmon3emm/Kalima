@@ -253,6 +253,7 @@ export type qb_mediaWhereInput = {
   question_explanation_imgs?: Prisma.Qb_questionsListRelationFilter
   question_model_answer_imgs?: Prisma.Qb_questionsListRelationFilter
   option_images?: Prisma.Qb_question_optionsListRelationFilter
+  option_explanation_audios?: Prisma.Qb_question_optionsListRelationFilter
   matching_images?: Prisma.Qb_matching_itemsListRelationFilter
   matching_audios?: Prisma.Qb_matching_itemsListRelationFilter
 }
@@ -271,6 +272,7 @@ export type qb_mediaOrderByWithRelationInput = {
   question_explanation_imgs?: Prisma.qb_questionsOrderByRelationAggregateInput
   question_model_answer_imgs?: Prisma.qb_questionsOrderByRelationAggregateInput
   option_images?: Prisma.qb_question_optionsOrderByRelationAggregateInput
+  option_explanation_audios?: Prisma.qb_question_optionsOrderByRelationAggregateInput
   matching_images?: Prisma.qb_matching_itemsOrderByRelationAggregateInput
   matching_audios?: Prisma.qb_matching_itemsOrderByRelationAggregateInput
 }
@@ -292,6 +294,7 @@ export type qb_mediaWhereUniqueInput = Prisma.AtLeast<{
   question_explanation_imgs?: Prisma.Qb_questionsListRelationFilter
   question_model_answer_imgs?: Prisma.Qb_questionsListRelationFilter
   option_images?: Prisma.Qb_question_optionsListRelationFilter
+  option_explanation_audios?: Prisma.Qb_question_optionsListRelationFilter
   matching_images?: Prisma.Qb_matching_itemsListRelationFilter
   matching_audios?: Prisma.Qb_matching_itemsListRelationFilter
 }, "id" | "storage_key">
@@ -339,6 +342,7 @@ export type qb_mediaCreateInput = {
   question_explanation_imgs?: Prisma.qb_questionsCreateNestedManyWithoutExplanation_imageInput
   question_model_answer_imgs?: Prisma.qb_questionsCreateNestedManyWithoutModel_answer_imageInput
   option_images?: Prisma.qb_question_optionsCreateNestedManyWithoutImageInput
+  option_explanation_audios?: Prisma.qb_question_optionsCreateNestedManyWithoutExplanation_audioInput
   matching_images?: Prisma.qb_matching_itemsCreateNestedManyWithoutImageInput
   matching_audios?: Prisma.qb_matching_itemsCreateNestedManyWithoutAudioInput
 }
@@ -357,6 +361,7 @@ export type qb_mediaUncheckedCreateInput = {
   question_explanation_imgs?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutExplanation_imageInput
   question_model_answer_imgs?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutModel_answer_imageInput
   option_images?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutImageInput
+  option_explanation_audios?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutExplanation_audioInput
   matching_images?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutImageInput
   matching_audios?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutAudioInput
 }
@@ -374,6 +379,7 @@ export type qb_mediaUpdateInput = {
   question_explanation_imgs?: Prisma.qb_questionsUpdateManyWithoutExplanation_imageNestedInput
   question_model_answer_imgs?: Prisma.qb_questionsUpdateManyWithoutModel_answer_imageNestedInput
   option_images?: Prisma.qb_question_optionsUpdateManyWithoutImageNestedInput
+  option_explanation_audios?: Prisma.qb_question_optionsUpdateManyWithoutExplanation_audioNestedInput
   matching_images?: Prisma.qb_matching_itemsUpdateManyWithoutImageNestedInput
   matching_audios?: Prisma.qb_matching_itemsUpdateManyWithoutAudioNestedInput
 }
@@ -392,6 +398,7 @@ export type qb_mediaUncheckedUpdateInput = {
   question_explanation_imgs?: Prisma.qb_questionsUncheckedUpdateManyWithoutExplanation_imageNestedInput
   question_model_answer_imgs?: Prisma.qb_questionsUncheckedUpdateManyWithoutModel_answer_imageNestedInput
   option_images?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutImageNestedInput
+  option_explanation_audios?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutExplanation_audioNestedInput
   matching_images?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutImageNestedInput
   matching_audios?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutAudioNestedInput
 }
@@ -548,6 +555,12 @@ export type qb_mediaCreateNestedOneWithoutOption_imagesInput = {
   connect?: Prisma.qb_mediaWhereUniqueInput
 }
 
+export type qb_mediaCreateNestedOneWithoutOption_explanation_audiosInput = {
+  create?: Prisma.XOR<Prisma.qb_mediaCreateWithoutOption_explanation_audiosInput, Prisma.qb_mediaUncheckedCreateWithoutOption_explanation_audiosInput>
+  connectOrCreate?: Prisma.qb_mediaCreateOrConnectWithoutOption_explanation_audiosInput
+  connect?: Prisma.qb_mediaWhereUniqueInput
+}
+
 export type qb_mediaUpdateOneWithoutOption_imagesNestedInput = {
   create?: Prisma.XOR<Prisma.qb_mediaCreateWithoutOption_imagesInput, Prisma.qb_mediaUncheckedCreateWithoutOption_imagesInput>
   connectOrCreate?: Prisma.qb_mediaCreateOrConnectWithoutOption_imagesInput
@@ -556,6 +569,16 @@ export type qb_mediaUpdateOneWithoutOption_imagesNestedInput = {
   delete?: Prisma.qb_mediaWhereInput | boolean
   connect?: Prisma.qb_mediaWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.qb_mediaUpdateToOneWithWhereWithoutOption_imagesInput, Prisma.qb_mediaUpdateWithoutOption_imagesInput>, Prisma.qb_mediaUncheckedUpdateWithoutOption_imagesInput>
+}
+
+export type qb_mediaUpdateOneWithoutOption_explanation_audiosNestedInput = {
+  create?: Prisma.XOR<Prisma.qb_mediaCreateWithoutOption_explanation_audiosInput, Prisma.qb_mediaUncheckedCreateWithoutOption_explanation_audiosInput>
+  connectOrCreate?: Prisma.qb_mediaCreateOrConnectWithoutOption_explanation_audiosInput
+  upsert?: Prisma.qb_mediaUpsertWithoutOption_explanation_audiosInput
+  disconnect?: Prisma.qb_mediaWhereInput | boolean
+  delete?: Prisma.qb_mediaWhereInput | boolean
+  connect?: Prisma.qb_mediaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.qb_mediaUpdateToOneWithWhereWithoutOption_explanation_audiosInput, Prisma.qb_mediaUpdateWithoutOption_explanation_audiosInput>, Prisma.qb_mediaUncheckedUpdateWithoutOption_explanation_audiosInput>
 }
 
 export type qb_mediaCreateNestedOneWithoutMatching_imagesInput = {
@@ -602,6 +625,7 @@ export type qb_mediaCreateWithoutQuestion_stem_imagesInput = {
   question_explanation_imgs?: Prisma.qb_questionsCreateNestedManyWithoutExplanation_imageInput
   question_model_answer_imgs?: Prisma.qb_questionsCreateNestedManyWithoutModel_answer_imageInput
   option_images?: Prisma.qb_question_optionsCreateNestedManyWithoutImageInput
+  option_explanation_audios?: Prisma.qb_question_optionsCreateNestedManyWithoutExplanation_audioInput
   matching_images?: Prisma.qb_matching_itemsCreateNestedManyWithoutImageInput
   matching_audios?: Prisma.qb_matching_itemsCreateNestedManyWithoutAudioInput
 }
@@ -619,6 +643,7 @@ export type qb_mediaUncheckedCreateWithoutQuestion_stem_imagesInput = {
   question_explanation_imgs?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutExplanation_imageInput
   question_model_answer_imgs?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutModel_answer_imageInput
   option_images?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutImageInput
+  option_explanation_audios?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutExplanation_audioInput
   matching_images?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutImageInput
   matching_audios?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutAudioInput
 }
@@ -640,6 +665,7 @@ export type qb_mediaCreateWithoutQuestion_stem_audiosInput = {
   question_explanation_imgs?: Prisma.qb_questionsCreateNestedManyWithoutExplanation_imageInput
   question_model_answer_imgs?: Prisma.qb_questionsCreateNestedManyWithoutModel_answer_imageInput
   option_images?: Prisma.qb_question_optionsCreateNestedManyWithoutImageInput
+  option_explanation_audios?: Prisma.qb_question_optionsCreateNestedManyWithoutExplanation_audioInput
   matching_images?: Prisma.qb_matching_itemsCreateNestedManyWithoutImageInput
   matching_audios?: Prisma.qb_matching_itemsCreateNestedManyWithoutAudioInput
 }
@@ -657,6 +683,7 @@ export type qb_mediaUncheckedCreateWithoutQuestion_stem_audiosInput = {
   question_explanation_imgs?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutExplanation_imageInput
   question_model_answer_imgs?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutModel_answer_imageInput
   option_images?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutImageInput
+  option_explanation_audios?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutExplanation_audioInput
   matching_images?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutImageInput
   matching_audios?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutAudioInput
 }
@@ -678,6 +705,7 @@ export type qb_mediaCreateWithoutQuestion_explanation_imgsInput = {
   question_stem_audios?: Prisma.qb_questionsCreateNestedManyWithoutStem_audioInput
   question_model_answer_imgs?: Prisma.qb_questionsCreateNestedManyWithoutModel_answer_imageInput
   option_images?: Prisma.qb_question_optionsCreateNestedManyWithoutImageInput
+  option_explanation_audios?: Prisma.qb_question_optionsCreateNestedManyWithoutExplanation_audioInput
   matching_images?: Prisma.qb_matching_itemsCreateNestedManyWithoutImageInput
   matching_audios?: Prisma.qb_matching_itemsCreateNestedManyWithoutAudioInput
 }
@@ -695,6 +723,7 @@ export type qb_mediaUncheckedCreateWithoutQuestion_explanation_imgsInput = {
   question_stem_audios?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutStem_audioInput
   question_model_answer_imgs?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutModel_answer_imageInput
   option_images?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutImageInput
+  option_explanation_audios?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutExplanation_audioInput
   matching_images?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutImageInput
   matching_audios?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutAudioInput
 }
@@ -716,6 +745,7 @@ export type qb_mediaCreateWithoutQuestion_model_answer_imgsInput = {
   question_stem_audios?: Prisma.qb_questionsCreateNestedManyWithoutStem_audioInput
   question_explanation_imgs?: Prisma.qb_questionsCreateNestedManyWithoutExplanation_imageInput
   option_images?: Prisma.qb_question_optionsCreateNestedManyWithoutImageInput
+  option_explanation_audios?: Prisma.qb_question_optionsCreateNestedManyWithoutExplanation_audioInput
   matching_images?: Prisma.qb_matching_itemsCreateNestedManyWithoutImageInput
   matching_audios?: Prisma.qb_matching_itemsCreateNestedManyWithoutAudioInput
 }
@@ -733,6 +763,7 @@ export type qb_mediaUncheckedCreateWithoutQuestion_model_answer_imgsInput = {
   question_stem_audios?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutStem_audioInput
   question_explanation_imgs?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutExplanation_imageInput
   option_images?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutImageInput
+  option_explanation_audios?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutExplanation_audioInput
   matching_images?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutImageInput
   matching_audios?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutAudioInput
 }
@@ -765,6 +796,7 @@ export type qb_mediaUpdateWithoutQuestion_stem_imagesInput = {
   question_explanation_imgs?: Prisma.qb_questionsUpdateManyWithoutExplanation_imageNestedInput
   question_model_answer_imgs?: Prisma.qb_questionsUpdateManyWithoutModel_answer_imageNestedInput
   option_images?: Prisma.qb_question_optionsUpdateManyWithoutImageNestedInput
+  option_explanation_audios?: Prisma.qb_question_optionsUpdateManyWithoutExplanation_audioNestedInput
   matching_images?: Prisma.qb_matching_itemsUpdateManyWithoutImageNestedInput
   matching_audios?: Prisma.qb_matching_itemsUpdateManyWithoutAudioNestedInput
 }
@@ -782,6 +814,7 @@ export type qb_mediaUncheckedUpdateWithoutQuestion_stem_imagesInput = {
   question_explanation_imgs?: Prisma.qb_questionsUncheckedUpdateManyWithoutExplanation_imageNestedInput
   question_model_answer_imgs?: Prisma.qb_questionsUncheckedUpdateManyWithoutModel_answer_imageNestedInput
   option_images?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutImageNestedInput
+  option_explanation_audios?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutExplanation_audioNestedInput
   matching_images?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutImageNestedInput
   matching_audios?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutAudioNestedInput
 }
@@ -809,6 +842,7 @@ export type qb_mediaUpdateWithoutQuestion_stem_audiosInput = {
   question_explanation_imgs?: Prisma.qb_questionsUpdateManyWithoutExplanation_imageNestedInput
   question_model_answer_imgs?: Prisma.qb_questionsUpdateManyWithoutModel_answer_imageNestedInput
   option_images?: Prisma.qb_question_optionsUpdateManyWithoutImageNestedInput
+  option_explanation_audios?: Prisma.qb_question_optionsUpdateManyWithoutExplanation_audioNestedInput
   matching_images?: Prisma.qb_matching_itemsUpdateManyWithoutImageNestedInput
   matching_audios?: Prisma.qb_matching_itemsUpdateManyWithoutAudioNestedInput
 }
@@ -826,6 +860,7 @@ export type qb_mediaUncheckedUpdateWithoutQuestion_stem_audiosInput = {
   question_explanation_imgs?: Prisma.qb_questionsUncheckedUpdateManyWithoutExplanation_imageNestedInput
   question_model_answer_imgs?: Prisma.qb_questionsUncheckedUpdateManyWithoutModel_answer_imageNestedInput
   option_images?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutImageNestedInput
+  option_explanation_audios?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutExplanation_audioNestedInput
   matching_images?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutImageNestedInput
   matching_audios?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutAudioNestedInput
 }
@@ -853,6 +888,7 @@ export type qb_mediaUpdateWithoutQuestion_explanation_imgsInput = {
   question_stem_audios?: Prisma.qb_questionsUpdateManyWithoutStem_audioNestedInput
   question_model_answer_imgs?: Prisma.qb_questionsUpdateManyWithoutModel_answer_imageNestedInput
   option_images?: Prisma.qb_question_optionsUpdateManyWithoutImageNestedInput
+  option_explanation_audios?: Prisma.qb_question_optionsUpdateManyWithoutExplanation_audioNestedInput
   matching_images?: Prisma.qb_matching_itemsUpdateManyWithoutImageNestedInput
   matching_audios?: Prisma.qb_matching_itemsUpdateManyWithoutAudioNestedInput
 }
@@ -870,6 +906,7 @@ export type qb_mediaUncheckedUpdateWithoutQuestion_explanation_imgsInput = {
   question_stem_audios?: Prisma.qb_questionsUncheckedUpdateManyWithoutStem_audioNestedInput
   question_model_answer_imgs?: Prisma.qb_questionsUncheckedUpdateManyWithoutModel_answer_imageNestedInput
   option_images?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutImageNestedInput
+  option_explanation_audios?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutExplanation_audioNestedInput
   matching_images?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutImageNestedInput
   matching_audios?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutAudioNestedInput
 }
@@ -897,6 +934,7 @@ export type qb_mediaUpdateWithoutQuestion_model_answer_imgsInput = {
   question_stem_audios?: Prisma.qb_questionsUpdateManyWithoutStem_audioNestedInput
   question_explanation_imgs?: Prisma.qb_questionsUpdateManyWithoutExplanation_imageNestedInput
   option_images?: Prisma.qb_question_optionsUpdateManyWithoutImageNestedInput
+  option_explanation_audios?: Prisma.qb_question_optionsUpdateManyWithoutExplanation_audioNestedInput
   matching_images?: Prisma.qb_matching_itemsUpdateManyWithoutImageNestedInput
   matching_audios?: Prisma.qb_matching_itemsUpdateManyWithoutAudioNestedInput
 }
@@ -914,6 +952,7 @@ export type qb_mediaUncheckedUpdateWithoutQuestion_model_answer_imgsInput = {
   question_stem_audios?: Prisma.qb_questionsUncheckedUpdateManyWithoutStem_audioNestedInput
   question_explanation_imgs?: Prisma.qb_questionsUncheckedUpdateManyWithoutExplanation_imageNestedInput
   option_images?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutImageNestedInput
+  option_explanation_audios?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutExplanation_audioNestedInput
   matching_images?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutImageNestedInput
   matching_audios?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutAudioNestedInput
 }
@@ -930,6 +969,7 @@ export type qb_mediaCreateWithoutOption_imagesInput = {
   question_stem_audios?: Prisma.qb_questionsCreateNestedManyWithoutStem_audioInput
   question_explanation_imgs?: Prisma.qb_questionsCreateNestedManyWithoutExplanation_imageInput
   question_model_answer_imgs?: Prisma.qb_questionsCreateNestedManyWithoutModel_answer_imageInput
+  option_explanation_audios?: Prisma.qb_question_optionsCreateNestedManyWithoutExplanation_audioInput
   matching_images?: Prisma.qb_matching_itemsCreateNestedManyWithoutImageInput
   matching_audios?: Prisma.qb_matching_itemsCreateNestedManyWithoutAudioInput
 }
@@ -947,6 +987,7 @@ export type qb_mediaUncheckedCreateWithoutOption_imagesInput = {
   question_stem_audios?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutStem_audioInput
   question_explanation_imgs?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutExplanation_imageInput
   question_model_answer_imgs?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutModel_answer_imageInput
+  option_explanation_audios?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutExplanation_audioInput
   matching_images?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutImageInput
   matching_audios?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutAudioInput
 }
@@ -954,6 +995,46 @@ export type qb_mediaUncheckedCreateWithoutOption_imagesInput = {
 export type qb_mediaCreateOrConnectWithoutOption_imagesInput = {
   where: Prisma.qb_mediaWhereUniqueInput
   create: Prisma.XOR<Prisma.qb_mediaCreateWithoutOption_imagesInput, Prisma.qb_mediaUncheckedCreateWithoutOption_imagesInput>
+}
+
+export type qb_mediaCreateWithoutOption_explanation_audiosInput = {
+  storage_key: string
+  kind: string
+  mime_type: string
+  size_bytes: number
+  original_filename?: string | null
+  created_by?: number | null
+  created_at?: Date | string
+  question_stem_images?: Prisma.qb_questionsCreateNestedManyWithoutStem_imageInput
+  question_stem_audios?: Prisma.qb_questionsCreateNestedManyWithoutStem_audioInput
+  question_explanation_imgs?: Prisma.qb_questionsCreateNestedManyWithoutExplanation_imageInput
+  question_model_answer_imgs?: Prisma.qb_questionsCreateNestedManyWithoutModel_answer_imageInput
+  option_images?: Prisma.qb_question_optionsCreateNestedManyWithoutImageInput
+  matching_images?: Prisma.qb_matching_itemsCreateNestedManyWithoutImageInput
+  matching_audios?: Prisma.qb_matching_itemsCreateNestedManyWithoutAudioInput
+}
+
+export type qb_mediaUncheckedCreateWithoutOption_explanation_audiosInput = {
+  id?: number
+  storage_key: string
+  kind: string
+  mime_type: string
+  size_bytes: number
+  original_filename?: string | null
+  created_by?: number | null
+  created_at?: Date | string
+  question_stem_images?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutStem_imageInput
+  question_stem_audios?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutStem_audioInput
+  question_explanation_imgs?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutExplanation_imageInput
+  question_model_answer_imgs?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutModel_answer_imageInput
+  option_images?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutImageInput
+  matching_images?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutImageInput
+  matching_audios?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutAudioInput
+}
+
+export type qb_mediaCreateOrConnectWithoutOption_explanation_audiosInput = {
+  where: Prisma.qb_mediaWhereUniqueInput
+  create: Prisma.XOR<Prisma.qb_mediaCreateWithoutOption_explanation_audiosInput, Prisma.qb_mediaUncheckedCreateWithoutOption_explanation_audiosInput>
 }
 
 export type qb_mediaUpsertWithoutOption_imagesInput = {
@@ -979,6 +1060,7 @@ export type qb_mediaUpdateWithoutOption_imagesInput = {
   question_stem_audios?: Prisma.qb_questionsUpdateManyWithoutStem_audioNestedInput
   question_explanation_imgs?: Prisma.qb_questionsUpdateManyWithoutExplanation_imageNestedInput
   question_model_answer_imgs?: Prisma.qb_questionsUpdateManyWithoutModel_answer_imageNestedInput
+  option_explanation_audios?: Prisma.qb_question_optionsUpdateManyWithoutExplanation_audioNestedInput
   matching_images?: Prisma.qb_matching_itemsUpdateManyWithoutImageNestedInput
   matching_audios?: Prisma.qb_matching_itemsUpdateManyWithoutAudioNestedInput
 }
@@ -996,6 +1078,53 @@ export type qb_mediaUncheckedUpdateWithoutOption_imagesInput = {
   question_stem_audios?: Prisma.qb_questionsUncheckedUpdateManyWithoutStem_audioNestedInput
   question_explanation_imgs?: Prisma.qb_questionsUncheckedUpdateManyWithoutExplanation_imageNestedInput
   question_model_answer_imgs?: Prisma.qb_questionsUncheckedUpdateManyWithoutModel_answer_imageNestedInput
+  option_explanation_audios?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutExplanation_audioNestedInput
+  matching_images?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutImageNestedInput
+  matching_audios?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutAudioNestedInput
+}
+
+export type qb_mediaUpsertWithoutOption_explanation_audiosInput = {
+  update: Prisma.XOR<Prisma.qb_mediaUpdateWithoutOption_explanation_audiosInput, Prisma.qb_mediaUncheckedUpdateWithoutOption_explanation_audiosInput>
+  create: Prisma.XOR<Prisma.qb_mediaCreateWithoutOption_explanation_audiosInput, Prisma.qb_mediaUncheckedCreateWithoutOption_explanation_audiosInput>
+  where?: Prisma.qb_mediaWhereInput
+}
+
+export type qb_mediaUpdateToOneWithWhereWithoutOption_explanation_audiosInput = {
+  where?: Prisma.qb_mediaWhereInput
+  data: Prisma.XOR<Prisma.qb_mediaUpdateWithoutOption_explanation_audiosInput, Prisma.qb_mediaUncheckedUpdateWithoutOption_explanation_audiosInput>
+}
+
+export type qb_mediaUpdateWithoutOption_explanation_audiosInput = {
+  storage_key?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  mime_type?: Prisma.StringFieldUpdateOperationsInput | string
+  size_bytes?: Prisma.IntFieldUpdateOperationsInput | number
+  original_filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  question_stem_images?: Prisma.qb_questionsUpdateManyWithoutStem_imageNestedInput
+  question_stem_audios?: Prisma.qb_questionsUpdateManyWithoutStem_audioNestedInput
+  question_explanation_imgs?: Prisma.qb_questionsUpdateManyWithoutExplanation_imageNestedInput
+  question_model_answer_imgs?: Prisma.qb_questionsUpdateManyWithoutModel_answer_imageNestedInput
+  option_images?: Prisma.qb_question_optionsUpdateManyWithoutImageNestedInput
+  matching_images?: Prisma.qb_matching_itemsUpdateManyWithoutImageNestedInput
+  matching_audios?: Prisma.qb_matching_itemsUpdateManyWithoutAudioNestedInput
+}
+
+export type qb_mediaUncheckedUpdateWithoutOption_explanation_audiosInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  storage_key?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  mime_type?: Prisma.StringFieldUpdateOperationsInput | string
+  size_bytes?: Prisma.IntFieldUpdateOperationsInput | number
+  original_filename?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  question_stem_images?: Prisma.qb_questionsUncheckedUpdateManyWithoutStem_imageNestedInput
+  question_stem_audios?: Prisma.qb_questionsUncheckedUpdateManyWithoutStem_audioNestedInput
+  question_explanation_imgs?: Prisma.qb_questionsUncheckedUpdateManyWithoutExplanation_imageNestedInput
+  question_model_answer_imgs?: Prisma.qb_questionsUncheckedUpdateManyWithoutModel_answer_imageNestedInput
+  option_images?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutImageNestedInput
   matching_images?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutImageNestedInput
   matching_audios?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutAudioNestedInput
 }
@@ -1013,6 +1142,7 @@ export type qb_mediaCreateWithoutMatching_imagesInput = {
   question_explanation_imgs?: Prisma.qb_questionsCreateNestedManyWithoutExplanation_imageInput
   question_model_answer_imgs?: Prisma.qb_questionsCreateNestedManyWithoutModel_answer_imageInput
   option_images?: Prisma.qb_question_optionsCreateNestedManyWithoutImageInput
+  option_explanation_audios?: Prisma.qb_question_optionsCreateNestedManyWithoutExplanation_audioInput
   matching_audios?: Prisma.qb_matching_itemsCreateNestedManyWithoutAudioInput
 }
 
@@ -1030,6 +1160,7 @@ export type qb_mediaUncheckedCreateWithoutMatching_imagesInput = {
   question_explanation_imgs?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutExplanation_imageInput
   question_model_answer_imgs?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutModel_answer_imageInput
   option_images?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutImageInput
+  option_explanation_audios?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutExplanation_audioInput
   matching_audios?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutAudioInput
 }
 
@@ -1051,6 +1182,7 @@ export type qb_mediaCreateWithoutMatching_audiosInput = {
   question_explanation_imgs?: Prisma.qb_questionsCreateNestedManyWithoutExplanation_imageInput
   question_model_answer_imgs?: Prisma.qb_questionsCreateNestedManyWithoutModel_answer_imageInput
   option_images?: Prisma.qb_question_optionsCreateNestedManyWithoutImageInput
+  option_explanation_audios?: Prisma.qb_question_optionsCreateNestedManyWithoutExplanation_audioInput
   matching_images?: Prisma.qb_matching_itemsCreateNestedManyWithoutImageInput
 }
 
@@ -1068,6 +1200,7 @@ export type qb_mediaUncheckedCreateWithoutMatching_audiosInput = {
   question_explanation_imgs?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutExplanation_imageInput
   question_model_answer_imgs?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutModel_answer_imageInput
   option_images?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutImageInput
+  option_explanation_audios?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutExplanation_audioInput
   matching_images?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutImageInput
 }
 
@@ -1100,6 +1233,7 @@ export type qb_mediaUpdateWithoutMatching_imagesInput = {
   question_explanation_imgs?: Prisma.qb_questionsUpdateManyWithoutExplanation_imageNestedInput
   question_model_answer_imgs?: Prisma.qb_questionsUpdateManyWithoutModel_answer_imageNestedInput
   option_images?: Prisma.qb_question_optionsUpdateManyWithoutImageNestedInput
+  option_explanation_audios?: Prisma.qb_question_optionsUpdateManyWithoutExplanation_audioNestedInput
   matching_audios?: Prisma.qb_matching_itemsUpdateManyWithoutAudioNestedInput
 }
 
@@ -1117,6 +1251,7 @@ export type qb_mediaUncheckedUpdateWithoutMatching_imagesInput = {
   question_explanation_imgs?: Prisma.qb_questionsUncheckedUpdateManyWithoutExplanation_imageNestedInput
   question_model_answer_imgs?: Prisma.qb_questionsUncheckedUpdateManyWithoutModel_answer_imageNestedInput
   option_images?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutImageNestedInput
+  option_explanation_audios?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutExplanation_audioNestedInput
   matching_audios?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutAudioNestedInput
 }
 
@@ -1144,6 +1279,7 @@ export type qb_mediaUpdateWithoutMatching_audiosInput = {
   question_explanation_imgs?: Prisma.qb_questionsUpdateManyWithoutExplanation_imageNestedInput
   question_model_answer_imgs?: Prisma.qb_questionsUpdateManyWithoutModel_answer_imageNestedInput
   option_images?: Prisma.qb_question_optionsUpdateManyWithoutImageNestedInput
+  option_explanation_audios?: Prisma.qb_question_optionsUpdateManyWithoutExplanation_audioNestedInput
   matching_images?: Prisma.qb_matching_itemsUpdateManyWithoutImageNestedInput
 }
 
@@ -1161,6 +1297,7 @@ export type qb_mediaUncheckedUpdateWithoutMatching_audiosInput = {
   question_explanation_imgs?: Prisma.qb_questionsUncheckedUpdateManyWithoutExplanation_imageNestedInput
   question_model_answer_imgs?: Prisma.qb_questionsUncheckedUpdateManyWithoutModel_answer_imageNestedInput
   option_images?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutImageNestedInput
+  option_explanation_audios?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutExplanation_audioNestedInput
   matching_images?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutImageNestedInput
 }
 
@@ -1175,6 +1312,7 @@ export type Qb_mediaCountOutputType = {
   question_explanation_imgs: number
   question_model_answer_imgs: number
   option_images: number
+  option_explanation_audios: number
   matching_images: number
   matching_audios: number
 }
@@ -1185,6 +1323,7 @@ export type Qb_mediaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   question_explanation_imgs?: boolean | Qb_mediaCountOutputTypeCountQuestion_explanation_imgsArgs
   question_model_answer_imgs?: boolean | Qb_mediaCountOutputTypeCountQuestion_model_answer_imgsArgs
   option_images?: boolean | Qb_mediaCountOutputTypeCountOption_imagesArgs
+  option_explanation_audios?: boolean | Qb_mediaCountOutputTypeCountOption_explanation_audiosArgs
   matching_images?: boolean | Qb_mediaCountOutputTypeCountMatching_imagesArgs
   matching_audios?: boolean | Qb_mediaCountOutputTypeCountMatching_audiosArgs
 }
@@ -1237,6 +1376,13 @@ export type Qb_mediaCountOutputTypeCountOption_imagesArgs<ExtArgs extends runtim
 /**
  * Qb_mediaCountOutputType without action
  */
+export type Qb_mediaCountOutputTypeCountOption_explanation_audiosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.qb_question_optionsWhereInput
+}
+
+/**
+ * Qb_mediaCountOutputType without action
+ */
 export type Qb_mediaCountOutputTypeCountMatching_imagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.qb_matching_itemsWhereInput
 }
@@ -1263,6 +1409,7 @@ export type qb_mediaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   question_explanation_imgs?: boolean | Prisma.qb_media$question_explanation_imgsArgs<ExtArgs>
   question_model_answer_imgs?: boolean | Prisma.qb_media$question_model_answer_imgsArgs<ExtArgs>
   option_images?: boolean | Prisma.qb_media$option_imagesArgs<ExtArgs>
+  option_explanation_audios?: boolean | Prisma.qb_media$option_explanation_audiosArgs<ExtArgs>
   matching_images?: boolean | Prisma.qb_media$matching_imagesArgs<ExtArgs>
   matching_audios?: boolean | Prisma.qb_media$matching_audiosArgs<ExtArgs>
   _count?: boolean | Prisma.Qb_mediaCountOutputTypeDefaultArgs<ExtArgs>
@@ -1308,6 +1455,7 @@ export type qb_mediaInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   question_explanation_imgs?: boolean | Prisma.qb_media$question_explanation_imgsArgs<ExtArgs>
   question_model_answer_imgs?: boolean | Prisma.qb_media$question_model_answer_imgsArgs<ExtArgs>
   option_images?: boolean | Prisma.qb_media$option_imagesArgs<ExtArgs>
+  option_explanation_audios?: boolean | Prisma.qb_media$option_explanation_audiosArgs<ExtArgs>
   matching_images?: boolean | Prisma.qb_media$matching_imagesArgs<ExtArgs>
   matching_audios?: boolean | Prisma.qb_media$matching_audiosArgs<ExtArgs>
   _count?: boolean | Prisma.Qb_mediaCountOutputTypeDefaultArgs<ExtArgs>
@@ -1323,6 +1471,7 @@ export type $qb_mediaPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     question_explanation_imgs: Prisma.$qb_questionsPayload<ExtArgs>[]
     question_model_answer_imgs: Prisma.$qb_questionsPayload<ExtArgs>[]
     option_images: Prisma.$qb_question_optionsPayload<ExtArgs>[]
+    option_explanation_audios: Prisma.$qb_question_optionsPayload<ExtArgs>[]
     matching_images: Prisma.$qb_matching_itemsPayload<ExtArgs>[]
     matching_audios: Prisma.$qb_matching_itemsPayload<ExtArgs>[]
   }
@@ -1734,6 +1883,7 @@ export interface Prisma__qb_mediaClient<T, Null = never, ExtArgs extends runtime
   question_explanation_imgs<T extends Prisma.qb_media$question_explanation_imgsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_media$question_explanation_imgsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$qb_questionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   question_model_answer_imgs<T extends Prisma.qb_media$question_model_answer_imgsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_media$question_model_answer_imgsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$qb_questionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   option_images<T extends Prisma.qb_media$option_imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_media$option_imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$qb_question_optionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  option_explanation_audios<T extends Prisma.qb_media$option_explanation_audiosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_media$option_explanation_audiosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$qb_question_optionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   matching_images<T extends Prisma.qb_media$matching_imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_media$matching_imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$qb_matching_itemsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   matching_audios<T extends Prisma.qb_media$matching_audiosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_media$matching_audiosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$qb_matching_itemsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -2269,6 +2419,30 @@ export type qb_media$question_model_answer_imgsArgs<ExtArgs extends runtime.Type
  * qb_media.option_images
  */
 export type qb_media$option_imagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the qb_question_options
+   */
+  select?: Prisma.qb_question_optionsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the qb_question_options
+   */
+  omit?: Prisma.qb_question_optionsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.qb_question_optionsInclude<ExtArgs> | null
+  where?: Prisma.qb_question_optionsWhereInput
+  orderBy?: Prisma.qb_question_optionsOrderByWithRelationInput | Prisma.qb_question_optionsOrderByWithRelationInput[]
+  cursor?: Prisma.qb_question_optionsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Qb_question_optionsScalarFieldEnum | Prisma.Qb_question_optionsScalarFieldEnum[]
+}
+
+/**
+ * qb_media.option_explanation_audios
+ */
+export type qb_media$option_explanation_audiosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the qb_question_options
    */

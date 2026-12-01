@@ -31,6 +31,7 @@ export type Qb_question_optionsAvgAggregateOutputType = {
   question_id: number | null
   sort_order: number | null
   image_id: number | null
+  explanation_audio_id: number | null
 }
 
 export type Qb_question_optionsSumAggregateOutputType = {
@@ -38,6 +39,7 @@ export type Qb_question_optionsSumAggregateOutputType = {
   question_id: number | null
   sort_order: number | null
   image_id: number | null
+  explanation_audio_id: number | null
 }
 
 export type Qb_question_optionsMinAggregateOutputType = {
@@ -49,6 +51,7 @@ export type Qb_question_optionsMinAggregateOutputType = {
   label: string | null
   is_correct: boolean | null
   explanation_text: string | null
+  explanation_audio_id: number | null
   removed_at: Date | null
 }
 
@@ -61,6 +64,7 @@ export type Qb_question_optionsMaxAggregateOutputType = {
   label: string | null
   is_correct: boolean | null
   explanation_text: string | null
+  explanation_audio_id: number | null
   removed_at: Date | null
 }
 
@@ -73,6 +77,7 @@ export type Qb_question_optionsCountAggregateOutputType = {
   label: number
   is_correct: number
   explanation_text: number
+  explanation_audio_id: number
   removed_at: number
   _all: number
 }
@@ -83,6 +88,7 @@ export type Qb_question_optionsAvgAggregateInputType = {
   question_id?: true
   sort_order?: true
   image_id?: true
+  explanation_audio_id?: true
 }
 
 export type Qb_question_optionsSumAggregateInputType = {
@@ -90,6 +96,7 @@ export type Qb_question_optionsSumAggregateInputType = {
   question_id?: true
   sort_order?: true
   image_id?: true
+  explanation_audio_id?: true
 }
 
 export type Qb_question_optionsMinAggregateInputType = {
@@ -101,6 +108,7 @@ export type Qb_question_optionsMinAggregateInputType = {
   label?: true
   is_correct?: true
   explanation_text?: true
+  explanation_audio_id?: true
   removed_at?: true
 }
 
@@ -113,6 +121,7 @@ export type Qb_question_optionsMaxAggregateInputType = {
   label?: true
   is_correct?: true
   explanation_text?: true
+  explanation_audio_id?: true
   removed_at?: true
 }
 
@@ -125,6 +134,7 @@ export type Qb_question_optionsCountAggregateInputType = {
   label?: true
   is_correct?: true
   explanation_text?: true
+  explanation_audio_id?: true
   removed_at?: true
   _all?: true
 }
@@ -224,6 +234,7 @@ export type Qb_question_optionsGroupByOutputType = {
   label: string | null
   is_correct: boolean
   explanation_text: string | null
+  explanation_audio_id: number | null
   removed_at: Date | null
   _count: Qb_question_optionsCountAggregateOutputType | null
   _avg: Qb_question_optionsAvgAggregateOutputType | null
@@ -259,9 +270,11 @@ export type qb_question_optionsWhereInput = {
   label?: Prisma.StringNullableFilter<"qb_question_options"> | string | null
   is_correct?: Prisma.BoolFilter<"qb_question_options"> | boolean
   explanation_text?: Prisma.StringNullableFilter<"qb_question_options"> | string | null
+  explanation_audio_id?: Prisma.IntNullableFilter<"qb_question_options"> | number | null
   removed_at?: Prisma.DateTimeNullableFilter<"qb_question_options"> | Date | string | null
   question?: Prisma.XOR<Prisma.Qb_questionsScalarRelationFilter, Prisma.qb_questionsWhereInput>
   image?: Prisma.XOR<Prisma.Qb_mediaNullableScalarRelationFilter, Prisma.qb_mediaWhereInput> | null
+  explanation_audio?: Prisma.XOR<Prisma.Qb_mediaNullableScalarRelationFilter, Prisma.qb_mediaWhereInput> | null
 }
 
 export type qb_question_optionsOrderByWithRelationInput = {
@@ -273,9 +286,11 @@ export type qb_question_optionsOrderByWithRelationInput = {
   label?: Prisma.SortOrderInput | Prisma.SortOrder
   is_correct?: Prisma.SortOrder
   explanation_text?: Prisma.SortOrderInput | Prisma.SortOrder
+  explanation_audio_id?: Prisma.SortOrderInput | Prisma.SortOrder
   removed_at?: Prisma.SortOrderInput | Prisma.SortOrder
   question?: Prisma.qb_questionsOrderByWithRelationInput
   image?: Prisma.qb_mediaOrderByWithRelationInput
+  explanation_audio?: Prisma.qb_mediaOrderByWithRelationInput
 }
 
 export type qb_question_optionsWhereUniqueInput = Prisma.AtLeast<{
@@ -290,9 +305,11 @@ export type qb_question_optionsWhereUniqueInput = Prisma.AtLeast<{
   label?: Prisma.StringNullableFilter<"qb_question_options"> | string | null
   is_correct?: Prisma.BoolFilter<"qb_question_options"> | boolean
   explanation_text?: Prisma.StringNullableFilter<"qb_question_options"> | string | null
+  explanation_audio_id?: Prisma.IntNullableFilter<"qb_question_options"> | number | null
   removed_at?: Prisma.DateTimeNullableFilter<"qb_question_options"> | Date | string | null
   question?: Prisma.XOR<Prisma.Qb_questionsScalarRelationFilter, Prisma.qb_questionsWhereInput>
   image?: Prisma.XOR<Prisma.Qb_mediaNullableScalarRelationFilter, Prisma.qb_mediaWhereInput> | null
+  explanation_audio?: Prisma.XOR<Prisma.Qb_mediaNullableScalarRelationFilter, Prisma.qb_mediaWhereInput> | null
 }, "id">
 
 export type qb_question_optionsOrderByWithAggregationInput = {
@@ -304,6 +321,7 @@ export type qb_question_optionsOrderByWithAggregationInput = {
   label?: Prisma.SortOrderInput | Prisma.SortOrder
   is_correct?: Prisma.SortOrder
   explanation_text?: Prisma.SortOrderInput | Prisma.SortOrder
+  explanation_audio_id?: Prisma.SortOrderInput | Prisma.SortOrder
   removed_at?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.qb_question_optionsCountOrderByAggregateInput
   _avg?: Prisma.qb_question_optionsAvgOrderByAggregateInput
@@ -324,6 +342,7 @@ export type qb_question_optionsScalarWhereWithAggregatesInput = {
   label?: Prisma.StringNullableWithAggregatesFilter<"qb_question_options"> | string | null
   is_correct?: Prisma.BoolWithAggregatesFilter<"qb_question_options"> | boolean
   explanation_text?: Prisma.StringNullableWithAggregatesFilter<"qb_question_options"> | string | null
+  explanation_audio_id?: Prisma.IntNullableWithAggregatesFilter<"qb_question_options"> | number | null
   removed_at?: Prisma.DateTimeNullableWithAggregatesFilter<"qb_question_options"> | Date | string | null
 }
 
@@ -336,6 +355,7 @@ export type qb_question_optionsCreateInput = {
   removed_at?: Date | string | null
   question: Prisma.qb_questionsCreateNestedOneWithoutOptionsInput
   image?: Prisma.qb_mediaCreateNestedOneWithoutOption_imagesInput
+  explanation_audio?: Prisma.qb_mediaCreateNestedOneWithoutOption_explanation_audiosInput
 }
 
 export type qb_question_optionsUncheckedCreateInput = {
@@ -347,6 +367,7 @@ export type qb_question_optionsUncheckedCreateInput = {
   label?: string | null
   is_correct?: boolean
   explanation_text?: string | null
+  explanation_audio_id?: number | null
   removed_at?: Date | string | null
 }
 
@@ -359,6 +380,7 @@ export type qb_question_optionsUpdateInput = {
   removed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   question?: Prisma.qb_questionsUpdateOneRequiredWithoutOptionsNestedInput
   image?: Prisma.qb_mediaUpdateOneWithoutOption_imagesNestedInput
+  explanation_audio?: Prisma.qb_mediaUpdateOneWithoutOption_explanation_audiosNestedInput
 }
 
 export type qb_question_optionsUncheckedUpdateInput = {
@@ -370,6 +392,7 @@ export type qb_question_optionsUncheckedUpdateInput = {
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
   explanation_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  explanation_audio_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   removed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -382,6 +405,7 @@ export type qb_question_optionsCreateManyInput = {
   label?: string | null
   is_correct?: boolean
   explanation_text?: string | null
+  explanation_audio_id?: number | null
   removed_at?: Date | string | null
 }
 
@@ -403,6 +427,7 @@ export type qb_question_optionsUncheckedUpdateManyInput = {
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
   explanation_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  explanation_audio_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   removed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -425,6 +450,7 @@ export type qb_question_optionsCountOrderByAggregateInput = {
   label?: Prisma.SortOrder
   is_correct?: Prisma.SortOrder
   explanation_text?: Prisma.SortOrder
+  explanation_audio_id?: Prisma.SortOrder
   removed_at?: Prisma.SortOrder
 }
 
@@ -433,6 +459,7 @@ export type qb_question_optionsAvgOrderByAggregateInput = {
   question_id?: Prisma.SortOrder
   sort_order?: Prisma.SortOrder
   image_id?: Prisma.SortOrder
+  explanation_audio_id?: Prisma.SortOrder
 }
 
 export type qb_question_optionsMaxOrderByAggregateInput = {
@@ -444,6 +471,7 @@ export type qb_question_optionsMaxOrderByAggregateInput = {
   label?: Prisma.SortOrder
   is_correct?: Prisma.SortOrder
   explanation_text?: Prisma.SortOrder
+  explanation_audio_id?: Prisma.SortOrder
   removed_at?: Prisma.SortOrder
 }
 
@@ -456,6 +484,7 @@ export type qb_question_optionsMinOrderByAggregateInput = {
   label?: Prisma.SortOrder
   is_correct?: Prisma.SortOrder
   explanation_text?: Prisma.SortOrder
+  explanation_audio_id?: Prisma.SortOrder
   removed_at?: Prisma.SortOrder
 }
 
@@ -464,6 +493,7 @@ export type qb_question_optionsSumOrderByAggregateInput = {
   question_id?: Prisma.SortOrder
   sort_order?: Prisma.SortOrder
   image_id?: Prisma.SortOrder
+  explanation_audio_id?: Prisma.SortOrder
 }
 
 export type qb_question_optionsCreateNestedManyWithoutImageInput = {
@@ -473,10 +503,24 @@ export type qb_question_optionsCreateNestedManyWithoutImageInput = {
   connect?: Prisma.qb_question_optionsWhereUniqueInput | Prisma.qb_question_optionsWhereUniqueInput[]
 }
 
+export type qb_question_optionsCreateNestedManyWithoutExplanation_audioInput = {
+  create?: Prisma.XOR<Prisma.qb_question_optionsCreateWithoutExplanation_audioInput, Prisma.qb_question_optionsUncheckedCreateWithoutExplanation_audioInput> | Prisma.qb_question_optionsCreateWithoutExplanation_audioInput[] | Prisma.qb_question_optionsUncheckedCreateWithoutExplanation_audioInput[]
+  connectOrCreate?: Prisma.qb_question_optionsCreateOrConnectWithoutExplanation_audioInput | Prisma.qb_question_optionsCreateOrConnectWithoutExplanation_audioInput[]
+  createMany?: Prisma.qb_question_optionsCreateManyExplanation_audioInputEnvelope
+  connect?: Prisma.qb_question_optionsWhereUniqueInput | Prisma.qb_question_optionsWhereUniqueInput[]
+}
+
 export type qb_question_optionsUncheckedCreateNestedManyWithoutImageInput = {
   create?: Prisma.XOR<Prisma.qb_question_optionsCreateWithoutImageInput, Prisma.qb_question_optionsUncheckedCreateWithoutImageInput> | Prisma.qb_question_optionsCreateWithoutImageInput[] | Prisma.qb_question_optionsUncheckedCreateWithoutImageInput[]
   connectOrCreate?: Prisma.qb_question_optionsCreateOrConnectWithoutImageInput | Prisma.qb_question_optionsCreateOrConnectWithoutImageInput[]
   createMany?: Prisma.qb_question_optionsCreateManyImageInputEnvelope
+  connect?: Prisma.qb_question_optionsWhereUniqueInput | Prisma.qb_question_optionsWhereUniqueInput[]
+}
+
+export type qb_question_optionsUncheckedCreateNestedManyWithoutExplanation_audioInput = {
+  create?: Prisma.XOR<Prisma.qb_question_optionsCreateWithoutExplanation_audioInput, Prisma.qb_question_optionsUncheckedCreateWithoutExplanation_audioInput> | Prisma.qb_question_optionsCreateWithoutExplanation_audioInput[] | Prisma.qb_question_optionsUncheckedCreateWithoutExplanation_audioInput[]
+  connectOrCreate?: Prisma.qb_question_optionsCreateOrConnectWithoutExplanation_audioInput | Prisma.qb_question_optionsCreateOrConnectWithoutExplanation_audioInput[]
+  createMany?: Prisma.qb_question_optionsCreateManyExplanation_audioInputEnvelope
   connect?: Prisma.qb_question_optionsWhereUniqueInput | Prisma.qb_question_optionsWhereUniqueInput[]
 }
 
@@ -494,6 +538,20 @@ export type qb_question_optionsUpdateManyWithoutImageNestedInput = {
   deleteMany?: Prisma.qb_question_optionsScalarWhereInput | Prisma.qb_question_optionsScalarWhereInput[]
 }
 
+export type qb_question_optionsUpdateManyWithoutExplanation_audioNestedInput = {
+  create?: Prisma.XOR<Prisma.qb_question_optionsCreateWithoutExplanation_audioInput, Prisma.qb_question_optionsUncheckedCreateWithoutExplanation_audioInput> | Prisma.qb_question_optionsCreateWithoutExplanation_audioInput[] | Prisma.qb_question_optionsUncheckedCreateWithoutExplanation_audioInput[]
+  connectOrCreate?: Prisma.qb_question_optionsCreateOrConnectWithoutExplanation_audioInput | Prisma.qb_question_optionsCreateOrConnectWithoutExplanation_audioInput[]
+  upsert?: Prisma.qb_question_optionsUpsertWithWhereUniqueWithoutExplanation_audioInput | Prisma.qb_question_optionsUpsertWithWhereUniqueWithoutExplanation_audioInput[]
+  createMany?: Prisma.qb_question_optionsCreateManyExplanation_audioInputEnvelope
+  set?: Prisma.qb_question_optionsWhereUniqueInput | Prisma.qb_question_optionsWhereUniqueInput[]
+  disconnect?: Prisma.qb_question_optionsWhereUniqueInput | Prisma.qb_question_optionsWhereUniqueInput[]
+  delete?: Prisma.qb_question_optionsWhereUniqueInput | Prisma.qb_question_optionsWhereUniqueInput[]
+  connect?: Prisma.qb_question_optionsWhereUniqueInput | Prisma.qb_question_optionsWhereUniqueInput[]
+  update?: Prisma.qb_question_optionsUpdateWithWhereUniqueWithoutExplanation_audioInput | Prisma.qb_question_optionsUpdateWithWhereUniqueWithoutExplanation_audioInput[]
+  updateMany?: Prisma.qb_question_optionsUpdateManyWithWhereWithoutExplanation_audioInput | Prisma.qb_question_optionsUpdateManyWithWhereWithoutExplanation_audioInput[]
+  deleteMany?: Prisma.qb_question_optionsScalarWhereInput | Prisma.qb_question_optionsScalarWhereInput[]
+}
+
 export type qb_question_optionsUncheckedUpdateManyWithoutImageNestedInput = {
   create?: Prisma.XOR<Prisma.qb_question_optionsCreateWithoutImageInput, Prisma.qb_question_optionsUncheckedCreateWithoutImageInput> | Prisma.qb_question_optionsCreateWithoutImageInput[] | Prisma.qb_question_optionsUncheckedCreateWithoutImageInput[]
   connectOrCreate?: Prisma.qb_question_optionsCreateOrConnectWithoutImageInput | Prisma.qb_question_optionsCreateOrConnectWithoutImageInput[]
@@ -505,6 +563,20 @@ export type qb_question_optionsUncheckedUpdateManyWithoutImageNestedInput = {
   connect?: Prisma.qb_question_optionsWhereUniqueInput | Prisma.qb_question_optionsWhereUniqueInput[]
   update?: Prisma.qb_question_optionsUpdateWithWhereUniqueWithoutImageInput | Prisma.qb_question_optionsUpdateWithWhereUniqueWithoutImageInput[]
   updateMany?: Prisma.qb_question_optionsUpdateManyWithWhereWithoutImageInput | Prisma.qb_question_optionsUpdateManyWithWhereWithoutImageInput[]
+  deleteMany?: Prisma.qb_question_optionsScalarWhereInput | Prisma.qb_question_optionsScalarWhereInput[]
+}
+
+export type qb_question_optionsUncheckedUpdateManyWithoutExplanation_audioNestedInput = {
+  create?: Prisma.XOR<Prisma.qb_question_optionsCreateWithoutExplanation_audioInput, Prisma.qb_question_optionsUncheckedCreateWithoutExplanation_audioInput> | Prisma.qb_question_optionsCreateWithoutExplanation_audioInput[] | Prisma.qb_question_optionsUncheckedCreateWithoutExplanation_audioInput[]
+  connectOrCreate?: Prisma.qb_question_optionsCreateOrConnectWithoutExplanation_audioInput | Prisma.qb_question_optionsCreateOrConnectWithoutExplanation_audioInput[]
+  upsert?: Prisma.qb_question_optionsUpsertWithWhereUniqueWithoutExplanation_audioInput | Prisma.qb_question_optionsUpsertWithWhereUniqueWithoutExplanation_audioInput[]
+  createMany?: Prisma.qb_question_optionsCreateManyExplanation_audioInputEnvelope
+  set?: Prisma.qb_question_optionsWhereUniqueInput | Prisma.qb_question_optionsWhereUniqueInput[]
+  disconnect?: Prisma.qb_question_optionsWhereUniqueInput | Prisma.qb_question_optionsWhereUniqueInput[]
+  delete?: Prisma.qb_question_optionsWhereUniqueInput | Prisma.qb_question_optionsWhereUniqueInput[]
+  connect?: Prisma.qb_question_optionsWhereUniqueInput | Prisma.qb_question_optionsWhereUniqueInput[]
+  update?: Prisma.qb_question_optionsUpdateWithWhereUniqueWithoutExplanation_audioInput | Prisma.qb_question_optionsUpdateWithWhereUniqueWithoutExplanation_audioInput[]
+  updateMany?: Prisma.qb_question_optionsUpdateManyWithWhereWithoutExplanation_audioInput | Prisma.qb_question_optionsUpdateManyWithWhereWithoutExplanation_audioInput[]
   deleteMany?: Prisma.qb_question_optionsScalarWhereInput | Prisma.qb_question_optionsScalarWhereInput[]
 }
 
@@ -558,6 +630,7 @@ export type qb_question_optionsCreateWithoutImageInput = {
   explanation_text?: string | null
   removed_at?: Date | string | null
   question: Prisma.qb_questionsCreateNestedOneWithoutOptionsInput
+  explanation_audio?: Prisma.qb_mediaCreateNestedOneWithoutOption_explanation_audiosInput
 }
 
 export type qb_question_optionsUncheckedCreateWithoutImageInput = {
@@ -568,6 +641,7 @@ export type qb_question_optionsUncheckedCreateWithoutImageInput = {
   label?: string | null
   is_correct?: boolean
   explanation_text?: string | null
+  explanation_audio_id?: number | null
   removed_at?: Date | string | null
 }
 
@@ -578,6 +652,39 @@ export type qb_question_optionsCreateOrConnectWithoutImageInput = {
 
 export type qb_question_optionsCreateManyImageInputEnvelope = {
   data: Prisma.qb_question_optionsCreateManyImageInput | Prisma.qb_question_optionsCreateManyImageInput[]
+  skipDuplicates?: boolean
+}
+
+export type qb_question_optionsCreateWithoutExplanation_audioInput = {
+  sort_order?: number
+  text?: string | null
+  label?: string | null
+  is_correct?: boolean
+  explanation_text?: string | null
+  removed_at?: Date | string | null
+  question: Prisma.qb_questionsCreateNestedOneWithoutOptionsInput
+  image?: Prisma.qb_mediaCreateNestedOneWithoutOption_imagesInput
+}
+
+export type qb_question_optionsUncheckedCreateWithoutExplanation_audioInput = {
+  id?: number
+  question_id: number
+  sort_order?: number
+  text?: string | null
+  image_id?: number | null
+  label?: string | null
+  is_correct?: boolean
+  explanation_text?: string | null
+  removed_at?: Date | string | null
+}
+
+export type qb_question_optionsCreateOrConnectWithoutExplanation_audioInput = {
+  where: Prisma.qb_question_optionsWhereUniqueInput
+  create: Prisma.XOR<Prisma.qb_question_optionsCreateWithoutExplanation_audioInput, Prisma.qb_question_optionsUncheckedCreateWithoutExplanation_audioInput>
+}
+
+export type qb_question_optionsCreateManyExplanation_audioInputEnvelope = {
+  data: Prisma.qb_question_optionsCreateManyExplanation_audioInput | Prisma.qb_question_optionsCreateManyExplanation_audioInput[]
   skipDuplicates?: boolean
 }
 
@@ -609,7 +716,24 @@ export type qb_question_optionsScalarWhereInput = {
   label?: Prisma.StringNullableFilter<"qb_question_options"> | string | null
   is_correct?: Prisma.BoolFilter<"qb_question_options"> | boolean
   explanation_text?: Prisma.StringNullableFilter<"qb_question_options"> | string | null
+  explanation_audio_id?: Prisma.IntNullableFilter<"qb_question_options"> | number | null
   removed_at?: Prisma.DateTimeNullableFilter<"qb_question_options"> | Date | string | null
+}
+
+export type qb_question_optionsUpsertWithWhereUniqueWithoutExplanation_audioInput = {
+  where: Prisma.qb_question_optionsWhereUniqueInput
+  update: Prisma.XOR<Prisma.qb_question_optionsUpdateWithoutExplanation_audioInput, Prisma.qb_question_optionsUncheckedUpdateWithoutExplanation_audioInput>
+  create: Prisma.XOR<Prisma.qb_question_optionsCreateWithoutExplanation_audioInput, Prisma.qb_question_optionsUncheckedCreateWithoutExplanation_audioInput>
+}
+
+export type qb_question_optionsUpdateWithWhereUniqueWithoutExplanation_audioInput = {
+  where: Prisma.qb_question_optionsWhereUniqueInput
+  data: Prisma.XOR<Prisma.qb_question_optionsUpdateWithoutExplanation_audioInput, Prisma.qb_question_optionsUncheckedUpdateWithoutExplanation_audioInput>
+}
+
+export type qb_question_optionsUpdateManyWithWhereWithoutExplanation_audioInput = {
+  where: Prisma.qb_question_optionsScalarWhereInput
+  data: Prisma.XOR<Prisma.qb_question_optionsUpdateManyMutationInput, Prisma.qb_question_optionsUncheckedUpdateManyWithoutExplanation_audioInput>
 }
 
 export type qb_question_optionsCreateWithoutQuestionInput = {
@@ -620,6 +744,7 @@ export type qb_question_optionsCreateWithoutQuestionInput = {
   explanation_text?: string | null
   removed_at?: Date | string | null
   image?: Prisma.qb_mediaCreateNestedOneWithoutOption_imagesInput
+  explanation_audio?: Prisma.qb_mediaCreateNestedOneWithoutOption_explanation_audiosInput
 }
 
 export type qb_question_optionsUncheckedCreateWithoutQuestionInput = {
@@ -630,6 +755,7 @@ export type qb_question_optionsUncheckedCreateWithoutQuestionInput = {
   label?: string | null
   is_correct?: boolean
   explanation_text?: string | null
+  explanation_audio_id?: number | null
   removed_at?: Date | string | null
 }
 
@@ -667,6 +793,19 @@ export type qb_question_optionsCreateManyImageInput = {
   label?: string | null
   is_correct?: boolean
   explanation_text?: string | null
+  explanation_audio_id?: number | null
+  removed_at?: Date | string | null
+}
+
+export type qb_question_optionsCreateManyExplanation_audioInput = {
+  id?: number
+  question_id: number
+  sort_order?: number
+  text?: string | null
+  image_id?: number | null
+  label?: string | null
+  is_correct?: boolean
+  explanation_text?: string | null
   removed_at?: Date | string | null
 }
 
@@ -678,6 +817,7 @@ export type qb_question_optionsUpdateWithoutImageInput = {
   explanation_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   removed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   question?: Prisma.qb_questionsUpdateOneRequiredWithoutOptionsNestedInput
+  explanation_audio?: Prisma.qb_mediaUpdateOneWithoutOption_explanation_audiosNestedInput
 }
 
 export type qb_question_optionsUncheckedUpdateWithoutImageInput = {
@@ -688,6 +828,7 @@ export type qb_question_optionsUncheckedUpdateWithoutImageInput = {
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
   explanation_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  explanation_audio_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   removed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -696,6 +837,42 @@ export type qb_question_optionsUncheckedUpdateManyWithoutImageInput = {
   question_id?: Prisma.IntFieldUpdateOperationsInput | number
   sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  explanation_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  explanation_audio_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  removed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type qb_question_optionsUpdateWithoutExplanation_audioInput = {
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
+  text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  explanation_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  removed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  question?: Prisma.qb_questionsUpdateOneRequiredWithoutOptionsNestedInput
+  image?: Prisma.qb_mediaUpdateOneWithoutOption_imagesNestedInput
+}
+
+export type qb_question_optionsUncheckedUpdateWithoutExplanation_audioInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  question_id?: Prisma.IntFieldUpdateOperationsInput | number
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
+  text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  explanation_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  removed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type qb_question_optionsUncheckedUpdateManyWithoutExplanation_audioInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  question_id?: Prisma.IntFieldUpdateOperationsInput | number
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
+  text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
   explanation_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -710,6 +887,7 @@ export type qb_question_optionsCreateManyQuestionInput = {
   label?: string | null
   is_correct?: boolean
   explanation_text?: string | null
+  explanation_audio_id?: number | null
   removed_at?: Date | string | null
 }
 
@@ -721,6 +899,7 @@ export type qb_question_optionsUpdateWithoutQuestionInput = {
   explanation_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   removed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   image?: Prisma.qb_mediaUpdateOneWithoutOption_imagesNestedInput
+  explanation_audio?: Prisma.qb_mediaUpdateOneWithoutOption_explanation_audiosNestedInput
 }
 
 export type qb_question_optionsUncheckedUpdateWithoutQuestionInput = {
@@ -731,6 +910,7 @@ export type qb_question_optionsUncheckedUpdateWithoutQuestionInput = {
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
   explanation_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  explanation_audio_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   removed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -742,6 +922,7 @@ export type qb_question_optionsUncheckedUpdateManyWithoutQuestionInput = {
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_correct?: Prisma.BoolFieldUpdateOperationsInput | boolean
   explanation_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  explanation_audio_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   removed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -756,9 +937,11 @@ export type qb_question_optionsSelect<ExtArgs extends runtime.Types.Extensions.I
   label?: boolean
   is_correct?: boolean
   explanation_text?: boolean
+  explanation_audio_id?: boolean
   removed_at?: boolean
   question?: boolean | Prisma.qb_questionsDefaultArgs<ExtArgs>
   image?: boolean | Prisma.qb_question_options$imageArgs<ExtArgs>
+  explanation_audio?: boolean | Prisma.qb_question_options$explanation_audioArgs<ExtArgs>
 }, ExtArgs["result"]["qb_question_options"]>
 
 export type qb_question_optionsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -770,9 +953,11 @@ export type qb_question_optionsSelectCreateManyAndReturn<ExtArgs extends runtime
   label?: boolean
   is_correct?: boolean
   explanation_text?: boolean
+  explanation_audio_id?: boolean
   removed_at?: boolean
   question?: boolean | Prisma.qb_questionsDefaultArgs<ExtArgs>
   image?: boolean | Prisma.qb_question_options$imageArgs<ExtArgs>
+  explanation_audio?: boolean | Prisma.qb_question_options$explanation_audioArgs<ExtArgs>
 }, ExtArgs["result"]["qb_question_options"]>
 
 export type qb_question_optionsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -784,9 +969,11 @@ export type qb_question_optionsSelectUpdateManyAndReturn<ExtArgs extends runtime
   label?: boolean
   is_correct?: boolean
   explanation_text?: boolean
+  explanation_audio_id?: boolean
   removed_at?: boolean
   question?: boolean | Prisma.qb_questionsDefaultArgs<ExtArgs>
   image?: boolean | Prisma.qb_question_options$imageArgs<ExtArgs>
+  explanation_audio?: boolean | Prisma.qb_question_options$explanation_audioArgs<ExtArgs>
 }, ExtArgs["result"]["qb_question_options"]>
 
 export type qb_question_optionsSelectScalar = {
@@ -798,21 +985,25 @@ export type qb_question_optionsSelectScalar = {
   label?: boolean
   is_correct?: boolean
   explanation_text?: boolean
+  explanation_audio_id?: boolean
   removed_at?: boolean
 }
 
-export type qb_question_optionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "question_id" | "sort_order" | "text" | "image_id" | "label" | "is_correct" | "explanation_text" | "removed_at", ExtArgs["result"]["qb_question_options"]>
+export type qb_question_optionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "question_id" | "sort_order" | "text" | "image_id" | "label" | "is_correct" | "explanation_text" | "explanation_audio_id" | "removed_at", ExtArgs["result"]["qb_question_options"]>
 export type qb_question_optionsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   question?: boolean | Prisma.qb_questionsDefaultArgs<ExtArgs>
   image?: boolean | Prisma.qb_question_options$imageArgs<ExtArgs>
+  explanation_audio?: boolean | Prisma.qb_question_options$explanation_audioArgs<ExtArgs>
 }
 export type qb_question_optionsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   question?: boolean | Prisma.qb_questionsDefaultArgs<ExtArgs>
   image?: boolean | Prisma.qb_question_options$imageArgs<ExtArgs>
+  explanation_audio?: boolean | Prisma.qb_question_options$explanation_audioArgs<ExtArgs>
 }
 export type qb_question_optionsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   question?: boolean | Prisma.qb_questionsDefaultArgs<ExtArgs>
   image?: boolean | Prisma.qb_question_options$imageArgs<ExtArgs>
+  explanation_audio?: boolean | Prisma.qb_question_options$explanation_audioArgs<ExtArgs>
 }
 
 export type $qb_question_optionsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -820,6 +1011,7 @@ export type $qb_question_optionsPayload<ExtArgs extends runtime.Types.Extensions
   objects: {
     question: Prisma.$qb_questionsPayload<ExtArgs>
     image: Prisma.$qb_mediaPayload<ExtArgs> | null
+    explanation_audio: Prisma.$qb_mediaPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -830,6 +1022,7 @@ export type $qb_question_optionsPayload<ExtArgs extends runtime.Types.Extensions
     label: string | null
     is_correct: boolean
     explanation_text: string | null
+    explanation_audio_id: number | null
     removed_at: Date | null
   }, ExtArgs["result"]["qb_question_options"]>
   composites: {}
@@ -1227,6 +1420,7 @@ export interface Prisma__qb_question_optionsClient<T, Null = never, ExtArgs exte
   readonly [Symbol.toStringTag]: "PrismaPromise"
   question<T extends Prisma.qb_questionsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_questionsDefaultArgs<ExtArgs>>): Prisma.Prisma__qb_questionsClient<runtime.Types.Result.GetResult<Prisma.$qb_questionsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   image<T extends Prisma.qb_question_options$imageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_question_options$imageArgs<ExtArgs>>): Prisma.Prisma__qb_mediaClient<runtime.Types.Result.GetResult<Prisma.$qb_mediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  explanation_audio<T extends Prisma.qb_question_options$explanation_audioArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_question_options$explanation_audioArgs<ExtArgs>>): Prisma.Prisma__qb_mediaClient<runtime.Types.Result.GetResult<Prisma.$qb_mediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1264,6 +1458,7 @@ export interface qb_question_optionsFieldRefs {
   readonly label: Prisma.FieldRef<"qb_question_options", 'String'>
   readonly is_correct: Prisma.FieldRef<"qb_question_options", 'Boolean'>
   readonly explanation_text: Prisma.FieldRef<"qb_question_options", 'String'>
+  readonly explanation_audio_id: Prisma.FieldRef<"qb_question_options", 'Int'>
   readonly removed_at: Prisma.FieldRef<"qb_question_options", 'DateTime'>
 }
     
@@ -1673,6 +1868,25 @@ export type qb_question_optionsDeleteManyArgs<ExtArgs extends runtime.Types.Exte
  * qb_question_options.image
  */
 export type qb_question_options$imageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the qb_media
+   */
+  select?: Prisma.qb_mediaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the qb_media
+   */
+  omit?: Prisma.qb_mediaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.qb_mediaInclude<ExtArgs> | null
+  where?: Prisma.qb_mediaWhereInput
+}
+
+/**
+ * qb_question_options.explanation_audio
+ */
+export type qb_question_options$explanation_audioArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the qb_media
    */

@@ -106,6 +106,7 @@ export function ReviewItem({ item, label, passage, passageN, shown, extra, grade
                                             {o.text && <MathText text={o.text} />}
                                             <Media image={o.image} className="max-h-32" />
                                             {o.explanation_text && q.explanation_mode === 'per_option' && <p className="text-xs text-muted-foreground"><MathText text={o.explanation_text} /></p>}
+                                            {q.explanation_mode === 'per_option' && <Media audio={o.explanation_audio} />}
                                         </div>
                                         <div className="flex shrink-0 flex-col items-end gap-1">
                                             {picked && <Tag tone={wrongPick ? 'wrong' : correct ? 'right' : 'muted'}>{mine('yourChoice')}</Tag>}
