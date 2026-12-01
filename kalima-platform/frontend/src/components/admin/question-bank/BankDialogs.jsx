@@ -268,18 +268,40 @@ export function CategoriesDialog({ open, onOpenChange, bankId, onChanged }) {
 
 // Picks a target folder in any bank: one that can hold questions, or (for
 // mode "folder") any folder outside the one being copied.
+// Normal copy (independent) or tracked copy (follows the original's edits).
+export function CopyKind({ tracked, onChange }) {
+    const { t } = useTranslation('questionBank');
+    return (
+        <div className="grid gap-2 sm:grid-cols-2">
+            {[false, true].map((value) => (
+                <button
+                    key={String(value)}
+                    type="button"
+                    onClick={() => onChange(value)}
+                    className={`rounded-md border p-2 text-start text-sm ${tracked === value ? 'border-primary bg-primary/5 ring-1 ring-primary' : 'hover:bg-muted'}`}
+                >
+                    <span className="block font-medium">{t(value ? 'copy.tracked' : 'copy.normal')}</span>
+                    <span className="block text-xs text-muted-foreground">{t(value ? 'copy.trackedHint' : 'copy.normalHint')}</span>
+                </button>
+            ))}
+        </div>
+    );
+}
+
 export function CopyToDialog({ open, onOpenChange, currentBankId, count, onCopy, mode = 'questions', sourceFolderId = null, title }) {
     const { t } = useTranslation('questionBank');
     const [banks, setBanks] = useState([]);
     const [bankId, setBankId] = useState(currentBankId);
     const [tree, setTree] = useState([]);
     const [target, setTarget] = useState(null);
+    const [tracked, setTracked] = useState(false);
     const [saving, setSaving] = useState(false);
 
     useEffect(() => {
         if (!open) return;
         setBankId(currentBankId);
         setTarget(null);
+        setTracked(false);
         qbGet('/banks').then(setBanks).catch(() => {});
     }, [open, currentBankId]);
     useEffect(() => {
@@ -316,7 +338,7 @@ export function CopyToDialog({ open, onOpenChange, currentBankId, count, onCopy,
     const submit = async () => {
         setSaving(true);
         try {
-            await onCopy(target);
+            await onCopy(target, tracked);
             onOpenChange(false);
         } catch (err) {
             showError(err, t('errors.save'));
@@ -341,6 +363,7 @@ export function CopyToDialog({ open, onOpenChange, currentBankId, count, onCopy,
                 <div className="max-h-[45vh] overflow-y-auto rounded-md border p-1">
                     {root ? renderNode(root, 0) : <p className="p-2 text-sm text-muted-foreground">{t('common.loading')}</p>}
                 </div>
+                <CopyKind tracked={tracked} onChange={setTracked} />
                 <DialogFooter>
                     <Button onClick={submit} disabled={!target || saving}>
                         {saving && <LoadingSpinner className="h-4 w-4 border-primary-foreground" />}

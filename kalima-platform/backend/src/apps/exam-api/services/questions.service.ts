@@ -36,6 +36,9 @@ const fullInclude = {
   matching_items: { where: { removed_at: null }, orderBy: [{ sort_order: "asc" as const }, { id: "asc" as const }] },
   category: { select: { id: true, name: true } },
   subcategory: { select: { id: true, name: true } },
+  // Tracked copies: where this one came from, and how many follow it.
+  tracked_from: { select: { id: true, serial: true, folder: { select: { id: true, name: true } } } },
+  _count: { select: { tracked_copies: true } },
 };
 
 type FullQuestion = Awaited<ReturnType<QuestionsService["loadFull"]>>[number];
@@ -236,30 +239,108 @@ class QuestionsService {
     if (current.type === "passage" && current.passage_id) throw new BadRequestError("Invalid passage");
     // Students' answers are stored in the shape of the type, so a question
     // that was answered in an exam keeps its type.
+    // Its tracked copies get the same edit.
+    const copies = await this.db.qb_questions.findMany({
+      where: { tracked_from_id: id },
+      select: { id: true, folder_id: true, passage_id: true },
+    });
     if (current.type !== input.type && current.type !== "passage") {
-      const probe = JSON.stringify([{ question_id: id }]);
-      const [used] = await this.db.$queryRaw<{ n: number }[]>`SELECT COUNT(*)::int AS n FROM kalima.ex_attempts WHERE questions @> ${probe}::jsonb`;
-      if (used?.n) throw new BadRequestError("This question was answered in an exam, so its type cannot change");
+      for (const qid of [id, ...copies.map((c) => c.id)]) {
+        const probe = JSON.stringify([{ question_id: qid }]);
+        const [used] = await this.db.$queryRaw<{ n: number }[]>`SELECT COUNT(*)::int AS n FROM kalima.ex_attempts WHERE questions @> ${probe}::jsonb`;
+        if (used?.n) {
+          throw new BadRequestError(qid === id
+            ? "This question was answered in an exam, so its type cannot change"
+            : "A tracked copy of this question was answered in an exam, so its type cannot change");
+        }
+      }
     }
     const folder = await foldersService.getFolder(current.folder_id);
-    await this.checkRefs(foldersService.bankIdOf(folder), input);
-    input = await this.withPassageFont(current.passage_id, input);
+    const bankId = foldersService.bankIdOf(folder);
+    await this.checkRefs(bankId, input);
+    const own = await this.withPassageFont(current.passage_id, input);
+
+    // A copy's options and matching items stand in the same order as the
+    // original's, so the edit's ids are matched by position.
+    const [before, copyRows, copyFolders] = await Promise.all([
+      this.loadFull({ id }),
+      copies.length ? this.loadFull({ id: { in: copies.map((c) => c.id) } }) : Promise.resolve([]),
+      copies.length
+        ? this.db.qb_folders.findMany({ where: { id: { in: [...new Set(copies.map((c) => c.folder_id))] } } })
+        : Promise.resolve([]),
+    ]);
+    const original = before[0];
+    const bankOfFolder = new Map(copyFolders.map((f) => [f.id, foldersService.bankIdOf(f)]));
 
     await this.db.$transaction(async (tx) => {
-      await tx.qb_questions.update({
-        where: { id },
-        data: { ...this.columns(input), version: { increment: 1 }, updated_by: userId },
-      });
-      if (current.type === "passage") {
-        await tx.qb_questions.updateMany({
-          where: { passage_id: id },
-          data: { font: input.font },
+      // Editing a tracked copy itself unlinks it from its original.
+      await this.write(tx, id, current.type, own, userId, current.tracked_from_id ? { tracked_from_id: null } : {});
+      const mappers = new Map<number, Awaited<ReturnType<QuestionsService["categoryMapper"]>>>();
+      for (const row of copyRows) {
+        const copyBank = bankOfFolder.get(row.folder_id)!;
+        if (!mappers.has(copyBank)) mappers.set(copyBank, await this.categoryMapper(tx, bankId, copyBank));
+        const forCopy = await this.withPassageFont(row.passage_id, {
+          ...input,
+          ...mappers.get(copyBank)!(input.category_id, input.subcategory_id),
+          options: input.options.map((o) => ({ ...o, id: this.samePlace(o.id, original.options, row.options) })),
+          matching_items: input.matching_items.map((m) => ({
+            ...m,
+            id: this.samePlace(
+              m.id,
+              original.matching_items.filter((x) => x.side === m.side),
+              row.matching_items.filter((x) => x.side === m.side),
+            ),
+          })),
         });
+        await this.write(tx, row.id, current.type, forCopy, userId);
       }
-      await this.saveOptions(tx, id, input);
-      await this.saveMatching(tx, id, input);
+    }, { timeout: 60_000 });
+    return { ...(await this.getOne(id)), synced_copy_ids: copies.map((c) => c.id) };
+  }
+
+  // The id at the same position in the copy's list, if there is one.
+  private samePlace(id: number | null, from: { id: number }[], to: { id: number }[]) {
+    if (!id) return null;
+    const i = from.findIndex((x) => x.id === id);
+    return i >= 0 ? to[i]?.id ?? null : null;
+  }
+
+  private async write(
+    tx: Tx, id: number, type: string, input: QuestionInput, userId: number,
+    extra: { tracked_from_id?: null } = {},
+  ) {
+    await tx.qb_questions.update({
+      where: { id },
+      data: { ...this.columns(input), version: { increment: 1 }, updated_by: userId, ...extra },
     });
-    return this.getOne(id);
+    if (type === "passage") {
+      await tx.qb_questions.updateMany({
+        where: { passage_id: id },
+        data: { font: input.font },
+      });
+    }
+    await this.saveOptions(tx, id, input);
+    await this.saveMatching(tx, id, input);
+  }
+
+  // The tracked copies of a question, with where each one is.
+  async trackedCopies(id: number) {
+    const rows = await this.db.qb_questions.findMany({
+      where: { tracked_from_id: id },
+      select: { id: true, serial: true, folder_id: true, passage_id: true, archived_at: true },
+      orderBy: { id: "asc" },
+    });
+    const folders = new Map<number, Awaited<ReturnType<typeof foldersService.getFolderDetails>>>();
+    for (const r of rows) {
+      if (!folders.has(r.folder_id)) folders.set(r.folder_id, await foldersService.getFolderDetails(r.folder_id));
+    }
+    return rows.map((r) => {
+      const f = folders.get(r.folder_id)!;
+      return {
+        id: r.id, serial: r.serial, passage_id: r.passage_id, archived: r.archived_at !== null,
+        folder: { id: f.id, bank_id: f.bank_id, breadcrumb: f.breadcrumb },
+      };
+    });
   }
 
   private async saveOptions(tx: Tx, questionId: number, input: QuestionInput) {
@@ -339,15 +420,21 @@ class QuestionsService {
     source: FullQuestion,
     target: { folder_id: number; passage_id: number | null; sort_order: number; category_id: number | null; subcategory_id: number | null },
     userId: number,
+    tracked = false,
   ) {
     const {
       id: _id, serial: _s, options, matching_items, category: _c, subcategory: _sc,
+      tracked_from: _tf, tracked_from_id: trackedFromId, _count: _n,
       created_at: _ca, updated_at: _ua, archived_at: _aa, archived_by: _ab, version: _v,
       folder_id: _f, passage_id: _p, sort_order: _o, category_id: _ci, subcategory_id: _si,
       created_by: _cb, updated_by: _ub, ...content
     } = source;
     const created = await tx.qb_questions.create({
-      data: { ...content, ...target, serial: await newSerial(tx), created_by: userId, updated_by: userId },
+      data: {
+        ...content, ...target, serial: await newSerial(tx), created_by: userId, updated_by: userId,
+        // A tracked copy of a tracked copy follows the same original.
+        tracked_from_id: tracked ? trackedFromId ?? source.id : null,
+      },
     });
     if (options.length) {
       await tx.qb_question_options.createMany({
@@ -396,7 +483,7 @@ class QuestionsService {
 
   // Copies questions into a folder, at the end. A passage comes with all its
   // children; a single child comes inside a new copy of its passage.
-  async copy(ids: number[], targetFolderId: number, userId: number) {
+  async copy(ids: number[], targetFolderId: number, userId: number, tracked = false) {
     const target = await this.assertTarget(targetFolderId, null, "question");
     const sources = await this.loadFull({ id: { in: ids } });
     if (sources.length !== ids.length) throw new NotFoundError("Question not found");
@@ -431,16 +518,16 @@ class QuestionsService {
           const [passage] = await this.loadFull({ id: q.passage_id });
           const newPassage = await this.cloneOne(tx, passage, {
             folder_id: targetFolderId, passage_id: null, sort_order: ++order, category_id: null, subcategory_id: null,
-          }, userId);
+          }, userId, tracked);
           await this.cloneOne(tx, q, {
             folder_id: targetFolderId, passage_id: newPassage.id, sort_order: 1, ...map(q.category_id, q.subcategory_id),
-          }, userId);
+          }, userId, tracked);
           created.push(newPassage.id);
           continue;
         }
         const copy = await this.cloneOne(tx, q, {
           folder_id: targetFolderId, passage_id: null, sort_order: ++order, ...map(q.category_id, q.subcategory_id),
-        }, userId);
+        }, userId, tracked);
         created.push(copy.id);
         if (q.type === "passage") {
           const children = await this.loadFull({ passage_id: q.id, archived_at: null });
@@ -448,7 +535,7 @@ class QuestionsService {
             await this.cloneOne(tx, child, {
               folder_id: targetFolderId, passage_id: copy.id, sort_order: i + 1,
               ...map(child.category_id, child.subcategory_id),
-            }, userId);
+            }, userId, tracked);
           }
         }
       }
@@ -457,7 +544,7 @@ class QuestionsService {
   }
 
   // A copy right below the original, in the same folder (or passage).
-  async duplicate(id: number, userId: number) {
+  async duplicate(id: number, userId: number, tracked = false) {
     const [source] = await this.loadFull({ id });
     if (!source) throw new NotFoundError("Question not found");
     await this.assertTarget(source.folder_id, source.passage_id, source.type);
@@ -470,14 +557,14 @@ class QuestionsService {
       const copy = await this.cloneOne(tx, source, {
         folder_id: source.folder_id, passage_id: source.passage_id, sort_order: source.sort_order + 1,
         category_id: source.category_id, subcategory_id: source.subcategory_id,
-      }, userId);
+      }, userId, tracked);
       if (source.type === "passage") {
         const children = await this.loadFull({ passage_id: id, archived_at: null });
         for (const [i, child] of children.entries()) {
           await this.cloneOne(tx, child, {
             folder_id: source.folder_id, passage_id: copy.id, sort_order: i + 1,
             category_id: child.category_id, subcategory_id: child.subcategory_id,
-          }, userId);
+          }, userId, tracked);
         }
       }
       return copy.id;

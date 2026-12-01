@@ -175,12 +175,16 @@
   },
   "copy": {
     "title": "Copy {{count}} questions",
-    "description": "Pick the folder to copy into. Each copy is independent with a new serial.",
+    "description": "Pick the folder to copy into, and the kind of copy.",
     "pickBank": "Pick a bank",
     "confirm": "Copy here",
     "done": "{{count}} questions copied",
     "folderTitle": "Copy folder \"{{name}}\"",
-    "folderDescription": "Pick the folder to copy into, with all its subfolders and questions. The copy is independent with new serials; in another bank, categories carry over by name."
+    "folderDescription": "Pick the folder to copy into, with all its subfolders and questions, and the kind of copy. In another bank, categories carry over by name.",
+    "normal": "Normal copy",
+    "normalHint": "An independent copy, not linked to the original.",
+    "tracked": "Tracked copy",
+    "trackedHint": "Linked to the original: every edit of the original reaches it."
   },
   "search": {
     "placeholder": "Question serial",
@@ -220,7 +224,8 @@
     "selected": "Selected: {{count}}",
     "empty": "No questions in this folder yet.",
     "archiveConfirm": "Archive {{count}} questions? You can restore them from the archive.",
-    "pasteHint": "Paste a ready question here (Ctrl+V) to open a new question with its text and options filled in. Underlined answers are marked correct: one means multiple choice, more than one means multiple answers, two options only means true/false, and the question alone with no options means an essay question. Or paste a picture to use it as the question image."
+    "pasteHint": "Paste a ready question here (Ctrl+V) to open a new question with its text and options filled in. Underlined answers are marked correct: one means multiple choice, more than one means multiple answers, two options only means true/false, and the question alone with no options means an essay question. Or paste a picture to use it as the question image.",
+    "duplicateTracked": "Tracked duplicate"
   },
   "passage": {
     "child": "Question {{n}}",
@@ -235,5 +240,19 @@
     "noReorder": "Drag to reorder only without filters.",
     "noResults": "No matching questions.",
     "noCategory": "No category"
+  },
+  "tracked": {
+    "from": "Copied from",
+    "copies_one": "1 tracked copy",
+    "copies_other": "{{count}} tracked copies",
+    "copiesTitle": "Tracked copies of {{serial}}",
+    "copiesHint": "Every edit of this question reaches these copies.",
+    "archived": "Archived",
+    "editCopy": "This question is a tracked copy of {{serial}} ({{folder}}). Saving any edit here unlinks it and makes it an independent copy.",
+    "openOriginal": "Edit the original",
+    "editOriginal": "This question has {{count}} tracked copies; every edit you save here reaches all of them.",
+    "unlinkConfirm": "This question is a tracked copy of {{serial}}. Saving unlinks it, and the original's edits will no longer reach it. Continue?",
+    "synced_one": "and 1 tracked copy was updated",
+    "synced_other": "and {{count}} tracked copies were updated"
   }
 }

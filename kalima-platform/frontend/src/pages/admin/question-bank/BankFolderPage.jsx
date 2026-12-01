@@ -88,6 +88,7 @@ function QuestionActions({ q, onDuplicate, onCopy, onArchive }) {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                     <DropdownMenuItem onClick={() => onDuplicate(q)}><CopyPlus className="h-4 w-4" />{t('question.duplicate')}</DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => onDuplicate(q, true)}><CopyPlus className="h-4 w-4" />{t('question.duplicateTracked')}</DropdownMenuItem>
                     <DropdownMenuItem onClick={() => onCopy([q.id])}><Copy className="h-4 w-4" />{t('question.copyTo')}</DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={() => onArchive([q.id])} className="text-destructive">
@@ -220,7 +221,7 @@ export default function BankFolderPage() {
         }
     };
 
-    const duplicate = (q) => act(() => qbSend('post', `/questions/${q.id}/duplicate`), t('question.duplicated'));
+    const duplicate = (q, tracked = false) => act(() => qbSend('post', `/questions/${q.id}/duplicate`, { tracked }), t('question.duplicated'));
     // A subfolder's levels from its menu, without opening it.
     const openFolderLevels = async (f) => {
         try {
@@ -230,8 +231,8 @@ export default function BankFolderPage() {
         }
     };
     // A copy of the subfolder right after it, with everything inside.
-    const duplicateFolder = (f) => act(
-        () => qbSend('post', `/folders/${f.id}/copy`, { parent_id: folderId, name: t('folder.copyName', { name: f.name }) }),
+    const duplicateFolder = (f, tracked = false) => act(
+        () => qbSend('post', `/folders/${f.id}/copy`, { parent_id: folderId, name: t('folder.copyName', { name: f.name }), tracked }),
         t('folder.copyStarted'),
     );
     const archiveQuestions = (ids) => {
@@ -428,6 +429,7 @@ export default function BankFolderPage() {
                                         <DropdownMenuContent align="end">
                                             <DropdownMenuItem onClick={() => openFolderLevels(f)}><GraduationCap className="h-4 w-4" />{t('folder.levels')}</DropdownMenuItem>
                                             <DropdownMenuItem onClick={() => duplicateFolder(f)}><CopyPlus className="h-4 w-4" />{t('question.duplicate')}</DropdownMenuItem>
+                                            <DropdownMenuItem onClick={() => duplicateFolder(f, true)}><CopyPlus className="h-4 w-4" />{t('question.duplicateTracked')}</DropdownMenuItem>
                                             <DropdownMenuItem onClick={() => setCopyFolder(f)}><Copy className="h-4 w-4" />{t('question.copyTo')}</DropdownMenuItem>
                                         </DropdownMenuContent>
                                     </DropdownMenu>
@@ -571,8 +573,8 @@ export default function BankFolderPage() {
                 onOpenChange={(o) => !o && setCopyIds(null)}
                 currentBankId={folder.bank_id}
                 count={copyIds?.length || 0}
-                onCopy={async (target) => {
-                    await qbSend('post', '/questions/copy', { ids: copyIds, folder_id: target });
+                onCopy={async (target, tracked) => {
+                    await qbSend('post', '/questions/copy', { ids: copyIds, folder_id: target, tracked });
                     toast.success(t('copy.done', { count: copyIds.length }));
                     setSelected(new Set());
                     if (target === folderId) refresh();
@@ -585,8 +587,8 @@ export default function BankFolderPage() {
                 mode="folder"
                 sourceFolderId={copyFolder?.id}
                 title={t('copy.folderTitle', { name: copyFolder?.name })}
-                onCopy={async (target) => {
-                    await qbSend('post', `/folders/${copyFolder.id}/copy`, { parent_id: target });
+                onCopy={async (target, tracked) => {
+                    await qbSend('post', `/folders/${copyFolder.id}/copy`, { parent_id: target, tracked });
                     toast.success(t('folder.copyStarted'));
                     if (target === folderId) refresh();
                 }}

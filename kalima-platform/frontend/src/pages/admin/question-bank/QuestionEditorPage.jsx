@@ -80,6 +80,8 @@ export default function QuestionEditorPage() {
     const back = () => navigate(`/admin/question-bank/folders/${folder.id}`);
 
     const save = async (another = false) => {
+        // Saving a tracked copy unlinks it from its original.
+        if (question?.tracked_from && !window.confirm(t('tracked.unlinkConfirm', { serial: question.tracked_from.serial }))) return;
         setSaving(true);
         try {
             const body = toApi(form, passageId);
@@ -87,6 +89,7 @@ export default function QuestionEditorPage() {
                 ? await qbSend('put', `/questions/${questionId}`, body)
                 : await qbSend('post', `/folders/${folder.id}/questions`, body);
             toast.success(t('question.saved', { serial: res.data.serial }));
+            if (res.data.synced_copy_ids?.length) toast.success(t('tracked.synced', { count: res.data.synced_copy_ids.length }));
             if (another) {
                 setForm({ ...emptyQuestion(form.type, t), font: form.font });
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -124,6 +127,18 @@ export default function QuestionEditorPage() {
                     {question && <Badge variant="outline" className="font-mono" dir="ltr">{question.serial}</Badge>}
                 </div>
             </div>
+
+            {question?.tracked_from && (
+                <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+                    {t('tracked.editCopy', { serial: question.tracked_from.serial, folder: question.tracked_from.folder?.name || '' })}
+                    {' '}<Link to={`/admin/question-bank/questions/${question.tracked_from.id}/edit`} className="font-semibold underline">{t('tracked.openOriginal')}</Link>
+                </div>
+            )}
+            {question?._count?.tracked_copies > 0 && (
+                <div className="rounded-lg border border-sky-300 bg-sky-50 p-3 text-sm text-sky-900 dark:bg-sky-950/30 dark:text-sky-200">
+                    {t('tracked.editOriginal', { count: question._count.tracked_copies })}
+                </div>
+            )}
 
             {passage && (
                 <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 space-y-1">

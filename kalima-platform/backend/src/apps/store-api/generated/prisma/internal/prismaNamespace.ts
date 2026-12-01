@@ -9670,6 +9670,7 @@ export const Qb_questionsScalarFieldEnum = {
   model_answer_text: 'model_answer_text',
   model_answer_image_id: 'model_answer_image_id',
   font: 'font',
+  tracked_from_id: 'tracked_from_id',
   archived_at: 'archived_at',
   archived_by: 'archived_by',
   created_by: 'created_by',

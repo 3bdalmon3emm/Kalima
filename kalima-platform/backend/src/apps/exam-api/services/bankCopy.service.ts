@@ -52,7 +52,7 @@ class BankCopyService {
   // its own parent is a duplicate, placed right after the original. Like a
   // bank copy, the new folder appears at once (marked "copying") and is
   // filled in the background.
-  async copyFolder(sourceId: number, targetParentId: number, name: string | null, userId: number) {
+  async copyFolder(sourceId: number, targetParentId: number, name: string | null, userId: number, tracked = false) {
     const source = await foldersService.getFolder(sourceId);
     if (source.bank_id === null) throw new BadRequestError("Use copy bank to copy a whole bank");
     await foldersService.assertUsable(source);
@@ -87,7 +87,7 @@ class BankCopyService {
       return tx.qb_folders.update({ where: { id: created.id }, data: { path: `${target.path}${created.id}/` } });
     });
 
-    void this.fillFolder(source, root, targetBank, userId)
+    void this.fillFolder(source, root, targetBank, userId, tracked)
       .then(() => this.db.qb_folders.update({ where: { id: root.id }, data: { copy_status: null } }))
       .catch(async (err) => {
         console.error(`[question-bank] copying folder ${source.id} into ${root.id} failed:`, err);
@@ -103,11 +103,12 @@ class BankCopyService {
     root: { id: number; path: string },
     targetBank: number,
     userId: number,
+    tracked: boolean,
   ) {
     const tree = await this.loadTree(source);
     await this.db.$transaction(async (tx) => {
       const category = await questionsService.categoryMapper(tx, foldersService.bankIdOf(source), targetBank);
-      await this.cloneTree(tx, tree, new Map([[source.id, root]]), targetBank, category, userId);
+      await this.cloneTree(tx, tree, new Map([[source.id, root]]), targetBank, category, userId, tracked);
     }, { timeout: 15 * 60_000 });
   }
 
@@ -172,6 +173,8 @@ class BankCopyService {
     bankId: number,
     category: (c: number | null, s: number | null) => CategoryPair,
     userId: number,
+    // Tracked: every question copy follows its original.
+    tracked = false,
   ) {
     for (const f of tree.live) {
       const parent = folderMap.get(f.parent_id!)!;
@@ -198,7 +201,7 @@ class BankCopyService {
         passage_id: q.passage_id ? questionMap.get(q.passage_id)! : null,
         sort_order: q.sort_order,
         ...category(q.category_id, q.subcategory_id),
-      }, userId);
+      }, userId, tracked);
       questionMap.set(q.id, copy.id);
     }
   }

@@ -2041,6 +2041,9 @@ model qb_questions {
   model_answer_image_id Int?
   // Font of the whole question; passage children copy the passage's.
   font                  String                   @default("default") @db.VarChar(20)
+  // A tracked copy: the question it was copied from. Edits of that question
+  // reach this one; editing this one unlinks it. Cleared if it is deleted.
+  tracked_from_id       Int?
   archived_at           DateTime?                @db.Timestamptz(6)
   archived_by           Int?
   created_by            Int?
@@ -2051,6 +2054,8 @@ model qb_questions {
   folder             qb_folders            @relation(fields: [folder_id], references: [id], onUpdate: NoAction)
   passage            qb_questions?         @relation("QbPassageChildren", fields: [passage_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
   children           qb_questions[]        @relation("QbPassageChildren")
+  tracked_from       qb_questions?         @relation("QbTrackedCopies", fields: [tracked_from_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  tracked_copies     qb_questions[]        @relation("QbTrackedCopies")
   category           qb_categories?        @relation("QbQuestionCategory", fields: [category_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
   subcategory        qb_categories?        @relation("QbQuestionSubcategory", fields: [subcategory_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
   stem_image         qb_media?             @relation("QbQuestionStemImage", fields: [stem_image_id], references: [id], onUpdate: NoAction)
@@ -2066,6 +2071,7 @@ model qb_questions {
   @@index([category_id], map: "ix_qb_questions_category")
   @@index([subcategory_id], map: "ix_qb_questions_subcategory")
   @@index([reference_no], map: "ix_qb_questions_reference_no")
+  @@index([tracked_from_id], map: "ix_qb_questions_tracked_from")
 }
 
 // Options of MCQ and true/false questions. Rows keep their id across edits

@@ -1,7 +1,11 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, Circle } from 'lucide-react';
+import { CheckCircle2, Circle, Link2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import LoadingSpinner from '@/components/ui/loading-spinner';
+import { qbGet } from './api';
 import MathText from './MathText';
 import { columnLetter, mediaUrl } from './api';
 import { QuestionFontContext, useQuestionFont } from './fonts';
@@ -13,6 +17,58 @@ const DIFFICULTY_STYLE = {
     hard: 'border-transparent bg-red-600 text-white hover:bg-red-600',
     very_hard: 'border-transparent bg-red-950 text-white hover:bg-red-950 dark:bg-red-900 dark:hover:bg-red-900',
 };
+
+// A tracked copy names its original; an original opens the list of its
+// tracked copies and where they are.
+function TrackedBadges({ q }) {
+    const { t } = useTranslation('questionBank');
+    const [copies, setCopies] = useState(null);
+    const [open, setOpen] = useState(false);
+    const count = q._count?.tracked_copies || 0;
+    const show = () => {
+        setOpen(true);
+        setCopies(null);
+        qbGet(`/questions/${q.id}/tracked-copies`).then(setCopies).catch(() => setCopies([]));
+    };
+    return (
+        <>
+            {q.tracked_from && (
+                <Badge variant="outline" className="gap-1 border-sky-400 text-sky-700 dark:text-sky-300" title={q.tracked_from.folder?.name}>
+                    <Link2 className="h-3 w-3" />
+                    {t('tracked.from')}
+                    <Link to={`/admin/question-bank/questions/${q.tracked_from.id}/edit`} className="font-mono underline" dir="ltr">{q.tracked_from.serial}</Link>
+                    {q.tracked_from.folder && <span className="text-muted-foreground">· {q.tracked_from.folder.name}</span>}
+                </Badge>
+            )}
+            {count > 0 && (
+                <button type="button" onClick={show}>
+                    <Badge variant="outline" className="gap-1 border-sky-400 text-sky-700 hover:bg-sky-50 dark:text-sky-300 dark:hover:bg-sky-950/40">
+                        <Link2 className="h-3 w-3" />{t('tracked.copies', { count })}
+                    </Badge>
+                </button>
+            )}
+            <Dialog open={open} onOpenChange={setOpen}>
+                <DialogContent className="sm:max-w-lg">
+                    <DialogHeader>
+                        <DialogTitle>{t('tracked.copiesTitle', { serial: q.serial })}</DialogTitle>
+                        <DialogDescription>{t('tracked.copiesHint')}</DialogDescription>
+                    </DialogHeader>
+                    {!copies ? <div className="flex justify-center py-6"><LoadingSpinner /></div> : (
+                        <ul className="max-h-[50vh] space-y-1 overflow-y-auto">
+                            {copies.map((c) => (
+                                <li key={c.id} className="flex flex-wrap items-center gap-2 rounded-md border px-3 py-2 text-sm">
+                                    <Link to={`/admin/question-bank/folders/${c.folder.id}?focus=${c.passage_id || c.id}`} className="font-mono font-semibold underline" dir="ltr">{c.serial}</Link>
+                                    <span className="min-w-0 flex-1 truncate text-muted-foreground">{c.folder.breadcrumb.map((b) => b.name).join(' / ')}</span>
+                                    {c.archived && <Badge variant="secondary">{t('tracked.archived')}</Badge>}
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </DialogContent>
+            </Dialog>
+        </>
+    );
+}
 
 export function QuestionBadges({ q }) {
     const { t } = useTranslation('questionBank');
@@ -27,6 +83,7 @@ export function QuestionBadges({ q }) {
                     {q.category.name}{q.subcategory ? ` / ${q.subcategory.name}` : ''}
                 </Badge>
             )}
+            <TrackedBadges q={q} />
         </div>
     );
 }

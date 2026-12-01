@@ -38,6 +38,7 @@ export type Qb_questionsAvgAggregateOutputType = {
   stem_audio_id: number | null
   explanation_image_id: number | null
   model_answer_image_id: number | null
+  tracked_from_id: number | null
   archived_by: number | null
   created_by: number | null
   updated_by: number | null
@@ -55,6 +56,7 @@ export type Qb_questionsSumAggregateOutputType = {
   stem_audio_id: number | null
   explanation_image_id: number | null
   model_answer_image_id: number | null
+  tracked_from_id: number | null
   archived_by: number | null
   created_by: number | null
   updated_by: number | null
@@ -81,6 +83,7 @@ export type Qb_questionsMinAggregateOutputType = {
   model_answer_text: string | null
   model_answer_image_id: number | null
   font: string | null
+  tracked_from_id: number | null
   archived_at: Date | null
   archived_by: number | null
   created_by: number | null
@@ -110,6 +113,7 @@ export type Qb_questionsMaxAggregateOutputType = {
   model_answer_text: string | null
   model_answer_image_id: number | null
   font: string | null
+  tracked_from_id: number | null
   archived_at: Date | null
   archived_by: number | null
   created_by: number | null
@@ -139,6 +143,7 @@ export type Qb_questionsCountAggregateOutputType = {
   model_answer_text: number
   model_answer_image_id: number
   font: number
+  tracked_from_id: number
   archived_at: number
   archived_by: number
   created_by: number
@@ -161,6 +166,7 @@ export type Qb_questionsAvgAggregateInputType = {
   stem_audio_id?: true
   explanation_image_id?: true
   model_answer_image_id?: true
+  tracked_from_id?: true
   archived_by?: true
   created_by?: true
   updated_by?: true
@@ -178,6 +184,7 @@ export type Qb_questionsSumAggregateInputType = {
   stem_audio_id?: true
   explanation_image_id?: true
   model_answer_image_id?: true
+  tracked_from_id?: true
   archived_by?: true
   created_by?: true
   updated_by?: true
@@ -204,6 +211,7 @@ export type Qb_questionsMinAggregateInputType = {
   model_answer_text?: true
   model_answer_image_id?: true
   font?: true
+  tracked_from_id?: true
   archived_at?: true
   archived_by?: true
   created_by?: true
@@ -233,6 +241,7 @@ export type Qb_questionsMaxAggregateInputType = {
   model_answer_text?: true
   model_answer_image_id?: true
   font?: true
+  tracked_from_id?: true
   archived_at?: true
   archived_by?: true
   created_by?: true
@@ -262,6 +271,7 @@ export type Qb_questionsCountAggregateInputType = {
   model_answer_text?: true
   model_answer_image_id?: true
   font?: true
+  tracked_from_id?: true
   archived_at?: true
   archived_by?: true
   created_by?: true
@@ -378,6 +388,7 @@ export type Qb_questionsGroupByOutputType = {
   model_answer_text: string | null
   model_answer_image_id: number | null
   font: string
+  tracked_from_id: number | null
   archived_at: Date | null
   archived_by: number | null
   created_by: number | null
@@ -430,6 +441,7 @@ export type qb_questionsWhereInput = {
   model_answer_text?: Prisma.StringNullableFilter<"qb_questions"> | string | null
   model_answer_image_id?: Prisma.IntNullableFilter<"qb_questions"> | number | null
   font?: Prisma.StringFilter<"qb_questions"> | string
+  tracked_from_id?: Prisma.IntNullableFilter<"qb_questions"> | number | null
   archived_at?: Prisma.DateTimeNullableFilter<"qb_questions"> | Date | string | null
   archived_by?: Prisma.IntNullableFilter<"qb_questions"> | number | null
   created_by?: Prisma.IntNullableFilter<"qb_questions"> | number | null
@@ -439,6 +451,8 @@ export type qb_questionsWhereInput = {
   folder?: Prisma.XOR<Prisma.Qb_foldersScalarRelationFilter, Prisma.qb_foldersWhereInput>
   passage?: Prisma.XOR<Prisma.Qb_questionsNullableScalarRelationFilter, Prisma.qb_questionsWhereInput> | null
   children?: Prisma.Qb_questionsListRelationFilter
+  tracked_from?: Prisma.XOR<Prisma.Qb_questionsNullableScalarRelationFilter, Prisma.qb_questionsWhereInput> | null
+  tracked_copies?: Prisma.Qb_questionsListRelationFilter
   category?: Prisma.XOR<Prisma.Qb_categoriesNullableScalarRelationFilter, Prisma.qb_categoriesWhereInput> | null
   subcategory?: Prisma.XOR<Prisma.Qb_categoriesNullableScalarRelationFilter, Prisma.qb_categoriesWhereInput> | null
   stem_image?: Prisma.XOR<Prisma.Qb_mediaNullableScalarRelationFilter, Prisma.qb_mediaWhereInput> | null
@@ -471,6 +485,7 @@ export type qb_questionsOrderByWithRelationInput = {
   model_answer_text?: Prisma.SortOrderInput | Prisma.SortOrder
   model_answer_image_id?: Prisma.SortOrderInput | Prisma.SortOrder
   font?: Prisma.SortOrder
+  tracked_from_id?: Prisma.SortOrderInput | Prisma.SortOrder
   archived_at?: Prisma.SortOrderInput | Prisma.SortOrder
   archived_by?: Prisma.SortOrderInput | Prisma.SortOrder
   created_by?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -480,6 +495,8 @@ export type qb_questionsOrderByWithRelationInput = {
   folder?: Prisma.qb_foldersOrderByWithRelationInput
   passage?: Prisma.qb_questionsOrderByWithRelationInput
   children?: Prisma.qb_questionsOrderByRelationAggregateInput
+  tracked_from?: Prisma.qb_questionsOrderByWithRelationInput
+  tracked_copies?: Prisma.qb_questionsOrderByRelationAggregateInput
   category?: Prisma.qb_categoriesOrderByWithRelationInput
   subcategory?: Prisma.qb_categoriesOrderByWithRelationInput
   stem_image?: Prisma.qb_mediaOrderByWithRelationInput
@@ -515,6 +532,7 @@ export type qb_questionsWhereUniqueInput = Prisma.AtLeast<{
   model_answer_text?: Prisma.StringNullableFilter<"qb_questions"> | string | null
   model_answer_image_id?: Prisma.IntNullableFilter<"qb_questions"> | number | null
   font?: Prisma.StringFilter<"qb_questions"> | string
+  tracked_from_id?: Prisma.IntNullableFilter<"qb_questions"> | number | null
   archived_at?: Prisma.DateTimeNullableFilter<"qb_questions"> | Date | string | null
   archived_by?: Prisma.IntNullableFilter<"qb_questions"> | number | null
   created_by?: Prisma.IntNullableFilter<"qb_questions"> | number | null
@@ -524,6 +542,8 @@ export type qb_questionsWhereUniqueInput = Prisma.AtLeast<{
   folder?: Prisma.XOR<Prisma.Qb_foldersScalarRelationFilter, Prisma.qb_foldersWhereInput>
   passage?: Prisma.XOR<Prisma.Qb_questionsNullableScalarRelationFilter, Prisma.qb_questionsWhereInput> | null
   children?: Prisma.Qb_questionsListRelationFilter
+  tracked_from?: Prisma.XOR<Prisma.Qb_questionsNullableScalarRelationFilter, Prisma.qb_questionsWhereInput> | null
+  tracked_copies?: Prisma.Qb_questionsListRelationFilter
   category?: Prisma.XOR<Prisma.Qb_categoriesNullableScalarRelationFilter, Prisma.qb_categoriesWhereInput> | null
   subcategory?: Prisma.XOR<Prisma.Qb_categoriesNullableScalarRelationFilter, Prisma.qb_categoriesWhereInput> | null
   stem_image?: Prisma.XOR<Prisma.Qb_mediaNullableScalarRelationFilter, Prisma.qb_mediaWhereInput> | null
@@ -556,6 +576,7 @@ export type qb_questionsOrderByWithAggregationInput = {
   model_answer_text?: Prisma.SortOrderInput | Prisma.SortOrder
   model_answer_image_id?: Prisma.SortOrderInput | Prisma.SortOrder
   font?: Prisma.SortOrder
+  tracked_from_id?: Prisma.SortOrderInput | Prisma.SortOrder
   archived_at?: Prisma.SortOrderInput | Prisma.SortOrder
   archived_by?: Prisma.SortOrderInput | Prisma.SortOrder
   created_by?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -593,6 +614,7 @@ export type qb_questionsScalarWhereWithAggregatesInput = {
   model_answer_text?: Prisma.StringNullableWithAggregatesFilter<"qb_questions"> | string | null
   model_answer_image_id?: Prisma.IntNullableWithAggregatesFilter<"qb_questions"> | number | null
   font?: Prisma.StringWithAggregatesFilter<"qb_questions"> | string
+  tracked_from_id?: Prisma.IntNullableWithAggregatesFilter<"qb_questions"> | number | null
   archived_at?: Prisma.DateTimeNullableWithAggregatesFilter<"qb_questions"> | Date | string | null
   archived_by?: Prisma.IntNullableWithAggregatesFilter<"qb_questions"> | number | null
   created_by?: Prisma.IntNullableWithAggregatesFilter<"qb_questions"> | number | null
@@ -622,6 +644,8 @@ export type qb_questionsCreateInput = {
   folder: Prisma.qb_foldersCreateNestedOneWithoutQuestionsInput
   passage?: Prisma.qb_questionsCreateNestedOneWithoutChildrenInput
   children?: Prisma.qb_questionsCreateNestedManyWithoutPassageInput
+  tracked_from?: Prisma.qb_questionsCreateNestedOneWithoutTracked_copiesInput
+  tracked_copies?: Prisma.qb_questionsCreateNestedManyWithoutTracked_fromInput
   category?: Prisma.qb_categoriesCreateNestedOneWithoutQuestionsInput
   subcategory?: Prisma.qb_categoriesCreateNestedOneWithoutSub_questionsInput
   stem_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_imagesInput
@@ -654,6 +678,7 @@ export type qb_questionsUncheckedCreateInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -661,6 +686,7 @@ export type qb_questionsUncheckedCreateInput = {
   created_at?: Date | string
   updated_at?: Date | string
   children?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutPassageInput
+  tracked_copies?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutTracked_fromInput
   options?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutQuestionInput
   matching_items?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutQuestionInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedCreateNestedManyWithoutQuestionInput
@@ -687,6 +713,8 @@ export type qb_questionsUpdateInput = {
   folder?: Prisma.qb_foldersUpdateOneRequiredWithoutQuestionsNestedInput
   passage?: Prisma.qb_questionsUpdateOneWithoutChildrenNestedInput
   children?: Prisma.qb_questionsUpdateManyWithoutPassageNestedInput
+  tracked_from?: Prisma.qb_questionsUpdateOneWithoutTracked_copiesNestedInput
+  tracked_copies?: Prisma.qb_questionsUpdateManyWithoutTracked_fromNestedInput
   category?: Prisma.qb_categoriesUpdateOneWithoutQuestionsNestedInput
   subcategory?: Prisma.qb_categoriesUpdateOneWithoutSub_questionsNestedInput
   stem_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_imagesNestedInput
@@ -719,6 +747,7 @@ export type qb_questionsUncheckedUpdateInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -726,6 +755,7 @@ export type qb_questionsUncheckedUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.qb_questionsUncheckedUpdateManyWithoutPassageNestedInput
+  tracked_copies?: Prisma.qb_questionsUncheckedUpdateManyWithoutTracked_fromNestedInput
   options?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutQuestionNestedInput
   matching_items?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutQuestionNestedInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedUpdateManyWithoutQuestionNestedInput
@@ -752,6 +782,7 @@ export type qb_questionsCreateManyInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -801,6 +832,7 @@ export type qb_questionsUncheckedUpdateManyInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -845,6 +877,7 @@ export type qb_questionsCountOrderByAggregateInput = {
   model_answer_text?: Prisma.SortOrder
   model_answer_image_id?: Prisma.SortOrder
   font?: Prisma.SortOrder
+  tracked_from_id?: Prisma.SortOrder
   archived_at?: Prisma.SortOrder
   archived_by?: Prisma.SortOrder
   created_by?: Prisma.SortOrder
@@ -865,6 +898,7 @@ export type qb_questionsAvgOrderByAggregateInput = {
   stem_audio_id?: Prisma.SortOrder
   explanation_image_id?: Prisma.SortOrder
   model_answer_image_id?: Prisma.SortOrder
+  tracked_from_id?: Prisma.SortOrder
   archived_by?: Prisma.SortOrder
   created_by?: Prisma.SortOrder
   updated_by?: Prisma.SortOrder
@@ -891,6 +925,7 @@ export type qb_questionsMaxOrderByAggregateInput = {
   model_answer_text?: Prisma.SortOrder
   model_answer_image_id?: Prisma.SortOrder
   font?: Prisma.SortOrder
+  tracked_from_id?: Prisma.SortOrder
   archived_at?: Prisma.SortOrder
   archived_by?: Prisma.SortOrder
   created_by?: Prisma.SortOrder
@@ -920,6 +955,7 @@ export type qb_questionsMinOrderByAggregateInput = {
   model_answer_text?: Prisma.SortOrder
   model_answer_image_id?: Prisma.SortOrder
   font?: Prisma.SortOrder
+  tracked_from_id?: Prisma.SortOrder
   archived_at?: Prisma.SortOrder
   archived_by?: Prisma.SortOrder
   created_by?: Prisma.SortOrder
@@ -940,6 +976,7 @@ export type qb_questionsSumOrderByAggregateInput = {
   stem_audio_id?: Prisma.SortOrder
   explanation_image_id?: Prisma.SortOrder
   model_answer_image_id?: Prisma.SortOrder
+  tracked_from_id?: Prisma.SortOrder
   archived_by?: Prisma.SortOrder
   created_by?: Prisma.SortOrder
   updated_by?: Prisma.SortOrder
@@ -1257,10 +1294,30 @@ export type qb_questionsCreateNestedManyWithoutPassageInput = {
   connect?: Prisma.qb_questionsWhereUniqueInput | Prisma.qb_questionsWhereUniqueInput[]
 }
 
+export type qb_questionsCreateNestedOneWithoutTracked_copiesInput = {
+  create?: Prisma.XOR<Prisma.qb_questionsCreateWithoutTracked_copiesInput, Prisma.qb_questionsUncheckedCreateWithoutTracked_copiesInput>
+  connectOrCreate?: Prisma.qb_questionsCreateOrConnectWithoutTracked_copiesInput
+  connect?: Prisma.qb_questionsWhereUniqueInput
+}
+
+export type qb_questionsCreateNestedManyWithoutTracked_fromInput = {
+  create?: Prisma.XOR<Prisma.qb_questionsCreateWithoutTracked_fromInput, Prisma.qb_questionsUncheckedCreateWithoutTracked_fromInput> | Prisma.qb_questionsCreateWithoutTracked_fromInput[] | Prisma.qb_questionsUncheckedCreateWithoutTracked_fromInput[]
+  connectOrCreate?: Prisma.qb_questionsCreateOrConnectWithoutTracked_fromInput | Prisma.qb_questionsCreateOrConnectWithoutTracked_fromInput[]
+  createMany?: Prisma.qb_questionsCreateManyTracked_fromInputEnvelope
+  connect?: Prisma.qb_questionsWhereUniqueInput | Prisma.qb_questionsWhereUniqueInput[]
+}
+
 export type qb_questionsUncheckedCreateNestedManyWithoutPassageInput = {
   create?: Prisma.XOR<Prisma.qb_questionsCreateWithoutPassageInput, Prisma.qb_questionsUncheckedCreateWithoutPassageInput> | Prisma.qb_questionsCreateWithoutPassageInput[] | Prisma.qb_questionsUncheckedCreateWithoutPassageInput[]
   connectOrCreate?: Prisma.qb_questionsCreateOrConnectWithoutPassageInput | Prisma.qb_questionsCreateOrConnectWithoutPassageInput[]
   createMany?: Prisma.qb_questionsCreateManyPassageInputEnvelope
+  connect?: Prisma.qb_questionsWhereUniqueInput | Prisma.qb_questionsWhereUniqueInput[]
+}
+
+export type qb_questionsUncheckedCreateNestedManyWithoutTracked_fromInput = {
+  create?: Prisma.XOR<Prisma.qb_questionsCreateWithoutTracked_fromInput, Prisma.qb_questionsUncheckedCreateWithoutTracked_fromInput> | Prisma.qb_questionsCreateWithoutTracked_fromInput[] | Prisma.qb_questionsUncheckedCreateWithoutTracked_fromInput[]
+  connectOrCreate?: Prisma.qb_questionsCreateOrConnectWithoutTracked_fromInput | Prisma.qb_questionsCreateOrConnectWithoutTracked_fromInput[]
+  createMany?: Prisma.qb_questionsCreateManyTracked_fromInputEnvelope
   connect?: Prisma.qb_questionsWhereUniqueInput | Prisma.qb_questionsWhereUniqueInput[]
 }
 
@@ -1300,6 +1357,30 @@ export type qb_questionsUpdateManyWithoutPassageNestedInput = {
   deleteMany?: Prisma.qb_questionsScalarWhereInput | Prisma.qb_questionsScalarWhereInput[]
 }
 
+export type qb_questionsUpdateOneWithoutTracked_copiesNestedInput = {
+  create?: Prisma.XOR<Prisma.qb_questionsCreateWithoutTracked_copiesInput, Prisma.qb_questionsUncheckedCreateWithoutTracked_copiesInput>
+  connectOrCreate?: Prisma.qb_questionsCreateOrConnectWithoutTracked_copiesInput
+  upsert?: Prisma.qb_questionsUpsertWithoutTracked_copiesInput
+  disconnect?: Prisma.qb_questionsWhereInput | boolean
+  delete?: Prisma.qb_questionsWhereInput | boolean
+  connect?: Prisma.qb_questionsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.qb_questionsUpdateToOneWithWhereWithoutTracked_copiesInput, Prisma.qb_questionsUpdateWithoutTracked_copiesInput>, Prisma.qb_questionsUncheckedUpdateWithoutTracked_copiesInput>
+}
+
+export type qb_questionsUpdateManyWithoutTracked_fromNestedInput = {
+  create?: Prisma.XOR<Prisma.qb_questionsCreateWithoutTracked_fromInput, Prisma.qb_questionsUncheckedCreateWithoutTracked_fromInput> | Prisma.qb_questionsCreateWithoutTracked_fromInput[] | Prisma.qb_questionsUncheckedCreateWithoutTracked_fromInput[]
+  connectOrCreate?: Prisma.qb_questionsCreateOrConnectWithoutTracked_fromInput | Prisma.qb_questionsCreateOrConnectWithoutTracked_fromInput[]
+  upsert?: Prisma.qb_questionsUpsertWithWhereUniqueWithoutTracked_fromInput | Prisma.qb_questionsUpsertWithWhereUniqueWithoutTracked_fromInput[]
+  createMany?: Prisma.qb_questionsCreateManyTracked_fromInputEnvelope
+  set?: Prisma.qb_questionsWhereUniqueInput | Prisma.qb_questionsWhereUniqueInput[]
+  disconnect?: Prisma.qb_questionsWhereUniqueInput | Prisma.qb_questionsWhereUniqueInput[]
+  delete?: Prisma.qb_questionsWhereUniqueInput | Prisma.qb_questionsWhereUniqueInput[]
+  connect?: Prisma.qb_questionsWhereUniqueInput | Prisma.qb_questionsWhereUniqueInput[]
+  update?: Prisma.qb_questionsUpdateWithWhereUniqueWithoutTracked_fromInput | Prisma.qb_questionsUpdateWithWhereUniqueWithoutTracked_fromInput[]
+  updateMany?: Prisma.qb_questionsUpdateManyWithWhereWithoutTracked_fromInput | Prisma.qb_questionsUpdateManyWithWhereWithoutTracked_fromInput[]
+  deleteMany?: Prisma.qb_questionsScalarWhereInput | Prisma.qb_questionsScalarWhereInput[]
+}
+
 export type qb_questionsUncheckedUpdateManyWithoutPassageNestedInput = {
   create?: Prisma.XOR<Prisma.qb_questionsCreateWithoutPassageInput, Prisma.qb_questionsUncheckedCreateWithoutPassageInput> | Prisma.qb_questionsCreateWithoutPassageInput[] | Prisma.qb_questionsUncheckedCreateWithoutPassageInput[]
   connectOrCreate?: Prisma.qb_questionsCreateOrConnectWithoutPassageInput | Prisma.qb_questionsCreateOrConnectWithoutPassageInput[]
@@ -1311,6 +1392,20 @@ export type qb_questionsUncheckedUpdateManyWithoutPassageNestedInput = {
   connect?: Prisma.qb_questionsWhereUniqueInput | Prisma.qb_questionsWhereUniqueInput[]
   update?: Prisma.qb_questionsUpdateWithWhereUniqueWithoutPassageInput | Prisma.qb_questionsUpdateWithWhereUniqueWithoutPassageInput[]
   updateMany?: Prisma.qb_questionsUpdateManyWithWhereWithoutPassageInput | Prisma.qb_questionsUpdateManyWithWhereWithoutPassageInput[]
+  deleteMany?: Prisma.qb_questionsScalarWhereInput | Prisma.qb_questionsScalarWhereInput[]
+}
+
+export type qb_questionsUncheckedUpdateManyWithoutTracked_fromNestedInput = {
+  create?: Prisma.XOR<Prisma.qb_questionsCreateWithoutTracked_fromInput, Prisma.qb_questionsUncheckedCreateWithoutTracked_fromInput> | Prisma.qb_questionsCreateWithoutTracked_fromInput[] | Prisma.qb_questionsUncheckedCreateWithoutTracked_fromInput[]
+  connectOrCreate?: Prisma.qb_questionsCreateOrConnectWithoutTracked_fromInput | Prisma.qb_questionsCreateOrConnectWithoutTracked_fromInput[]
+  upsert?: Prisma.qb_questionsUpsertWithWhereUniqueWithoutTracked_fromInput | Prisma.qb_questionsUpsertWithWhereUniqueWithoutTracked_fromInput[]
+  createMany?: Prisma.qb_questionsCreateManyTracked_fromInputEnvelope
+  set?: Prisma.qb_questionsWhereUniqueInput | Prisma.qb_questionsWhereUniqueInput[]
+  disconnect?: Prisma.qb_questionsWhereUniqueInput | Prisma.qb_questionsWhereUniqueInput[]
+  delete?: Prisma.qb_questionsWhereUniqueInput | Prisma.qb_questionsWhereUniqueInput[]
+  connect?: Prisma.qb_questionsWhereUniqueInput | Prisma.qb_questionsWhereUniqueInput[]
+  update?: Prisma.qb_questionsUpdateWithWhereUniqueWithoutTracked_fromInput | Prisma.qb_questionsUpdateWithWhereUniqueWithoutTracked_fromInput[]
+  updateMany?: Prisma.qb_questionsUpdateManyWithWhereWithoutTracked_fromInput | Prisma.qb_questionsUpdateManyWithWhereWithoutTracked_fromInput[]
   deleteMany?: Prisma.qb_questionsScalarWhereInput | Prisma.qb_questionsScalarWhereInput[]
 }
 
@@ -1377,6 +1472,8 @@ export type qb_questionsCreateWithoutStem_imageInput = {
   folder: Prisma.qb_foldersCreateNestedOneWithoutQuestionsInput
   passage?: Prisma.qb_questionsCreateNestedOneWithoutChildrenInput
   children?: Prisma.qb_questionsCreateNestedManyWithoutPassageInput
+  tracked_from?: Prisma.qb_questionsCreateNestedOneWithoutTracked_copiesInput
+  tracked_copies?: Prisma.qb_questionsCreateNestedManyWithoutTracked_fromInput
   category?: Prisma.qb_categoriesCreateNestedOneWithoutQuestionsInput
   subcategory?: Prisma.qb_categoriesCreateNestedOneWithoutSub_questionsInput
   stem_audio?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_audiosInput
@@ -1407,6 +1504,7 @@ export type qb_questionsUncheckedCreateWithoutStem_imageInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -1414,6 +1512,7 @@ export type qb_questionsUncheckedCreateWithoutStem_imageInput = {
   created_at?: Date | string
   updated_at?: Date | string
   children?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutPassageInput
+  tracked_copies?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutTracked_fromInput
   options?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutQuestionInput
   matching_items?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutQuestionInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedCreateNestedManyWithoutQuestionInput
@@ -1450,6 +1549,8 @@ export type qb_questionsCreateWithoutStem_audioInput = {
   folder: Prisma.qb_foldersCreateNestedOneWithoutQuestionsInput
   passage?: Prisma.qb_questionsCreateNestedOneWithoutChildrenInput
   children?: Prisma.qb_questionsCreateNestedManyWithoutPassageInput
+  tracked_from?: Prisma.qb_questionsCreateNestedOneWithoutTracked_copiesInput
+  tracked_copies?: Prisma.qb_questionsCreateNestedManyWithoutTracked_fromInput
   category?: Prisma.qb_categoriesCreateNestedOneWithoutQuestionsInput
   subcategory?: Prisma.qb_categoriesCreateNestedOneWithoutSub_questionsInput
   stem_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_imagesInput
@@ -1480,6 +1581,7 @@ export type qb_questionsUncheckedCreateWithoutStem_audioInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -1487,6 +1589,7 @@ export type qb_questionsUncheckedCreateWithoutStem_audioInput = {
   created_at?: Date | string
   updated_at?: Date | string
   children?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutPassageInput
+  tracked_copies?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutTracked_fromInput
   options?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutQuestionInput
   matching_items?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutQuestionInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedCreateNestedManyWithoutQuestionInput
@@ -1523,6 +1626,8 @@ export type qb_questionsCreateWithoutExplanation_imageInput = {
   folder: Prisma.qb_foldersCreateNestedOneWithoutQuestionsInput
   passage?: Prisma.qb_questionsCreateNestedOneWithoutChildrenInput
   children?: Prisma.qb_questionsCreateNestedManyWithoutPassageInput
+  tracked_from?: Prisma.qb_questionsCreateNestedOneWithoutTracked_copiesInput
+  tracked_copies?: Prisma.qb_questionsCreateNestedManyWithoutTracked_fromInput
   category?: Prisma.qb_categoriesCreateNestedOneWithoutQuestionsInput
   subcategory?: Prisma.qb_categoriesCreateNestedOneWithoutSub_questionsInput
   stem_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_imagesInput
@@ -1553,6 +1658,7 @@ export type qb_questionsUncheckedCreateWithoutExplanation_imageInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -1560,6 +1666,7 @@ export type qb_questionsUncheckedCreateWithoutExplanation_imageInput = {
   created_at?: Date | string
   updated_at?: Date | string
   children?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutPassageInput
+  tracked_copies?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutTracked_fromInput
   options?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutQuestionInput
   matching_items?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutQuestionInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedCreateNestedManyWithoutQuestionInput
@@ -1596,6 +1703,8 @@ export type qb_questionsCreateWithoutModel_answer_imageInput = {
   folder: Prisma.qb_foldersCreateNestedOneWithoutQuestionsInput
   passage?: Prisma.qb_questionsCreateNestedOneWithoutChildrenInput
   children?: Prisma.qb_questionsCreateNestedManyWithoutPassageInput
+  tracked_from?: Prisma.qb_questionsCreateNestedOneWithoutTracked_copiesInput
+  tracked_copies?: Prisma.qb_questionsCreateNestedManyWithoutTracked_fromInput
   category?: Prisma.qb_categoriesCreateNestedOneWithoutQuestionsInput
   subcategory?: Prisma.qb_categoriesCreateNestedOneWithoutSub_questionsInput
   stem_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_imagesInput
@@ -1626,6 +1735,7 @@ export type qb_questionsUncheckedCreateWithoutModel_answer_imageInput = {
   explanation_image_id?: number | null
   model_answer_text?: string | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -1633,6 +1743,7 @@ export type qb_questionsUncheckedCreateWithoutModel_answer_imageInput = {
   created_at?: Date | string
   updated_at?: Date | string
   children?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutPassageInput
+  tracked_copies?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutTracked_fromInput
   options?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutQuestionInput
   matching_items?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutQuestionInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedCreateNestedManyWithoutQuestionInput
@@ -1688,6 +1799,7 @@ export type qb_questionsScalarWhereInput = {
   model_answer_text?: Prisma.StringNullableFilter<"qb_questions"> | string | null
   model_answer_image_id?: Prisma.IntNullableFilter<"qb_questions"> | number | null
   font?: Prisma.StringFilter<"qb_questions"> | string
+  tracked_from_id?: Prisma.IntNullableFilter<"qb_questions"> | number | null
   archived_at?: Prisma.DateTimeNullableFilter<"qb_questions"> | Date | string | null
   archived_by?: Prisma.IntNullableFilter<"qb_questions"> | number | null
   created_by?: Prisma.IntNullableFilter<"qb_questions"> | number | null
@@ -1764,6 +1876,8 @@ export type qb_questionsCreateWithoutFolderInput = {
   updated_at?: Date | string
   passage?: Prisma.qb_questionsCreateNestedOneWithoutChildrenInput
   children?: Prisma.qb_questionsCreateNestedManyWithoutPassageInput
+  tracked_from?: Prisma.qb_questionsCreateNestedOneWithoutTracked_copiesInput
+  tracked_copies?: Prisma.qb_questionsCreateNestedManyWithoutTracked_fromInput
   category?: Prisma.qb_categoriesCreateNestedOneWithoutQuestionsInput
   subcategory?: Prisma.qb_categoriesCreateNestedOneWithoutSub_questionsInput
   stem_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_imagesInput
@@ -1795,6 +1909,7 @@ export type qb_questionsUncheckedCreateWithoutFolderInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -1802,6 +1917,7 @@ export type qb_questionsUncheckedCreateWithoutFolderInput = {
   created_at?: Date | string
   updated_at?: Date | string
   children?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutPassageInput
+  tracked_copies?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutTracked_fromInput
   options?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutQuestionInput
   matching_items?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutQuestionInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedCreateNestedManyWithoutQuestionInput
@@ -1854,6 +1970,8 @@ export type qb_questionsCreateWithoutCategoryInput = {
   folder: Prisma.qb_foldersCreateNestedOneWithoutQuestionsInput
   passage?: Prisma.qb_questionsCreateNestedOneWithoutChildrenInput
   children?: Prisma.qb_questionsCreateNestedManyWithoutPassageInput
+  tracked_from?: Prisma.qb_questionsCreateNestedOneWithoutTracked_copiesInput
+  tracked_copies?: Prisma.qb_questionsCreateNestedManyWithoutTracked_fromInput
   subcategory?: Prisma.qb_categoriesCreateNestedOneWithoutSub_questionsInput
   stem_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_imagesInput
   stem_audio?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_audiosInput
@@ -1884,6 +2002,7 @@ export type qb_questionsUncheckedCreateWithoutCategoryInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -1891,6 +2010,7 @@ export type qb_questionsUncheckedCreateWithoutCategoryInput = {
   created_at?: Date | string
   updated_at?: Date | string
   children?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutPassageInput
+  tracked_copies?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutTracked_fromInput
   options?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutQuestionInput
   matching_items?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutQuestionInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedCreateNestedManyWithoutQuestionInput
@@ -1927,6 +2047,8 @@ export type qb_questionsCreateWithoutSubcategoryInput = {
   folder: Prisma.qb_foldersCreateNestedOneWithoutQuestionsInput
   passage?: Prisma.qb_questionsCreateNestedOneWithoutChildrenInput
   children?: Prisma.qb_questionsCreateNestedManyWithoutPassageInput
+  tracked_from?: Prisma.qb_questionsCreateNestedOneWithoutTracked_copiesInput
+  tracked_copies?: Prisma.qb_questionsCreateNestedManyWithoutTracked_fromInput
   category?: Prisma.qb_categoriesCreateNestedOneWithoutQuestionsInput
   stem_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_imagesInput
   stem_audio?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_audiosInput
@@ -1957,6 +2079,7 @@ export type qb_questionsUncheckedCreateWithoutSubcategoryInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -1964,6 +2087,7 @@ export type qb_questionsUncheckedCreateWithoutSubcategoryInput = {
   created_at?: Date | string
   updated_at?: Date | string
   children?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutPassageInput
+  tracked_copies?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutTracked_fromInput
   options?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutQuestionInput
   matching_items?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutQuestionInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedCreateNestedManyWithoutQuestionInput
@@ -2031,6 +2155,8 @@ export type qb_questionsCreateWithoutChildrenInput = {
   updated_at?: Date | string
   folder: Prisma.qb_foldersCreateNestedOneWithoutQuestionsInput
   passage?: Prisma.qb_questionsCreateNestedOneWithoutChildrenInput
+  tracked_from?: Prisma.qb_questionsCreateNestedOneWithoutTracked_copiesInput
+  tracked_copies?: Prisma.qb_questionsCreateNestedManyWithoutTracked_fromInput
   category?: Prisma.qb_categoriesCreateNestedOneWithoutQuestionsInput
   subcategory?: Prisma.qb_categoriesCreateNestedOneWithoutSub_questionsInput
   stem_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_imagesInput
@@ -2063,12 +2189,14 @@ export type qb_questionsUncheckedCreateWithoutChildrenInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
   updated_by?: number | null
   created_at?: Date | string
   updated_at?: Date | string
+  tracked_copies?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutTracked_fromInput
   options?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutQuestionInput
   matching_items?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutQuestionInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedCreateNestedManyWithoutQuestionInput
@@ -2099,6 +2227,8 @@ export type qb_questionsCreateWithoutPassageInput = {
   updated_at?: Date | string
   folder: Prisma.qb_foldersCreateNestedOneWithoutQuestionsInput
   children?: Prisma.qb_questionsCreateNestedManyWithoutPassageInput
+  tracked_from?: Prisma.qb_questionsCreateNestedOneWithoutTracked_copiesInput
+  tracked_copies?: Prisma.qb_questionsCreateNestedManyWithoutTracked_fromInput
   category?: Prisma.qb_categoriesCreateNestedOneWithoutQuestionsInput
   subcategory?: Prisma.qb_categoriesCreateNestedOneWithoutSub_questionsInput
   stem_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_imagesInput
@@ -2130,6 +2260,7 @@ export type qb_questionsUncheckedCreateWithoutPassageInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -2137,6 +2268,7 @@ export type qb_questionsUncheckedCreateWithoutPassageInput = {
   created_at?: Date | string
   updated_at?: Date | string
   children?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutPassageInput
+  tracked_copies?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutTracked_fromInput
   options?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutQuestionInput
   matching_items?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutQuestionInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedCreateNestedManyWithoutQuestionInput
@@ -2149,6 +2281,155 @@ export type qb_questionsCreateOrConnectWithoutPassageInput = {
 
 export type qb_questionsCreateManyPassageInputEnvelope = {
   data: Prisma.qb_questionsCreateManyPassageInput | Prisma.qb_questionsCreateManyPassageInput[]
+  skipDuplicates?: boolean
+}
+
+export type qb_questionsCreateWithoutTracked_copiesInput = {
+  serial: string
+  reference_no?: string | null
+  type: $Enums.qb_question_type_enum
+  difficulty?: $Enums.qb_difficulty_enum | null
+  sort_order?: number
+  version?: number
+  stem_text?: string | null
+  explanation_mode?: $Enums.qb_explanation_mode_enum
+  explanation_text?: string | null
+  model_answer_text?: string | null
+  font?: string
+  archived_at?: Date | string | null
+  archived_by?: number | null
+  created_by?: number | null
+  updated_by?: number | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  folder: Prisma.qb_foldersCreateNestedOneWithoutQuestionsInput
+  passage?: Prisma.qb_questionsCreateNestedOneWithoutChildrenInput
+  children?: Prisma.qb_questionsCreateNestedManyWithoutPassageInput
+  tracked_from?: Prisma.qb_questionsCreateNestedOneWithoutTracked_copiesInput
+  category?: Prisma.qb_categoriesCreateNestedOneWithoutQuestionsInput
+  subcategory?: Prisma.qb_categoriesCreateNestedOneWithoutSub_questionsInput
+  stem_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_imagesInput
+  stem_audio?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_audiosInput
+  explanation_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_explanation_imgsInput
+  model_answer_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_model_answer_imgsInput
+  options?: Prisma.qb_question_optionsCreateNestedManyWithoutQuestionInput
+  matching_items?: Prisma.qb_matching_itemsCreateNestedManyWithoutQuestionInput
+  exam_questions?: Prisma.ex_exam_questionsCreateNestedManyWithoutQuestionInput
+}
+
+export type qb_questionsUncheckedCreateWithoutTracked_copiesInput = {
+  id?: number
+  serial: string
+  reference_no?: string | null
+  folder_id: number
+  passage_id?: number | null
+  type: $Enums.qb_question_type_enum
+  difficulty?: $Enums.qb_difficulty_enum | null
+  category_id?: number | null
+  subcategory_id?: number | null
+  sort_order?: number
+  version?: number
+  stem_text?: string | null
+  stem_image_id?: number | null
+  stem_audio_id?: number | null
+  explanation_mode?: $Enums.qb_explanation_mode_enum
+  explanation_text?: string | null
+  explanation_image_id?: number | null
+  model_answer_text?: string | null
+  model_answer_image_id?: number | null
+  font?: string
+  tracked_from_id?: number | null
+  archived_at?: Date | string | null
+  archived_by?: number | null
+  created_by?: number | null
+  updated_by?: number | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  children?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutPassageInput
+  options?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutQuestionInput
+  matching_items?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutQuestionInput
+  exam_questions?: Prisma.ex_exam_questionsUncheckedCreateNestedManyWithoutQuestionInput
+}
+
+export type qb_questionsCreateOrConnectWithoutTracked_copiesInput = {
+  where: Prisma.qb_questionsWhereUniqueInput
+  create: Prisma.XOR<Prisma.qb_questionsCreateWithoutTracked_copiesInput, Prisma.qb_questionsUncheckedCreateWithoutTracked_copiesInput>
+}
+
+export type qb_questionsCreateWithoutTracked_fromInput = {
+  serial: string
+  reference_no?: string | null
+  type: $Enums.qb_question_type_enum
+  difficulty?: $Enums.qb_difficulty_enum | null
+  sort_order?: number
+  version?: number
+  stem_text?: string | null
+  explanation_mode?: $Enums.qb_explanation_mode_enum
+  explanation_text?: string | null
+  model_answer_text?: string | null
+  font?: string
+  archived_at?: Date | string | null
+  archived_by?: number | null
+  created_by?: number | null
+  updated_by?: number | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  folder: Prisma.qb_foldersCreateNestedOneWithoutQuestionsInput
+  passage?: Prisma.qb_questionsCreateNestedOneWithoutChildrenInput
+  children?: Prisma.qb_questionsCreateNestedManyWithoutPassageInput
+  tracked_copies?: Prisma.qb_questionsCreateNestedManyWithoutTracked_fromInput
+  category?: Prisma.qb_categoriesCreateNestedOneWithoutQuestionsInput
+  subcategory?: Prisma.qb_categoriesCreateNestedOneWithoutSub_questionsInput
+  stem_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_imagesInput
+  stem_audio?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_audiosInput
+  explanation_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_explanation_imgsInput
+  model_answer_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_model_answer_imgsInput
+  options?: Prisma.qb_question_optionsCreateNestedManyWithoutQuestionInput
+  matching_items?: Prisma.qb_matching_itemsCreateNestedManyWithoutQuestionInput
+  exam_questions?: Prisma.ex_exam_questionsCreateNestedManyWithoutQuestionInput
+}
+
+export type qb_questionsUncheckedCreateWithoutTracked_fromInput = {
+  id?: number
+  serial: string
+  reference_no?: string | null
+  folder_id: number
+  passage_id?: number | null
+  type: $Enums.qb_question_type_enum
+  difficulty?: $Enums.qb_difficulty_enum | null
+  category_id?: number | null
+  subcategory_id?: number | null
+  sort_order?: number
+  version?: number
+  stem_text?: string | null
+  stem_image_id?: number | null
+  stem_audio_id?: number | null
+  explanation_mode?: $Enums.qb_explanation_mode_enum
+  explanation_text?: string | null
+  explanation_image_id?: number | null
+  model_answer_text?: string | null
+  model_answer_image_id?: number | null
+  font?: string
+  archived_at?: Date | string | null
+  archived_by?: number | null
+  created_by?: number | null
+  updated_by?: number | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  children?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutPassageInput
+  tracked_copies?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutTracked_fromInput
+  options?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutQuestionInput
+  matching_items?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutQuestionInput
+  exam_questions?: Prisma.ex_exam_questionsUncheckedCreateNestedManyWithoutQuestionInput
+}
+
+export type qb_questionsCreateOrConnectWithoutTracked_fromInput = {
+  where: Prisma.qb_questionsWhereUniqueInput
+  create: Prisma.XOR<Prisma.qb_questionsCreateWithoutTracked_fromInput, Prisma.qb_questionsUncheckedCreateWithoutTracked_fromInput>
+}
+
+export type qb_questionsCreateManyTracked_fromInputEnvelope = {
+  data: Prisma.qb_questionsCreateManyTracked_fromInput | Prisma.qb_questionsCreateManyTracked_fromInput[]
   skipDuplicates?: boolean
 }
 
@@ -2183,6 +2464,8 @@ export type qb_questionsUpdateWithoutChildrenInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folder?: Prisma.qb_foldersUpdateOneRequiredWithoutQuestionsNestedInput
   passage?: Prisma.qb_questionsUpdateOneWithoutChildrenNestedInput
+  tracked_from?: Prisma.qb_questionsUpdateOneWithoutTracked_copiesNestedInput
+  tracked_copies?: Prisma.qb_questionsUpdateManyWithoutTracked_fromNestedInput
   category?: Prisma.qb_categoriesUpdateOneWithoutQuestionsNestedInput
   subcategory?: Prisma.qb_categoriesUpdateOneWithoutSub_questionsNestedInput
   stem_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_imagesNestedInput
@@ -2215,12 +2498,14 @@ export type qb_questionsUncheckedUpdateWithoutChildrenInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   updated_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tracked_copies?: Prisma.qb_questionsUncheckedUpdateManyWithoutTracked_fromNestedInput
   options?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutQuestionNestedInput
   matching_items?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutQuestionNestedInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedUpdateManyWithoutQuestionNestedInput
@@ -2240,6 +2525,100 @@ export type qb_questionsUpdateWithWhereUniqueWithoutPassageInput = {
 export type qb_questionsUpdateManyWithWhereWithoutPassageInput = {
   where: Prisma.qb_questionsScalarWhereInput
   data: Prisma.XOR<Prisma.qb_questionsUpdateManyMutationInput, Prisma.qb_questionsUncheckedUpdateManyWithoutPassageInput>
+}
+
+export type qb_questionsUpsertWithoutTracked_copiesInput = {
+  update: Prisma.XOR<Prisma.qb_questionsUpdateWithoutTracked_copiesInput, Prisma.qb_questionsUncheckedUpdateWithoutTracked_copiesInput>
+  create: Prisma.XOR<Prisma.qb_questionsCreateWithoutTracked_copiesInput, Prisma.qb_questionsUncheckedCreateWithoutTracked_copiesInput>
+  where?: Prisma.qb_questionsWhereInput
+}
+
+export type qb_questionsUpdateToOneWithWhereWithoutTracked_copiesInput = {
+  where?: Prisma.qb_questionsWhereInput
+  data: Prisma.XOR<Prisma.qb_questionsUpdateWithoutTracked_copiesInput, Prisma.qb_questionsUncheckedUpdateWithoutTracked_copiesInput>
+}
+
+export type qb_questionsUpdateWithoutTracked_copiesInput = {
+  serial?: Prisma.StringFieldUpdateOperationsInput | string
+  reference_no?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.Enumqb_question_type_enumFieldUpdateOperationsInput | $Enums.qb_question_type_enum
+  difficulty?: Prisma.NullableEnumqb_difficulty_enumFieldUpdateOperationsInput | $Enums.qb_difficulty_enum | null
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  stem_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  explanation_mode?: Prisma.Enumqb_explanation_mode_enumFieldUpdateOperationsInput | $Enums.qb_explanation_mode_enum
+  explanation_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  font?: Prisma.StringFieldUpdateOperationsInput | string
+  archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updated_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  folder?: Prisma.qb_foldersUpdateOneRequiredWithoutQuestionsNestedInput
+  passage?: Prisma.qb_questionsUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.qb_questionsUpdateManyWithoutPassageNestedInput
+  tracked_from?: Prisma.qb_questionsUpdateOneWithoutTracked_copiesNestedInput
+  category?: Prisma.qb_categoriesUpdateOneWithoutQuestionsNestedInput
+  subcategory?: Prisma.qb_categoriesUpdateOneWithoutSub_questionsNestedInput
+  stem_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_imagesNestedInput
+  stem_audio?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_audiosNestedInput
+  explanation_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_explanation_imgsNestedInput
+  model_answer_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_model_answer_imgsNestedInput
+  options?: Prisma.qb_question_optionsUpdateManyWithoutQuestionNestedInput
+  matching_items?: Prisma.qb_matching_itemsUpdateManyWithoutQuestionNestedInput
+  exam_questions?: Prisma.ex_exam_questionsUpdateManyWithoutQuestionNestedInput
+}
+
+export type qb_questionsUncheckedUpdateWithoutTracked_copiesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  serial?: Prisma.StringFieldUpdateOperationsInput | string
+  reference_no?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  folder_id?: Prisma.IntFieldUpdateOperationsInput | number
+  passage_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  type?: Prisma.Enumqb_question_type_enumFieldUpdateOperationsInput | $Enums.qb_question_type_enum
+  difficulty?: Prisma.NullableEnumqb_difficulty_enumFieldUpdateOperationsInput | $Enums.qb_difficulty_enum | null
+  category_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  subcategory_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  stem_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stem_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stem_audio_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  explanation_mode?: Prisma.Enumqb_explanation_mode_enumFieldUpdateOperationsInput | $Enums.qb_explanation_mode_enum
+  explanation_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  explanation_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updated_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  children?: Prisma.qb_questionsUncheckedUpdateManyWithoutPassageNestedInput
+  options?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutQuestionNestedInput
+  matching_items?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutQuestionNestedInput
+  exam_questions?: Prisma.ex_exam_questionsUncheckedUpdateManyWithoutQuestionNestedInput
+}
+
+export type qb_questionsUpsertWithWhereUniqueWithoutTracked_fromInput = {
+  where: Prisma.qb_questionsWhereUniqueInput
+  update: Prisma.XOR<Prisma.qb_questionsUpdateWithoutTracked_fromInput, Prisma.qb_questionsUncheckedUpdateWithoutTracked_fromInput>
+  create: Prisma.XOR<Prisma.qb_questionsCreateWithoutTracked_fromInput, Prisma.qb_questionsUncheckedCreateWithoutTracked_fromInput>
+}
+
+export type qb_questionsUpdateWithWhereUniqueWithoutTracked_fromInput = {
+  where: Prisma.qb_questionsWhereUniqueInput
+  data: Prisma.XOR<Prisma.qb_questionsUpdateWithoutTracked_fromInput, Prisma.qb_questionsUncheckedUpdateWithoutTracked_fromInput>
+}
+
+export type qb_questionsUpdateManyWithWhereWithoutTracked_fromInput = {
+  where: Prisma.qb_questionsScalarWhereInput
+  data: Prisma.XOR<Prisma.qb_questionsUpdateManyMutationInput, Prisma.qb_questionsUncheckedUpdateManyWithoutTracked_fromInput>
 }
 
 export type qb_questionsCreateWithoutOptionsInput = {
@@ -2263,6 +2642,8 @@ export type qb_questionsCreateWithoutOptionsInput = {
   folder: Prisma.qb_foldersCreateNestedOneWithoutQuestionsInput
   passage?: Prisma.qb_questionsCreateNestedOneWithoutChildrenInput
   children?: Prisma.qb_questionsCreateNestedManyWithoutPassageInput
+  tracked_from?: Prisma.qb_questionsCreateNestedOneWithoutTracked_copiesInput
+  tracked_copies?: Prisma.qb_questionsCreateNestedManyWithoutTracked_fromInput
   category?: Prisma.qb_categoriesCreateNestedOneWithoutQuestionsInput
   subcategory?: Prisma.qb_categoriesCreateNestedOneWithoutSub_questionsInput
   stem_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_imagesInput
@@ -2294,6 +2675,7 @@ export type qb_questionsUncheckedCreateWithoutOptionsInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -2301,6 +2683,7 @@ export type qb_questionsUncheckedCreateWithoutOptionsInput = {
   created_at?: Date | string
   updated_at?: Date | string
   children?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutPassageInput
+  tracked_copies?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutTracked_fromInput
   matching_items?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutQuestionInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedCreateNestedManyWithoutQuestionInput
 }
@@ -2342,6 +2725,8 @@ export type qb_questionsUpdateWithoutOptionsInput = {
   folder?: Prisma.qb_foldersUpdateOneRequiredWithoutQuestionsNestedInput
   passage?: Prisma.qb_questionsUpdateOneWithoutChildrenNestedInput
   children?: Prisma.qb_questionsUpdateManyWithoutPassageNestedInput
+  tracked_from?: Prisma.qb_questionsUpdateOneWithoutTracked_copiesNestedInput
+  tracked_copies?: Prisma.qb_questionsUpdateManyWithoutTracked_fromNestedInput
   category?: Prisma.qb_categoriesUpdateOneWithoutQuestionsNestedInput
   subcategory?: Prisma.qb_categoriesUpdateOneWithoutSub_questionsNestedInput
   stem_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_imagesNestedInput
@@ -2373,6 +2758,7 @@ export type qb_questionsUncheckedUpdateWithoutOptionsInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2380,6 +2766,7 @@ export type qb_questionsUncheckedUpdateWithoutOptionsInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.qb_questionsUncheckedUpdateManyWithoutPassageNestedInput
+  tracked_copies?: Prisma.qb_questionsUncheckedUpdateManyWithoutTracked_fromNestedInput
   matching_items?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutQuestionNestedInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedUpdateManyWithoutQuestionNestedInput
 }
@@ -2405,6 +2792,8 @@ export type qb_questionsCreateWithoutMatching_itemsInput = {
   folder: Prisma.qb_foldersCreateNestedOneWithoutQuestionsInput
   passage?: Prisma.qb_questionsCreateNestedOneWithoutChildrenInput
   children?: Prisma.qb_questionsCreateNestedManyWithoutPassageInput
+  tracked_from?: Prisma.qb_questionsCreateNestedOneWithoutTracked_copiesInput
+  tracked_copies?: Prisma.qb_questionsCreateNestedManyWithoutTracked_fromInput
   category?: Prisma.qb_categoriesCreateNestedOneWithoutQuestionsInput
   subcategory?: Prisma.qb_categoriesCreateNestedOneWithoutSub_questionsInput
   stem_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_imagesInput
@@ -2436,6 +2825,7 @@ export type qb_questionsUncheckedCreateWithoutMatching_itemsInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -2443,6 +2833,7 @@ export type qb_questionsUncheckedCreateWithoutMatching_itemsInput = {
   created_at?: Date | string
   updated_at?: Date | string
   children?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutPassageInput
+  tracked_copies?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutTracked_fromInput
   options?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutQuestionInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedCreateNestedManyWithoutQuestionInput
 }
@@ -2484,6 +2875,8 @@ export type qb_questionsUpdateWithoutMatching_itemsInput = {
   folder?: Prisma.qb_foldersUpdateOneRequiredWithoutQuestionsNestedInput
   passage?: Prisma.qb_questionsUpdateOneWithoutChildrenNestedInput
   children?: Prisma.qb_questionsUpdateManyWithoutPassageNestedInput
+  tracked_from?: Prisma.qb_questionsUpdateOneWithoutTracked_copiesNestedInput
+  tracked_copies?: Prisma.qb_questionsUpdateManyWithoutTracked_fromNestedInput
   category?: Prisma.qb_categoriesUpdateOneWithoutQuestionsNestedInput
   subcategory?: Prisma.qb_categoriesUpdateOneWithoutSub_questionsNestedInput
   stem_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_imagesNestedInput
@@ -2515,6 +2908,7 @@ export type qb_questionsUncheckedUpdateWithoutMatching_itemsInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2522,6 +2916,7 @@ export type qb_questionsUncheckedUpdateWithoutMatching_itemsInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.qb_questionsUncheckedUpdateManyWithoutPassageNestedInput
+  tracked_copies?: Prisma.qb_questionsUncheckedUpdateManyWithoutTracked_fromNestedInput
   options?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutQuestionNestedInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedUpdateManyWithoutQuestionNestedInput
 }
@@ -2547,6 +2942,8 @@ export type qb_questionsCreateWithoutExam_questionsInput = {
   folder: Prisma.qb_foldersCreateNestedOneWithoutQuestionsInput
   passage?: Prisma.qb_questionsCreateNestedOneWithoutChildrenInput
   children?: Prisma.qb_questionsCreateNestedManyWithoutPassageInput
+  tracked_from?: Prisma.qb_questionsCreateNestedOneWithoutTracked_copiesInput
+  tracked_copies?: Prisma.qb_questionsCreateNestedManyWithoutTracked_fromInput
   category?: Prisma.qb_categoriesCreateNestedOneWithoutQuestionsInput
   subcategory?: Prisma.qb_categoriesCreateNestedOneWithoutSub_questionsInput
   stem_image?: Prisma.qb_mediaCreateNestedOneWithoutQuestion_stem_imagesInput
@@ -2578,6 +2975,7 @@ export type qb_questionsUncheckedCreateWithoutExam_questionsInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -2585,6 +2983,7 @@ export type qb_questionsUncheckedCreateWithoutExam_questionsInput = {
   created_at?: Date | string
   updated_at?: Date | string
   children?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutPassageInput
+  tracked_copies?: Prisma.qb_questionsUncheckedCreateNestedManyWithoutTracked_fromInput
   options?: Prisma.qb_question_optionsUncheckedCreateNestedManyWithoutQuestionInput
   matching_items?: Prisma.qb_matching_itemsUncheckedCreateNestedManyWithoutQuestionInput
 }
@@ -2626,6 +3025,8 @@ export type qb_questionsUpdateWithoutExam_questionsInput = {
   folder?: Prisma.qb_foldersUpdateOneRequiredWithoutQuestionsNestedInput
   passage?: Prisma.qb_questionsUpdateOneWithoutChildrenNestedInput
   children?: Prisma.qb_questionsUpdateManyWithoutPassageNestedInput
+  tracked_from?: Prisma.qb_questionsUpdateOneWithoutTracked_copiesNestedInput
+  tracked_copies?: Prisma.qb_questionsUpdateManyWithoutTracked_fromNestedInput
   category?: Prisma.qb_categoriesUpdateOneWithoutQuestionsNestedInput
   subcategory?: Prisma.qb_categoriesUpdateOneWithoutSub_questionsNestedInput
   stem_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_imagesNestedInput
@@ -2657,6 +3058,7 @@ export type qb_questionsUncheckedUpdateWithoutExam_questionsInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2664,6 +3066,7 @@ export type qb_questionsUncheckedUpdateWithoutExam_questionsInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.qb_questionsUncheckedUpdateManyWithoutPassageNestedInput
+  tracked_copies?: Prisma.qb_questionsUncheckedUpdateManyWithoutTracked_fromNestedInput
   options?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutQuestionNestedInput
   matching_items?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutQuestionNestedInput
 }
@@ -2688,6 +3091,7 @@ export type qb_questionsCreateManyStem_imageInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -2716,6 +3120,7 @@ export type qb_questionsCreateManyStem_audioInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -2744,6 +3149,7 @@ export type qb_questionsCreateManyExplanation_imageInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -2772,6 +3178,7 @@ export type qb_questionsCreateManyModel_answer_imageInput = {
   explanation_image_id?: number | null
   model_answer_text?: string | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -2801,6 +3208,8 @@ export type qb_questionsUpdateWithoutStem_imageInput = {
   folder?: Prisma.qb_foldersUpdateOneRequiredWithoutQuestionsNestedInput
   passage?: Prisma.qb_questionsUpdateOneWithoutChildrenNestedInput
   children?: Prisma.qb_questionsUpdateManyWithoutPassageNestedInput
+  tracked_from?: Prisma.qb_questionsUpdateOneWithoutTracked_copiesNestedInput
+  tracked_copies?: Prisma.qb_questionsUpdateManyWithoutTracked_fromNestedInput
   category?: Prisma.qb_categoriesUpdateOneWithoutQuestionsNestedInput
   subcategory?: Prisma.qb_categoriesUpdateOneWithoutSub_questionsNestedInput
   stem_audio?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_audiosNestedInput
@@ -2831,6 +3240,7 @@ export type qb_questionsUncheckedUpdateWithoutStem_imageInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2838,6 +3248,7 @@ export type qb_questionsUncheckedUpdateWithoutStem_imageInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.qb_questionsUncheckedUpdateManyWithoutPassageNestedInput
+  tracked_copies?: Prisma.qb_questionsUncheckedUpdateManyWithoutTracked_fromNestedInput
   options?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutQuestionNestedInput
   matching_items?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutQuestionNestedInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedUpdateManyWithoutQuestionNestedInput
@@ -2863,6 +3274,7 @@ export type qb_questionsUncheckedUpdateManyWithoutStem_imageInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2892,6 +3304,8 @@ export type qb_questionsUpdateWithoutStem_audioInput = {
   folder?: Prisma.qb_foldersUpdateOneRequiredWithoutQuestionsNestedInput
   passage?: Prisma.qb_questionsUpdateOneWithoutChildrenNestedInput
   children?: Prisma.qb_questionsUpdateManyWithoutPassageNestedInput
+  tracked_from?: Prisma.qb_questionsUpdateOneWithoutTracked_copiesNestedInput
+  tracked_copies?: Prisma.qb_questionsUpdateManyWithoutTracked_fromNestedInput
   category?: Prisma.qb_categoriesUpdateOneWithoutQuestionsNestedInput
   subcategory?: Prisma.qb_categoriesUpdateOneWithoutSub_questionsNestedInput
   stem_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_imagesNestedInput
@@ -2922,6 +3336,7 @@ export type qb_questionsUncheckedUpdateWithoutStem_audioInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2929,6 +3344,7 @@ export type qb_questionsUncheckedUpdateWithoutStem_audioInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.qb_questionsUncheckedUpdateManyWithoutPassageNestedInput
+  tracked_copies?: Prisma.qb_questionsUncheckedUpdateManyWithoutTracked_fromNestedInput
   options?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutQuestionNestedInput
   matching_items?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutQuestionNestedInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedUpdateManyWithoutQuestionNestedInput
@@ -2954,6 +3370,7 @@ export type qb_questionsUncheckedUpdateManyWithoutStem_audioInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2983,6 +3400,8 @@ export type qb_questionsUpdateWithoutExplanation_imageInput = {
   folder?: Prisma.qb_foldersUpdateOneRequiredWithoutQuestionsNestedInput
   passage?: Prisma.qb_questionsUpdateOneWithoutChildrenNestedInput
   children?: Prisma.qb_questionsUpdateManyWithoutPassageNestedInput
+  tracked_from?: Prisma.qb_questionsUpdateOneWithoutTracked_copiesNestedInput
+  tracked_copies?: Prisma.qb_questionsUpdateManyWithoutTracked_fromNestedInput
   category?: Prisma.qb_categoriesUpdateOneWithoutQuestionsNestedInput
   subcategory?: Prisma.qb_categoriesUpdateOneWithoutSub_questionsNestedInput
   stem_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_imagesNestedInput
@@ -3013,6 +3432,7 @@ export type qb_questionsUncheckedUpdateWithoutExplanation_imageInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3020,6 +3440,7 @@ export type qb_questionsUncheckedUpdateWithoutExplanation_imageInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.qb_questionsUncheckedUpdateManyWithoutPassageNestedInput
+  tracked_copies?: Prisma.qb_questionsUncheckedUpdateManyWithoutTracked_fromNestedInput
   options?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutQuestionNestedInput
   matching_items?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutQuestionNestedInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedUpdateManyWithoutQuestionNestedInput
@@ -3045,6 +3466,7 @@ export type qb_questionsUncheckedUpdateManyWithoutExplanation_imageInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3074,6 +3496,8 @@ export type qb_questionsUpdateWithoutModel_answer_imageInput = {
   folder?: Prisma.qb_foldersUpdateOneRequiredWithoutQuestionsNestedInput
   passage?: Prisma.qb_questionsUpdateOneWithoutChildrenNestedInput
   children?: Prisma.qb_questionsUpdateManyWithoutPassageNestedInput
+  tracked_from?: Prisma.qb_questionsUpdateOneWithoutTracked_copiesNestedInput
+  tracked_copies?: Prisma.qb_questionsUpdateManyWithoutTracked_fromNestedInput
   category?: Prisma.qb_categoriesUpdateOneWithoutQuestionsNestedInput
   subcategory?: Prisma.qb_categoriesUpdateOneWithoutSub_questionsNestedInput
   stem_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_imagesNestedInput
@@ -3104,6 +3528,7 @@ export type qb_questionsUncheckedUpdateWithoutModel_answer_imageInput = {
   explanation_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3111,6 +3536,7 @@ export type qb_questionsUncheckedUpdateWithoutModel_answer_imageInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.qb_questionsUncheckedUpdateManyWithoutPassageNestedInput
+  tracked_copies?: Prisma.qb_questionsUncheckedUpdateManyWithoutTracked_fromNestedInput
   options?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutQuestionNestedInput
   matching_items?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutQuestionNestedInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedUpdateManyWithoutQuestionNestedInput
@@ -3136,6 +3562,7 @@ export type qb_questionsUncheckedUpdateManyWithoutModel_answer_imageInput = {
   explanation_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3164,6 +3591,7 @@ export type qb_questionsCreateManyFolderInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -3192,6 +3620,8 @@ export type qb_questionsUpdateWithoutFolderInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   passage?: Prisma.qb_questionsUpdateOneWithoutChildrenNestedInput
   children?: Prisma.qb_questionsUpdateManyWithoutPassageNestedInput
+  tracked_from?: Prisma.qb_questionsUpdateOneWithoutTracked_copiesNestedInput
+  tracked_copies?: Prisma.qb_questionsUpdateManyWithoutTracked_fromNestedInput
   category?: Prisma.qb_categoriesUpdateOneWithoutQuestionsNestedInput
   subcategory?: Prisma.qb_categoriesUpdateOneWithoutSub_questionsNestedInput
   stem_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_imagesNestedInput
@@ -3223,6 +3653,7 @@ export type qb_questionsUncheckedUpdateWithoutFolderInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3230,6 +3661,7 @@ export type qb_questionsUncheckedUpdateWithoutFolderInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.qb_questionsUncheckedUpdateManyWithoutPassageNestedInput
+  tracked_copies?: Prisma.qb_questionsUncheckedUpdateManyWithoutTracked_fromNestedInput
   options?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutQuestionNestedInput
   matching_items?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutQuestionNestedInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedUpdateManyWithoutQuestionNestedInput
@@ -3255,6 +3687,7 @@ export type qb_questionsUncheckedUpdateManyWithoutFolderInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3283,6 +3716,7 @@ export type qb_questionsCreateManyCategoryInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -3311,6 +3745,7 @@ export type qb_questionsCreateManySubcategoryInput = {
   model_answer_text?: string | null
   model_answer_image_id?: number | null
   font?: string
+  tracked_from_id?: number | null
   archived_at?: Date | string | null
   archived_by?: number | null
   created_by?: number | null
@@ -3340,6 +3775,8 @@ export type qb_questionsUpdateWithoutCategoryInput = {
   folder?: Prisma.qb_foldersUpdateOneRequiredWithoutQuestionsNestedInput
   passage?: Prisma.qb_questionsUpdateOneWithoutChildrenNestedInput
   children?: Prisma.qb_questionsUpdateManyWithoutPassageNestedInput
+  tracked_from?: Prisma.qb_questionsUpdateOneWithoutTracked_copiesNestedInput
+  tracked_copies?: Prisma.qb_questionsUpdateManyWithoutTracked_fromNestedInput
   subcategory?: Prisma.qb_categoriesUpdateOneWithoutSub_questionsNestedInput
   stem_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_imagesNestedInput
   stem_audio?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_audiosNestedInput
@@ -3370,6 +3807,7 @@ export type qb_questionsUncheckedUpdateWithoutCategoryInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3377,6 +3815,7 @@ export type qb_questionsUncheckedUpdateWithoutCategoryInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.qb_questionsUncheckedUpdateManyWithoutPassageNestedInput
+  tracked_copies?: Prisma.qb_questionsUncheckedUpdateManyWithoutTracked_fromNestedInput
   options?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutQuestionNestedInput
   matching_items?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutQuestionNestedInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedUpdateManyWithoutQuestionNestedInput
@@ -3402,6 +3841,7 @@ export type qb_questionsUncheckedUpdateManyWithoutCategoryInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3431,6 +3871,8 @@ export type qb_questionsUpdateWithoutSubcategoryInput = {
   folder?: Prisma.qb_foldersUpdateOneRequiredWithoutQuestionsNestedInput
   passage?: Prisma.qb_questionsUpdateOneWithoutChildrenNestedInput
   children?: Prisma.qb_questionsUpdateManyWithoutPassageNestedInput
+  tracked_from?: Prisma.qb_questionsUpdateOneWithoutTracked_copiesNestedInput
+  tracked_copies?: Prisma.qb_questionsUpdateManyWithoutTracked_fromNestedInput
   category?: Prisma.qb_categoriesUpdateOneWithoutQuestionsNestedInput
   stem_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_imagesNestedInput
   stem_audio?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_audiosNestedInput
@@ -3461,6 +3903,7 @@ export type qb_questionsUncheckedUpdateWithoutSubcategoryInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3468,6 +3911,7 @@ export type qb_questionsUncheckedUpdateWithoutSubcategoryInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.qb_questionsUncheckedUpdateManyWithoutPassageNestedInput
+  tracked_copies?: Prisma.qb_questionsUncheckedUpdateManyWithoutTracked_fromNestedInput
   options?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutQuestionNestedInput
   matching_items?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutQuestionNestedInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedUpdateManyWithoutQuestionNestedInput
@@ -3493,6 +3937,7 @@ export type qb_questionsUncheckedUpdateManyWithoutSubcategoryInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3506,6 +3951,36 @@ export type qb_questionsCreateManyPassageInput = {
   serial: string
   reference_no?: string | null
   folder_id: number
+  type: $Enums.qb_question_type_enum
+  difficulty?: $Enums.qb_difficulty_enum | null
+  category_id?: number | null
+  subcategory_id?: number | null
+  sort_order?: number
+  version?: number
+  stem_text?: string | null
+  stem_image_id?: number | null
+  stem_audio_id?: number | null
+  explanation_mode?: $Enums.qb_explanation_mode_enum
+  explanation_text?: string | null
+  explanation_image_id?: number | null
+  model_answer_text?: string | null
+  model_answer_image_id?: number | null
+  font?: string
+  tracked_from_id?: number | null
+  archived_at?: Date | string | null
+  archived_by?: number | null
+  created_by?: number | null
+  updated_by?: number | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type qb_questionsCreateManyTracked_fromInput = {
+  id?: number
+  serial: string
+  reference_no?: string | null
+  folder_id: number
+  passage_id?: number | null
   type: $Enums.qb_question_type_enum
   difficulty?: $Enums.qb_difficulty_enum | null
   category_id?: number | null
@@ -3549,6 +4024,8 @@ export type qb_questionsUpdateWithoutPassageInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folder?: Prisma.qb_foldersUpdateOneRequiredWithoutQuestionsNestedInput
   children?: Prisma.qb_questionsUpdateManyWithoutPassageNestedInput
+  tracked_from?: Prisma.qb_questionsUpdateOneWithoutTracked_copiesNestedInput
+  tracked_copies?: Prisma.qb_questionsUpdateManyWithoutTracked_fromNestedInput
   category?: Prisma.qb_categoriesUpdateOneWithoutQuestionsNestedInput
   subcategory?: Prisma.qb_categoriesUpdateOneWithoutSub_questionsNestedInput
   stem_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_imagesNestedInput
@@ -3580,6 +4057,7 @@ export type qb_questionsUncheckedUpdateWithoutPassageInput = {
   model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3587,6 +4065,7 @@ export type qb_questionsUncheckedUpdateWithoutPassageInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.qb_questionsUncheckedUpdateManyWithoutPassageNestedInput
+  tracked_copies?: Prisma.qb_questionsUncheckedUpdateManyWithoutTracked_fromNestedInput
   options?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutQuestionNestedInput
   matching_items?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutQuestionNestedInput
   exam_questions?: Prisma.ex_exam_questionsUncheckedUpdateManyWithoutQuestionNestedInput
@@ -3597,6 +4076,103 @@ export type qb_questionsUncheckedUpdateManyWithoutPassageInput = {
   serial?: Prisma.StringFieldUpdateOperationsInput | string
   reference_no?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   folder_id?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.Enumqb_question_type_enumFieldUpdateOperationsInput | $Enums.qb_question_type_enum
+  difficulty?: Prisma.NullableEnumqb_difficulty_enumFieldUpdateOperationsInput | $Enums.qb_difficulty_enum | null
+  category_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  subcategory_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  stem_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stem_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stem_audio_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  explanation_mode?: Prisma.Enumqb_explanation_mode_enumFieldUpdateOperationsInput | $Enums.qb_explanation_mode_enum
+  explanation_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  explanation_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  font?: Prisma.StringFieldUpdateOperationsInput | string
+  tracked_from_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updated_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type qb_questionsUpdateWithoutTracked_fromInput = {
+  serial?: Prisma.StringFieldUpdateOperationsInput | string
+  reference_no?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.Enumqb_question_type_enumFieldUpdateOperationsInput | $Enums.qb_question_type_enum
+  difficulty?: Prisma.NullableEnumqb_difficulty_enumFieldUpdateOperationsInput | $Enums.qb_difficulty_enum | null
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  stem_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  explanation_mode?: Prisma.Enumqb_explanation_mode_enumFieldUpdateOperationsInput | $Enums.qb_explanation_mode_enum
+  explanation_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  font?: Prisma.StringFieldUpdateOperationsInput | string
+  archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updated_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  folder?: Prisma.qb_foldersUpdateOneRequiredWithoutQuestionsNestedInput
+  passage?: Prisma.qb_questionsUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.qb_questionsUpdateManyWithoutPassageNestedInput
+  tracked_copies?: Prisma.qb_questionsUpdateManyWithoutTracked_fromNestedInput
+  category?: Prisma.qb_categoriesUpdateOneWithoutQuestionsNestedInput
+  subcategory?: Prisma.qb_categoriesUpdateOneWithoutSub_questionsNestedInput
+  stem_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_imagesNestedInput
+  stem_audio?: Prisma.qb_mediaUpdateOneWithoutQuestion_stem_audiosNestedInput
+  explanation_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_explanation_imgsNestedInput
+  model_answer_image?: Prisma.qb_mediaUpdateOneWithoutQuestion_model_answer_imgsNestedInput
+  options?: Prisma.qb_question_optionsUpdateManyWithoutQuestionNestedInput
+  matching_items?: Prisma.qb_matching_itemsUpdateManyWithoutQuestionNestedInput
+  exam_questions?: Prisma.ex_exam_questionsUpdateManyWithoutQuestionNestedInput
+}
+
+export type qb_questionsUncheckedUpdateWithoutTracked_fromInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  serial?: Prisma.StringFieldUpdateOperationsInput | string
+  reference_no?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  folder_id?: Prisma.IntFieldUpdateOperationsInput | number
+  passage_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  type?: Prisma.Enumqb_question_type_enumFieldUpdateOperationsInput | $Enums.qb_question_type_enum
+  difficulty?: Prisma.NullableEnumqb_difficulty_enumFieldUpdateOperationsInput | $Enums.qb_difficulty_enum | null
+  category_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  subcategory_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  stem_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stem_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  stem_audio_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  explanation_mode?: Prisma.Enumqb_explanation_mode_enumFieldUpdateOperationsInput | $Enums.qb_explanation_mode_enum
+  explanation_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  explanation_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  model_answer_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  model_answer_image_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  font?: Prisma.StringFieldUpdateOperationsInput | string
+  archived_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  archived_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  updated_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  children?: Prisma.qb_questionsUncheckedUpdateManyWithoutPassageNestedInput
+  tracked_copies?: Prisma.qb_questionsUncheckedUpdateManyWithoutTracked_fromNestedInput
+  options?: Prisma.qb_question_optionsUncheckedUpdateManyWithoutQuestionNestedInput
+  matching_items?: Prisma.qb_matching_itemsUncheckedUpdateManyWithoutQuestionNestedInput
+  exam_questions?: Prisma.ex_exam_questionsUncheckedUpdateManyWithoutQuestionNestedInput
+}
+
+export type qb_questionsUncheckedUpdateManyWithoutTracked_fromInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  serial?: Prisma.StringFieldUpdateOperationsInput | string
+  reference_no?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  folder_id?: Prisma.IntFieldUpdateOperationsInput | number
+  passage_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   type?: Prisma.Enumqb_question_type_enumFieldUpdateOperationsInput | $Enums.qb_question_type_enum
   difficulty?: Prisma.NullableEnumqb_difficulty_enumFieldUpdateOperationsInput | $Enums.qb_difficulty_enum | null
   category_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3627,6 +4203,7 @@ export type qb_questionsUncheckedUpdateManyWithoutPassageInput = {
 
 export type Qb_questionsCountOutputType = {
   children: number
+  tracked_copies: number
   options: number
   matching_items: number
   exam_questions: number
@@ -3634,6 +4211,7 @@ export type Qb_questionsCountOutputType = {
 
 export type Qb_questionsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   children?: boolean | Qb_questionsCountOutputTypeCountChildrenArgs
+  tracked_copies?: boolean | Qb_questionsCountOutputTypeCountTracked_copiesArgs
   options?: boolean | Qb_questionsCountOutputTypeCountOptionsArgs
   matching_items?: boolean | Qb_questionsCountOutputTypeCountMatching_itemsArgs
   exam_questions?: boolean | Qb_questionsCountOutputTypeCountExam_questionsArgs
@@ -3653,6 +4231,13 @@ export type Qb_questionsCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types
  * Qb_questionsCountOutputType without action
  */
 export type Qb_questionsCountOutputTypeCountChildrenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.qb_questionsWhereInput
+}
+
+/**
+ * Qb_questionsCountOutputType without action
+ */
+export type Qb_questionsCountOutputTypeCountTracked_copiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.qb_questionsWhereInput
 }
 
@@ -3699,6 +4284,7 @@ export type qb_questionsSelect<ExtArgs extends runtime.Types.Extensions.Internal
   model_answer_text?: boolean
   model_answer_image_id?: boolean
   font?: boolean
+  tracked_from_id?: boolean
   archived_at?: boolean
   archived_by?: boolean
   created_by?: boolean
@@ -3708,6 +4294,8 @@ export type qb_questionsSelect<ExtArgs extends runtime.Types.Extensions.Internal
   folder?: boolean | Prisma.qb_foldersDefaultArgs<ExtArgs>
   passage?: boolean | Prisma.qb_questions$passageArgs<ExtArgs>
   children?: boolean | Prisma.qb_questions$childrenArgs<ExtArgs>
+  tracked_from?: boolean | Prisma.qb_questions$tracked_fromArgs<ExtArgs>
+  tracked_copies?: boolean | Prisma.qb_questions$tracked_copiesArgs<ExtArgs>
   category?: boolean | Prisma.qb_questions$categoryArgs<ExtArgs>
   subcategory?: boolean | Prisma.qb_questions$subcategoryArgs<ExtArgs>
   stem_image?: boolean | Prisma.qb_questions$stem_imageArgs<ExtArgs>
@@ -3741,6 +4329,7 @@ export type qb_questionsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   model_answer_text?: boolean
   model_answer_image_id?: boolean
   font?: boolean
+  tracked_from_id?: boolean
   archived_at?: boolean
   archived_by?: boolean
   created_by?: boolean
@@ -3749,6 +4338,7 @@ export type qb_questionsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   updated_at?: boolean
   folder?: boolean | Prisma.qb_foldersDefaultArgs<ExtArgs>
   passage?: boolean | Prisma.qb_questions$passageArgs<ExtArgs>
+  tracked_from?: boolean | Prisma.qb_questions$tracked_fromArgs<ExtArgs>
   category?: boolean | Prisma.qb_questions$categoryArgs<ExtArgs>
   subcategory?: boolean | Prisma.qb_questions$subcategoryArgs<ExtArgs>
   stem_image?: boolean | Prisma.qb_questions$stem_imageArgs<ExtArgs>
@@ -3778,6 +4368,7 @@ export type qb_questionsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   model_answer_text?: boolean
   model_answer_image_id?: boolean
   font?: boolean
+  tracked_from_id?: boolean
   archived_at?: boolean
   archived_by?: boolean
   created_by?: boolean
@@ -3786,6 +4377,7 @@ export type qb_questionsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   updated_at?: boolean
   folder?: boolean | Prisma.qb_foldersDefaultArgs<ExtArgs>
   passage?: boolean | Prisma.qb_questions$passageArgs<ExtArgs>
+  tracked_from?: boolean | Prisma.qb_questions$tracked_fromArgs<ExtArgs>
   category?: boolean | Prisma.qb_questions$categoryArgs<ExtArgs>
   subcategory?: boolean | Prisma.qb_questions$subcategoryArgs<ExtArgs>
   stem_image?: boolean | Prisma.qb_questions$stem_imageArgs<ExtArgs>
@@ -3815,6 +4407,7 @@ export type qb_questionsSelectScalar = {
   model_answer_text?: boolean
   model_answer_image_id?: boolean
   font?: boolean
+  tracked_from_id?: boolean
   archived_at?: boolean
   archived_by?: boolean
   created_by?: boolean
@@ -3823,11 +4416,13 @@ export type qb_questionsSelectScalar = {
   updated_at?: boolean
 }
 
-export type qb_questionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "serial" | "reference_no" | "folder_id" | "passage_id" | "type" | "difficulty" | "category_id" | "subcategory_id" | "sort_order" | "version" | "stem_text" | "stem_image_id" | "stem_audio_id" | "explanation_mode" | "explanation_text" | "explanation_image_id" | "model_answer_text" | "model_answer_image_id" | "font" | "archived_at" | "archived_by" | "created_by" | "updated_by" | "created_at" | "updated_at", ExtArgs["result"]["qb_questions"]>
+export type qb_questionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "serial" | "reference_no" | "folder_id" | "passage_id" | "type" | "difficulty" | "category_id" | "subcategory_id" | "sort_order" | "version" | "stem_text" | "stem_image_id" | "stem_audio_id" | "explanation_mode" | "explanation_text" | "explanation_image_id" | "model_answer_text" | "model_answer_image_id" | "font" | "tracked_from_id" | "archived_at" | "archived_by" | "created_by" | "updated_by" | "created_at" | "updated_at", ExtArgs["result"]["qb_questions"]>
 export type qb_questionsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   folder?: boolean | Prisma.qb_foldersDefaultArgs<ExtArgs>
   passage?: boolean | Prisma.qb_questions$passageArgs<ExtArgs>
   children?: boolean | Prisma.qb_questions$childrenArgs<ExtArgs>
+  tracked_from?: boolean | Prisma.qb_questions$tracked_fromArgs<ExtArgs>
+  tracked_copies?: boolean | Prisma.qb_questions$tracked_copiesArgs<ExtArgs>
   category?: boolean | Prisma.qb_questions$categoryArgs<ExtArgs>
   subcategory?: boolean | Prisma.qb_questions$subcategoryArgs<ExtArgs>
   stem_image?: boolean | Prisma.qb_questions$stem_imageArgs<ExtArgs>
@@ -3842,6 +4437,7 @@ export type qb_questionsInclude<ExtArgs extends runtime.Types.Extensions.Interna
 export type qb_questionsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   folder?: boolean | Prisma.qb_foldersDefaultArgs<ExtArgs>
   passage?: boolean | Prisma.qb_questions$passageArgs<ExtArgs>
+  tracked_from?: boolean | Prisma.qb_questions$tracked_fromArgs<ExtArgs>
   category?: boolean | Prisma.qb_questions$categoryArgs<ExtArgs>
   subcategory?: boolean | Prisma.qb_questions$subcategoryArgs<ExtArgs>
   stem_image?: boolean | Prisma.qb_questions$stem_imageArgs<ExtArgs>
@@ -3852,6 +4448,7 @@ export type qb_questionsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types
 export type qb_questionsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   folder?: boolean | Prisma.qb_foldersDefaultArgs<ExtArgs>
   passage?: boolean | Prisma.qb_questions$passageArgs<ExtArgs>
+  tracked_from?: boolean | Prisma.qb_questions$tracked_fromArgs<ExtArgs>
   category?: boolean | Prisma.qb_questions$categoryArgs<ExtArgs>
   subcategory?: boolean | Prisma.qb_questions$subcategoryArgs<ExtArgs>
   stem_image?: boolean | Prisma.qb_questions$stem_imageArgs<ExtArgs>
@@ -3866,6 +4463,8 @@ export type $qb_questionsPayload<ExtArgs extends runtime.Types.Extensions.Intern
     folder: Prisma.$qb_foldersPayload<ExtArgs>
     passage: Prisma.$qb_questionsPayload<ExtArgs> | null
     children: Prisma.$qb_questionsPayload<ExtArgs>[]
+    tracked_from: Prisma.$qb_questionsPayload<ExtArgs> | null
+    tracked_copies: Prisma.$qb_questionsPayload<ExtArgs>[]
     category: Prisma.$qb_categoriesPayload<ExtArgs> | null
     subcategory: Prisma.$qb_categoriesPayload<ExtArgs> | null
     stem_image: Prisma.$qb_mediaPayload<ExtArgs> | null
@@ -3897,6 +4496,7 @@ export type $qb_questionsPayload<ExtArgs extends runtime.Types.Extensions.Intern
     model_answer_text: string | null
     model_answer_image_id: number | null
     font: string
+    tracked_from_id: number | null
     archived_at: Date | null
     archived_by: number | null
     created_by: number | null
@@ -4300,6 +4900,8 @@ export interface Prisma__qb_questionsClient<T, Null = never, ExtArgs extends run
   folder<T extends Prisma.qb_foldersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_foldersDefaultArgs<ExtArgs>>): Prisma.Prisma__qb_foldersClient<runtime.Types.Result.GetResult<Prisma.$qb_foldersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   passage<T extends Prisma.qb_questions$passageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_questions$passageArgs<ExtArgs>>): Prisma.Prisma__qb_questionsClient<runtime.Types.Result.GetResult<Prisma.$qb_questionsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   children<T extends Prisma.qb_questions$childrenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_questions$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$qb_questionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tracked_from<T extends Prisma.qb_questions$tracked_fromArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_questions$tracked_fromArgs<ExtArgs>>): Prisma.Prisma__qb_questionsClient<runtime.Types.Result.GetResult<Prisma.$qb_questionsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  tracked_copies<T extends Prisma.qb_questions$tracked_copiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_questions$tracked_copiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$qb_questionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   category<T extends Prisma.qb_questions$categoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_questions$categoryArgs<ExtArgs>>): Prisma.Prisma__qb_categoriesClient<runtime.Types.Result.GetResult<Prisma.$qb_categoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   subcategory<T extends Prisma.qb_questions$subcategoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_questions$subcategoryArgs<ExtArgs>>): Prisma.Prisma__qb_categoriesClient<runtime.Types.Result.GetResult<Prisma.$qb_categoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   stem_image<T extends Prisma.qb_questions$stem_imageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.qb_questions$stem_imageArgs<ExtArgs>>): Prisma.Prisma__qb_mediaClient<runtime.Types.Result.GetResult<Prisma.$qb_mediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -4358,6 +4960,7 @@ export interface qb_questionsFieldRefs {
   readonly model_answer_text: Prisma.FieldRef<"qb_questions", 'String'>
   readonly model_answer_image_id: Prisma.FieldRef<"qb_questions", 'Int'>
   readonly font: Prisma.FieldRef<"qb_questions", 'String'>
+  readonly tracked_from_id: Prisma.FieldRef<"qb_questions", 'Int'>
   readonly archived_at: Prisma.FieldRef<"qb_questions", 'DateTime'>
   readonly archived_by: Prisma.FieldRef<"qb_questions", 'Int'>
   readonly created_by: Prisma.FieldRef<"qb_questions", 'Int'>
@@ -4791,6 +5394,49 @@ export type qb_questions$passageArgs<ExtArgs extends runtime.Types.Extensions.In
  * qb_questions.children
  */
 export type qb_questions$childrenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the qb_questions
+   */
+  select?: Prisma.qb_questionsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the qb_questions
+   */
+  omit?: Prisma.qb_questionsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.qb_questionsInclude<ExtArgs> | null
+  where?: Prisma.qb_questionsWhereInput
+  orderBy?: Prisma.qb_questionsOrderByWithRelationInput | Prisma.qb_questionsOrderByWithRelationInput[]
+  cursor?: Prisma.qb_questionsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Qb_questionsScalarFieldEnum | Prisma.Qb_questionsScalarFieldEnum[]
+}
+
+/**
+ * qb_questions.tracked_from
+ */
+export type qb_questions$tracked_fromArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the qb_questions
+   */
+  select?: Prisma.qb_questionsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the qb_questions
+   */
+  omit?: Prisma.qb_questionsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.qb_questionsInclude<ExtArgs> | null
+  where?: Prisma.qb_questionsWhereInput
+}
+
+/**
+ * qb_questions.tracked_copies
+ */
+export type qb_questions$tracked_copiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the qb_questions
    */

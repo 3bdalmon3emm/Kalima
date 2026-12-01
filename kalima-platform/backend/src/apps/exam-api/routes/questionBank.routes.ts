@@ -98,7 +98,7 @@ router.post("/folders/:id/copy", handle(async (req, res) => {
   const parentId = optionalId(req.body?.parent_id, "parent_id");
   if (!parentId) throw new BadRequestError("parent_id is required");
   const name = req.body?.name === undefined || req.body?.name === null ? null : requiredName(req.body.name);
-  const folder = await bankCopyService.copyFolder(idParam(req), parentId, name, userId(req));
+  const folder = await bankCopyService.copyFolder(idParam(req), parentId, name, userId(req), req.body?.tracked === true);
   res.status(202).json(ok(folder, "Folder copy started"));
 }));
 
@@ -168,7 +168,7 @@ router.post("/questions/reorder", handle(async (req, res) => {
 router.post("/questions/copy", handle(async (req, res) => {
   const folderId = optionalId(req.body?.folder_id, "folder_id");
   if (!folderId) throw new BadRequestError("folder_id is required");
-  res.status(201).json(ok(await questionsService.copy(idList(req.body?.ids), folderId, userId(req)), "Questions copied"));
+  res.status(201).json(ok(await questionsService.copy(idList(req.body?.ids), folderId, userId(req), req.body?.tracked === true), "Questions copied"));
 }));
 
 router.post("/questions/archive", handle(async (req, res) => {
@@ -193,12 +193,18 @@ router.get("/questions/:id", handle(async (req, res) => {
 // background).
 router.put("/questions/:id", handle(async (req, res) => {
   const saved = await questionsService.update(idParam(req), parseQuestionInput(req.body), userId(req));
-  regradeService.afterQuestionEdit(idParam(req));
+  // Its tracked copies changed with it.
+  for (const id of [idParam(req), ...saved.synced_copy_ids]) regradeService.afterQuestionEdit(id);
   res.json(ok(saved, "Question saved"));
 }));
 
 router.post("/questions/:id/duplicate", handle(async (req, res) => {
-  res.status(201).json(ok(await questionsService.duplicate(idParam(req), userId(req)), "Question duplicated"));
+  res.status(201).json(ok(await questionsService.duplicate(idParam(req), userId(req), req.body?.tracked === true), "Question duplicated"));
+}));
+
+// The tracked copies of a question and where they are.
+router.get("/questions/:id/tracked-copies", handle(async (req, res) => {
+  res.json(ok(await questionsService.trackedCopies(idParam(req))));
 }));
 
 // ---------- Archive page ----------
