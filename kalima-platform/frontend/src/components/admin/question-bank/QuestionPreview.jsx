@@ -6,11 +6,12 @@ import MathText from './MathText';
 import { columnLetter, mediaUrl } from './api';
 import { QuestionFontContext, useQuestionFont } from './fonts';
 
+// Easy green, medium orange, hard red, very hard deep red.
 const DIFFICULTY_STYLE = {
-    easy: 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300',
-    medium: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
-    hard: 'bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300',
-    very_hard: 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300',
+    easy: 'border-transparent bg-green-600 text-white hover:bg-green-600',
+    medium: 'border-transparent bg-orange-500 text-white hover:bg-orange-500',
+    hard: 'border-transparent bg-red-600 text-white hover:bg-red-600',
+    very_hard: 'border-transparent bg-red-950 text-white hover:bg-red-950 dark:bg-red-900 dark:hover:bg-red-900',
 };
 
 export function QuestionBadges({ q }) {
