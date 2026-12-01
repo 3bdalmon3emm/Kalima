@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
+import QuestionSerial from '@/components/exams/QuestionSerial';
 import { AArrowDown, AArrowUp, BookOpen, ChevronLeft, ChevronRight, Clock, Flag, LayoutGrid, Maximize, Send, UserRound, WifiOff, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -464,10 +465,7 @@ export default function ExamAttemptPage() {
                                     </div>
                                     <span className="flex-1" />
                                     {/* The code to quote when reporting a problem with this question. */}
-                                    <span className="flex items-center gap-1.5 whitespace-nowrap rounded-md border bg-background px-2 py-1 text-xs" title={t('take.serialHint')}>
-                                        <span className="text-muted-foreground">{t('take.serial')}</span>
-                                        <span className="font-mono font-bold tracking-wider" dir="ltr">{q.serial}</span>
-                                    </span>
+                                    <QuestionSerial serial={q.serial} className="py-1" />
                                     <Button
                                         variant="outline"
                                         size="sm"

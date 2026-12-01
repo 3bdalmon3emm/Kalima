@@ -290,6 +290,8 @@
     "endsAt": "Ends {{time}}",
     "serial": "Question code",
     "serialHint": "If something is wrong with this question, send this code to your teacher",
+    "serialCopied": "Question code copied. Send it to the admins to report a problem",
+    "serialCopyFailed": "Question code {{serial}}. Send it to the admins to report a problem",
     "flagHint": "The question number turns yellow in the bar so you can come back before submitting",
     "unflagHint": "Remove the mark",
     "markLabel": "Mark",

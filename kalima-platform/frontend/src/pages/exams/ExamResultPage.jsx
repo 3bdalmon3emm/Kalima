@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Hourglass, RotateCcw, XCircle, Volume2, HeartHandshake, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
+import QuestionSerial from '@/components/exams/QuestionSerial';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import LoadingSpinner from '@/components/ui/loading-spinner';
@@ -63,10 +64,7 @@ export function ReviewItem({ item, label, passage, passageN, shown, extra, grade
                         : !answered ? <Tag tone="wrong">{t('result.notAnswered')}</Tag>
                             : partial ? <Tag tone="muted">{t('result.partial')}</Tag>
                                 : <Tag tone="wrong">{t('result.wrong')}</Tag>}
-                <span className="ms-auto flex items-center gap-1.5 rounded-md border bg-background px-2 py-0.5 text-xs">
-                    <span className="text-muted-foreground">{t('take.serial')}</span>
-                    <span className="font-mono font-bold tracking-wider" dir="ltr">{q.serial}</span>
-                </span>
+                <QuestionSerial serial={q.serial} className="ms-auto py-0.5" />
                 {preview
                     ? <span className="text-sm font-semibold">{t('teacher.marks', { count: item.mark })}</span>
                     : <span className="text-sm font-semibold tabular-nums" dir="ltr">{pending ? '—' : formatMark(item.earned)} / {formatMark(item.mark)}</span>}
