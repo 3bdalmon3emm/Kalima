@@ -167,7 +167,7 @@ class AttemptsService {
 
   private teacherCard(userId: number) {
     return remember(`teacher-card:${userId}`, SHARED_TTL_MS, () =>
-      this.db.users.findUnique({ where: { id: userId }, select: { id: true, name: true, profile_pic_url: true, cover_url: true } }));
+      this.db.users.findUnique({ where: { id: userId }, select: { id: true, name: true, profile_pic_url: true, cover_url: true, gender: true } }));
   }
 
   private async studentCard(userId: number) {
@@ -660,7 +660,7 @@ class AttemptsService {
       ...base,
       score,
       student: student && { name: student.name, profile_pic_url: student.profile_pic_url },
-      teacher: teacher && { name: teacher.name },
+      teacher: teacher && { name: teacher.name, gender: teacher.gender },
       percent,
       passed: percent >= exam.pass_percent,
       band,

@@ -377,7 +377,9 @@
     "shareDownloaded": "الفيديو اتنزل على جهازك، تقدر تنشره",
     "shareFailed": "مقدرناش نعمل الفيديو على المتصفح ده",
     "shareBrand": "منصة كلمة التعليمية",
-    "shareTeacher": "من طلاب مستر {{name}}",
+    "shareTeacher": "من طلاب أ/ {{name}}",
+    "shareTeacher_male": "من طلاب مستر {{name}}",
+    "shareTeacher_female": "من طلاب مس {{name}}",
     "sharePhotoHint": "صورة الطالب",
     "shareReady": "الفيديو جاهز، شاركه"
   },
