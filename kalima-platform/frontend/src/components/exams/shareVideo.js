@@ -273,7 +273,7 @@ function drawFrame(ctx, t, band, p, text, images = {}) {
     // The card fades in under the badge.
     const show = Math.min(1, Math.max(0, (t - 0.5) / 0.6));
     ctx.globalAlpha = show;
-    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.fillStyle = 'rgba(0,0,0,0.6)';
     ctx.beginPath();
     ctx.roundRect(70, CARD_TOP, W - 140, CARD_H, 48);
     ctx.fill();
