@@ -24,8 +24,9 @@ const FPS = 30;
 const FONT = 'Cairo, "Noto Sans Arabic", sans-serif';
 // The handwritten-style font for the teacher line and the platform's name.
 const FANCY = '"Aref Ruqaa", Cairo, serif';
-const BADGE_Y = 430;
-const CARD_TOP = 780;
+const BADGE_Y = 360;
+const CARD_TOP = 700;
+const CARD_H = 900;
 const PHOTO_R = 135;
 
 const BACKGROUND = {
@@ -173,7 +174,7 @@ function drawPhoto(ctx, photo, hint) {
 
 // The platform's logo on a white tile, with its name beside it.
 function drawBrand(ctx, logo, brand) {
-    const y = H - 130;
+    const y = H - 150;
     const tile = 120;
     ctx.font = `700 62px ${FANCY}`;
     ctx.direction = 'rtl';
@@ -265,7 +266,7 @@ function drawFrame(ctx, t, band, p, text, images = {}) {
     const scale = (pop < 1 ? pop * 1.25 : 1) + Math.sin(t * 3) * 0.04;
     ctx.save();
     ctx.translate(W / 2, BADGE_Y);
-    ctx.scale(scale * 0.85, scale * 0.85);
+    ctx.scale(scale * 0.8, scale * 0.8);
     drawBadge(ctx, band, t);
     ctx.restore();
 
@@ -274,17 +275,18 @@ function drawFrame(ctx, t, band, p, text, images = {}) {
     ctx.globalAlpha = show;
     ctx.fillStyle = 'rgba(0,0,0,0.35)';
     ctx.beginPath();
-    ctx.roundRect(70, CARD_TOP, W - 140, 960, 48);
+    ctx.roundRect(70, CARD_TOP, W - 140, CARD_H, 48);
     ctx.fill();
     drawPhoto(ctx, images.photo, text.photoHint);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
-    fitText(ctx, text.name, 1030, 84, 900, '#fde68a');
-    fitText(ctx, text.teacher, 1125, 60, 700, '#ffffff', 'rtl', FANCY);
-    fitText(ctx, text.headline, 1225, 54, 800, '#ffffff');
-    fitText(ctx, text.exam, 1310, 46, 600, 'rgba(255,255,255,0.8)');
-    fitText(ctx, text.score, 1510, 170, 900, '#ffffff', 'ltr');
-    fitText(ctx, text.percent, 1630, 76, 800, '#86efac', 'ltr');
+    // The cheer first, then who it is for.
+    fitText(ctx, text.headline, 935, 66, 800, '#ffffff');
+    fitText(ctx, text.name, 1045, 84, 900, '#fde68a');
+    fitText(ctx, text.teacher, 1135, 60, 700, '#ffffff', 'rtl', FANCY);
+    fitText(ctx, text.exam, 1215, 44, 600, 'rgba(255,255,255,0.8)');
+    fitText(ctx, text.score, 1410, 160, 900, '#ffffff', 'ltr');
+    fitText(ctx, text.percent, 1530, 72, 800, '#86efac', 'ltr');
     ctx.globalAlpha = 1;
     drawBrand(ctx, images.logo, text.brand);
 }
