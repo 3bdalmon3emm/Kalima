@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, Circle, Link2 } from 'lucide-react';
+import { CheckCircle2, Circle, Copy, FolderOpen, Link2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import LoadingSpinner from '@/components/ui/loading-spinner';
@@ -18,34 +18,51 @@ const DIFFICULTY_STYLE = {
     very_hard: 'border-transparent bg-red-950 text-white hover:bg-red-950 dark:bg-red-900 dark:hover:bg-red-900',
 };
 
-// A tracked copy names its original; an original opens the list of its
-// tracked copies and where they are.
-function TrackedBadges({ q }) {
+// A tracked copy shows, across the top of its card, which question it was
+// copied from and in which file; an original shows how many copies follow
+// it and opens the list of them and where they are.
+export function TrackedStrip({ q }) {
     const { t } = useTranslation('questionBank');
     const [copies, setCopies] = useState(null);
     const [open, setOpen] = useState(false);
     const count = q._count?.tracked_copies || 0;
+    if (!q.tracked_from && !count) return null;
     const show = () => {
         setOpen(true);
         setCopies(null);
         qbGet(`/questions/${q.id}/tracked-copies`).then(setCopies).catch(() => setCopies([]));
     };
+    const from = q.tracked_from;
     return (
-        <>
-            {q.tracked_from && (
-                <Badge variant="outline" className="gap-1 border-sky-400 text-sky-700 dark:text-sky-300" title={q.tracked_from.folder?.name}>
-                    <Link2 className="h-3 w-3" />
-                    {t('tracked.from')}
-                    <Link to={`/admin/question-bank/questions/${q.tracked_from.id}/edit`} className="font-mono underline" dir="ltr">{q.tracked_from.serial}</Link>
-                    {q.tracked_from.folder && <span className="text-muted-foreground">· {q.tracked_from.folder.name}</span>}
-                </Badge>
+        <div className="space-y-1.5">
+            {from && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+                    <Copy className="h-4 w-4 shrink-0" />
+                    <span className="font-semibold">{t('tracked.copyOf')}</span>
+                    <Badge variant="outline" className="border-amber-400 bg-white font-mono text-amber-900 dark:bg-transparent dark:text-amber-200" dir="ltr">{from.serial}</Badge>
+                    {from.folder && (
+                        <span className="flex min-w-0 items-center gap-1">
+                            <FolderOpen className="h-4 w-4 shrink-0" />
+                            <span className="truncate">{t('tracked.inFile', { name: from.folder.name })}</span>
+                        </span>
+                    )}
+                    <Link
+                        to={`/admin/question-bank/folders/${from.folder?.id}?focus=${from.passage_id || from.id}`}
+                        className="ms-auto font-semibold underline underline-offset-4"
+                    >
+                        {t('tracked.showOriginal')}
+                    </Link>
+                </div>
             )}
             {count > 0 && (
-                <button type="button" onClick={show}>
-                    <Badge variant="outline" className="gap-1 border-sky-400 text-sky-700 hover:bg-sky-50 dark:text-sky-300 dark:hover:bg-sky-950/40">
-                        <Link2 className="h-3 w-3" />{t('tracked.copies', { count })}
-                    </Badge>
-                </button>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-sky-300 bg-sky-50 px-3 py-2 text-sm text-sky-900 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-200">
+                    <Link2 className="h-4 w-4 shrink-0" />
+                    <span className="font-semibold">{t('tracked.original')}</span>
+                    <span>{t('tracked.copies', { count })}</span>
+                    <button type="button" onClick={show} className="ms-auto font-semibold underline underline-offset-4">
+                        {t('tracked.showCopies')}
+                    </button>
+                </div>
             )}
             <Dialog open={open} onOpenChange={setOpen}>
                 <DialogContent className="sm:max-w-lg">
@@ -58,7 +75,7 @@ function TrackedBadges({ q }) {
                             {copies.map((c) => (
                                 <li key={c.id} className="flex flex-wrap items-center gap-2 rounded-md border px-3 py-2 text-sm">
                                     <Link to={`/admin/question-bank/folders/${c.folder.id}?focus=${c.passage_id || c.id}`} className="font-mono font-semibold underline" dir="ltr">{c.serial}</Link>
-                                    <span className="min-w-0 flex-1 truncate text-muted-foreground">{c.folder.breadcrumb.map((b) => b.name).join(' / ')}</span>
+                                    <span className="min-w-0 flex-1 truncate text-muted-foreground">{c.folder.breadcrumb.map((x) => x.name).join(' / ')}</span>
                                     {c.archived && <Badge variant="secondary">{t('tracked.archived')}</Badge>}
                                 </li>
                             ))}
@@ -66,8 +83,26 @@ function TrackedBadges({ q }) {
                     )}
                 </DialogContent>
             </Dialog>
-        </>
+        </div>
     );
+}
+
+// The card's edge color: amber for a tracked copy, sky for an original
+// that has copies.
+export const trackedEdge = (q) => (q.tracked_from
+    ? 'border-s-4 border-s-amber-500'
+    : q._count?.tracked_copies ? 'border-s-4 border-s-sky-500' : '');
+
+// A small mark next to the serial, so the badges row says it too.
+function TrackedMark({ q }) {
+    const { t } = useTranslation('questionBank');
+    if (q.tracked_from) {
+        return <Badge className="gap-1 border-transparent bg-amber-500 text-white hover:bg-amber-500"><Copy className="h-3 w-3" />{t('tracked.copyBadge')}</Badge>;
+    }
+    if (q._count?.tracked_copies) {
+        return <Badge className="gap-1 border-transparent bg-sky-600 text-white hover:bg-sky-600"><Link2 className="h-3 w-3" />{t('tracked.originalBadge')}</Badge>;
+    }
+    return null;
 }
 
 export function QuestionBadges({ q }) {
@@ -83,7 +118,7 @@ export function QuestionBadges({ q }) {
                     {q.category.name}{q.subcategory ? ` / ${q.subcategory.name}` : ''}
                 </Badge>
             )}
-            <TrackedBadges q={q} />
+            <TrackedMark q={q} />
         </div>
     );
 }

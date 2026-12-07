@@ -17,7 +17,7 @@ import {
 import LoadingSpinner from '@/components/ui/loading-spinner';
 import { levelTitle } from '@/lib/levelUtils';
 import SortableList from '@/components/admin/question-bank/SortableList';
-import QuestionPreview, { QuestionBadges } from '@/components/admin/question-bank/QuestionPreview';
+import QuestionPreview, { QuestionBadges, TrackedStrip, trackedEdge } from '@/components/admin/question-bank/QuestionPreview';
 import {
     CategoriesDialog, CopyToDialog, LevelsDialog, NameDialog, showError,
 } from '@/components/admin/question-bank/BankDialogs';
@@ -288,7 +288,7 @@ export default function BankFolderPage() {
     const questionCard = (q, handle, { child = false } = {}) => (
         <div
             id={`q-${q.id}`}
-            className={`rounded-lg border bg-card p-4 space-y-3 transition-shadow ${focusId === q.id ? 'ring-2 ring-primary shadow-lg' : ''} ${child ? 'bg-muted/30' : ''}`}
+            className={`rounded-lg border bg-card p-4 space-y-3 transition-shadow ${focusId === q.id ? 'ring-2 ring-primary shadow-lg' : ''} ${child ? 'bg-muted/30' : ''} ${trackedEdge(q)}`}
         >
             <div className="flex items-start gap-2">
                 {!filtered && handle}
@@ -298,6 +298,7 @@ export default function BankFolderPage() {
                 <div className="flex-1 min-w-0"><QuestionBadges q={q} /></div>
                 <QuestionActions q={q} onDuplicate={duplicate} onCopy={setCopyIds} onArchive={archiveQuestions} />
             </div>
+            <TrackedStrip q={q} />
             <QuestionPreview q={q} />
             {q.type === 'passage' && (
                 <div className="space-y-2 border-s-2 border-primary/30 ps-3">

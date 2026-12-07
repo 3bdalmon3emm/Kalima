@@ -349,6 +349,8 @@
     "shareDownloaded": "The video was saved to your device",
     "shareFailed": "This browser cannot make the video",
     "shareBrand": "Kalima Educational Platform",
+    "shareTeacher": "A student of Mr. {{name}}",
+    "sharePhotoHint": "Student photo",
     "shareReady": "Video ready, share it"
   },
   "results": {

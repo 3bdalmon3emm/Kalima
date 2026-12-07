@@ -630,7 +630,7 @@ class AttemptsService {
       orderBy: { attempt_no: "asc" },
       select: { id: true, attempt_no: true, status: true, score: true, total: true, redo_locked: true },
     });
-    const link = await this.db.ex_links.findUniqueOrThrow({ where: { id: attempt.link_id }, select: { code: true, ends_at: true, closed_at: true } });
+    const link = await this.db.ex_links.findUniqueOrThrow({ where: { id: attempt.link_id }, select: { code: true, ends_at: true, closed_at: true, teacher_user_id: true } });
     const base = {
       id: attempt.id,
       code: link.code,
@@ -650,9 +650,17 @@ class AttemptsService {
     const redo = this.redoState(exam, attempts);
     const best = Math.max(...attempts.filter((a) => a.status === "done").map((a) => num(a.score)));
     const shown = this.answersShown(exam, attempts, link);
+    // For the celebration video: the student with their photo, and the
+    // teacher whose link they came through.
+    const [student, teacher] = band === "fail" ? [null, null] : await Promise.all([
+      this.studentCard(studentId),
+      link.teacher_user_id ? this.teacherCard(link.teacher_user_id) : null,
+    ]);
     return {
       ...base,
       score,
+      student: student && { name: student.name, profile_pic_url: student.profile_pic_url },
+      teacher: teacher && { name: teacher.name },
       percent,
       passed: percent >= exam.pass_percent,
       band,

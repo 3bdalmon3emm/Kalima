@@ -13,6 +13,7 @@ import { QuestionFontContext, useQuestionFont } from '@/components/admin/questio
 import { columnLetter } from '@/components/admin/question-bank/api';
 import { formatMark } from '@/components/admin/exams/api';
 import { translateBackendMessage } from '@/lib/utils';
+import { getImageUrl } from '@/lib/storeUtils';
 import Celebration, { CelebrationBadge } from '@/components/exams/Celebration';
 import { Media } from '@/components/exams/QuestionView';
 import AppealBox from '@/components/exams/AppealBox';
@@ -230,12 +231,14 @@ export default function ExamResultPage() {
         try {
             setVideo(await makeShareVideo(result.band, {
                 headline: t(`result.headline.${result.band}`),
-                name: user?.name || '',
+                name: result.student?.name || user?.name || '',
+                teacher: result.teacher?.name ? t('result.shareTeacher', { name: result.teacher.name }) : '',
+                photoHint: t('result.sharePhotoHint'),
                 exam: result.exam?.name || '',
                 score: `${formatMark(result.score)} / ${formatMark(result.total)}`,
                 percent: `${result.percent}%`,
                 brand: t('result.shareBrand'),
-            }, result.sound));
+            }, result.sound, getImageUrl(result.student?.profile_pic_url)));
         } catch {
             toast.error(t('result.shareFailed'));
         } finally {

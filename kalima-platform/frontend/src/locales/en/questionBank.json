@@ -242,6 +242,13 @@
     "noCategory": "No category"
   },
   "tracked": {
+    "copyOf": "Tracked copy of question",
+    "inFile": "in: {{name}}",
+    "showOriginal": "Show original",
+    "original": "Original question",
+    "showCopies": "Show copies",
+    "copyBadge": "Tracked copy",
+    "originalBadge": "Original",
     "from": "Copied from",
     "copies_one": "1 tracked copy",
     "copies_other": "{{count}} tracked copies",

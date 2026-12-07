@@ -37,7 +37,7 @@ const fullInclude = {
   category: { select: { id: true, name: true } },
   subcategory: { select: { id: true, name: true } },
   // Tracked copies: where this one came from, and how many follow it.
-  tracked_from: { select: { id: true, serial: true, folder: { select: { id: true, name: true } } } },
+  tracked_from: { select: { id: true, serial: true, passage_id: true, folder: { select: { id: true, name: true } } } },
   _count: { select: { tracked_copies: true } },
 };
 

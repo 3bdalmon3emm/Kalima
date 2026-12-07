@@ -5,10 +5,13 @@ import { __iconNode as partyIcon } from 'lucide-react/dist/esm/icons/party-poppe
 import { __iconNode as trophyIcon } from 'lucide-react/dist/esm/icons/trophy.js';
 import { __iconNode as crownIcon } from 'lucide-react/dist/esm/icons/crown.js';
 import { __iconNode as sparklesIcon } from 'lucide-react/dist/esm/icons/sparkles.js';
+import { __iconNode as userIcon } from 'lucide-react/dist/esm/icons/user-round.js';
+import logoUrl from '@/assets/Logo.webp';
 
 // The celebration as a short video a student can post (a story-sized
 // 1080×1920 clip): the band's animation drawn on a canvas, with the
-// student's name, the exam, the score and the percent. Recorded in real
+// student's photo and name, their teacher, the exam, the score and the
+// percent, and the platform's logo and name at the bottom. Recorded in real
 // time, so it takes as long as the clip. MP4 where the browser can record
 // it (WhatsApp and Instagram take it), otherwise WebM. The sound is the one
 // the page plays: the band's uploaded sound, else the built-in one.
@@ -19,6 +22,11 @@ const H = 1920;
 const MIN_SECONDS = 6;
 const FPS = 30;
 const FONT = 'Cairo, "Noto Sans Arabic", sans-serif';
+// The handwritten-style font for the teacher line and the platform's name.
+const FANCY = '"Aref Ruqaa", Cairo, serif';
+const BADGE_Y = 430;
+const CARD_TOP = 780;
+const PHOTO_R = 135;
 
 const BACKGROUND = {
     pass: ['#0c4a6e', '#082f49'],
@@ -117,18 +125,79 @@ function star(ctx, x, y, r, color) {
 }
 
 // Shrinks a line until it fits the width.
-function fitText(ctx, text, y, maxSize, weight, color, dir = 'rtl') {
+function fitText(ctx, text, y, maxSize, weight, color, dir = 'rtl', family = FONT) {
+    if (!text) return;
     let size = maxSize;
     ctx.direction = dir;
     do {
-        ctx.font = `${weight} ${size}px ${FONT}`;
+        ctx.font = `${weight} ${size}px ${family}`;
         size -= 4;
     } while (ctx.measureText(text).width > W - 140 && size > 28);
     ctx.fillStyle = color;
     ctx.fillText(text, W / 2, y);
 }
 
-function drawFrame(ctx, t, band, p, text) {
+// The student's photo in a ringed circle; without one, an empty avatar
+// that says "student photo".
+function drawPhoto(ctx, photo, hint) {
+    const cx = W / 2;
+    const cy = CARD_TOP;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, PHOTO_R + 12, 0, Math.PI * 2);
+    ctx.fillStyle = '#fde68a';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx, cy, PHOTO_R, 0, Math.PI * 2);
+    ctx.clip();
+    if (photo) {
+        // Cover: fill the circle, cropping the longer side.
+        const k = Math.max((PHOTO_R * 2) / photo.width, (PHOTO_R * 2) / photo.height);
+        const w = photo.width * k;
+        const h = photo.height * k;
+        ctx.drawImage(photo, cx - w / 2, cy - h / 2, w, h);
+    } else {
+        ctx.fillStyle = '#e5e7eb';
+        ctx.fillRect(cx - PHOTO_R, cy - PHOTO_R, PHOTO_R * 2, PHOTO_R * 2);
+        ctx.translate(cx, cy - 28);
+        drawIcon(ctx, userIcon, 150, { color: '#9ca3af', width: 1.8 });
+        ctx.translate(-cx, -(cy - 28));
+        ctx.textAlign = 'center';
+        ctx.direction = 'rtl';
+        ctx.font = `700 30px ${FONT}`;
+        ctx.fillStyle = '#4b5563';
+        ctx.fillText(hint, cx, cy + 88);
+    }
+    ctx.restore();
+}
+
+// The platform's logo on a white tile, with its name beside it.
+function drawBrand(ctx, logo, brand) {
+    const y = H - 130;
+    const tile = 120;
+    ctx.font = `700 62px ${FANCY}`;
+    ctx.direction = 'rtl';
+    const textW = ctx.measureText(brand).width;
+    const gap = 28;
+    const total = (logo ? tile + gap : 0) + textW;
+    const right = (W + total) / 2;
+    if (logo) {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.roundRect(right - tile, y - tile / 2, tile, tile, 28);
+        ctx.fill();
+        const k = Math.min((tile - 20) / logo.width, (tile - 20) / logo.height);
+        ctx.drawImage(logo, right - tile / 2 - (logo.width * k) / 2, y - (logo.height * k) / 2, logo.width * k, logo.height * k);
+    }
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(brand, right - (logo ? tile + gap : 0), y + 6);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+}
+
+function drawFrame(ctx, t, band, p, text, images = {}) {
     const [top, bottom] = BACKGROUND[band];
     const bg = ctx.createLinearGradient(0, 0, 0, H);
     bg.addColorStop(0, top);
@@ -138,7 +207,7 @@ function drawFrame(ctx, t, band, p, text) {
 
     // Light rays behind the badge.
     ctx.save();
-    ctx.translate(W / 2, 640);
+    ctx.translate(W / 2, BADGE_Y);
     ctx.rotate(t * 0.25);
     ctx.fillStyle = 'rgba(255,255,255,0.06)';
     for (let i = 0; i < 16; i++) {
@@ -195,8 +264,8 @@ function drawFrame(ctx, t, band, p, text) {
     const pop = Math.min(1, t / 0.6);
     const scale = (pop < 1 ? pop * 1.25 : 1) + Math.sin(t * 3) * 0.04;
     ctx.save();
-    ctx.translate(W / 2, 640);
-    ctx.scale(scale, scale);
+    ctx.translate(W / 2, BADGE_Y);
+    ctx.scale(scale * 0.85, scale * 0.85);
     drawBadge(ctx, band, t);
     ctx.restore();
 
@@ -205,17 +274,32 @@ function drawFrame(ctx, t, band, p, text) {
     ctx.globalAlpha = show;
     ctx.fillStyle = 'rgba(0,0,0,0.35)';
     ctx.beginPath();
-    ctx.roundRect(70, 930, W - 140, 760, 48);
+    ctx.roundRect(70, CARD_TOP, W - 140, 960, 48);
     ctx.fill();
+    drawPhoto(ctx, images.photo, text.photoHint);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
-    fitText(ctx, text.headline, 1040, 64, 800, '#ffffff');
-    fitText(ctx, text.name, 1170, 84, 900, '#fde68a');
-    fitText(ctx, text.exam, 1270, 54, 600, 'rgba(255,255,255,0.85)');
-    fitText(ctx, text.score, 1480, 170, 900, '#ffffff', 'ltr');
-    fitText(ctx, text.percent, 1610, 76, 800, '#86efac', 'ltr');
+    fitText(ctx, text.name, 1030, 84, 900, '#fde68a');
+    fitText(ctx, text.teacher, 1125, 60, 700, '#ffffff', 'rtl', FANCY);
+    fitText(ctx, text.headline, 1225, 54, 800, '#ffffff');
+    fitText(ctx, text.exam, 1310, 46, 600, 'rgba(255,255,255,0.8)');
+    fitText(ctx, text.score, 1510, 170, 900, '#ffffff', 'ltr');
+    fitText(ctx, text.percent, 1630, 76, 800, '#86efac', 'ltr');
     ctx.globalAlpha = 1;
-    fitText(ctx, text.brand, H - 90, 44, 700, 'rgba(255,255,255,0.7)');
+    drawBrand(ctx, images.logo, text.brand);
+}
+
+// An image as a bitmap the canvas can draw without being locked: read
+// through fetch, so an image the browser may not share is just left out.
+async function bitmap(url) {
+    if (!url) return null;
+    try {
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        return await createImageBitmap(await res.blob());
+    } catch {
+        return null;
+    }
 }
 
 function videoType() {
@@ -253,9 +337,10 @@ async function soundTrack(band, soundUrl, audio) {
     return { tracks: out.stream.getAudioTracks(), play, length };
 }
 
-// text: { headline, name, exam, score, percent, brand }; soundUrl: the band's
-// uploaded sound, if any. Resolves to a File.
-export async function makeShareVideo(band, text, soundUrl = null) {
+// text: { headline, name, teacher, exam, score, percent, brand, photoHint };
+// soundUrl: the band's uploaded sound, if any; photoUrl: the student's
+// photo, if any. Resolves to a File.
+export async function makeShareVideo(band, text, soundUrl = null, photoUrl = null) {
     const type = videoType();
     if (!type) throw new Error('video recording is not supported');
     // Made before any wait, while the tap still counts, or phones keep it
@@ -264,22 +349,28 @@ export async function makeShareVideo(band, text, soundUrl = null) {
     const audio = Ctx ? new Ctx() : null;
     audio?.resume().catch(() => {});
     try {
-        await Promise.all([document.fonts.load(`900 80px Cairo`), document.fonts.load(`600 54px Cairo`)]).catch(() => {});
-        const sound = await soundTrack(band, soundUrl, audio);
-        return await record(band, text, type, sound);
+        const [, sound, photo, logo] = await Promise.all([
+            Promise.all([
+                document.fonts.load(`900 80px Cairo`), document.fonts.load(`600 54px Cairo`), document.fonts.load(`700 60px "Aref Ruqaa"`),
+            ]).catch(() => {}),
+            soundTrack(band, soundUrl, audio),
+            bitmap(photoUrl),
+            bitmap(logoUrl),
+        ]);
+        return await record(band, text, type, sound, { photo, logo });
     } finally {
         setTimeout(() => audio?.close().catch(() => {}), 500);
     }
 }
 
-async function record(band, text, type, sound) {
+async function record(band, text, type, sound, images) {
     const seconds = Math.max(MIN_SECONDS, Math.min(sound.length + 0.5, 15));
     const canvas = document.createElement('canvas');
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext('2d');
     const p = particles(band, seconds);
-    drawFrame(ctx, 0, band, p, text);
+    drawFrame(ctx, 0, band, p, text, images);
 
     const stream = new MediaStream([...canvas.captureStream(FPS).getVideoTracks(), ...sound.tracks]);
     const recorder = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 6_000_000 });
@@ -296,7 +387,7 @@ async function record(band, text, type, sound) {
     await new Promise((resolve) => {
         const step = () => {
             const t = (performance.now() - begin) / 1000;
-            drawFrame(ctx, Math.min(t, seconds), band, p, text);
+            drawFrame(ctx, Math.min(t, seconds), band, p, text, images);
             if (t >= seconds) resolve();
             else setTimeout(step, 1000 / FPS);
         };
