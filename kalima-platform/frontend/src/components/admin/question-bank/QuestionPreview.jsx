@@ -9,6 +9,7 @@ import { qbGet } from './api';
 import MathText from './MathText';
 import { columnLetter, mediaUrl } from './api';
 import { QuestionFontContext, useQuestionFont } from './fonts';
+import AudioPlayer from '@/components/ui/audio-player';
 
 // Easy green, medium orange, hard red, very hard deep red.
 const DIFFICULTY_STYLE = {
@@ -127,7 +128,7 @@ function Media({ image, audio, small }) {
     return (
         <>
             {image?.url && <img src={mediaUrl(image.url)} alt="" className={small ? 'max-h-16 rounded border' : 'max-h-48 rounded border'} />}
-            {audio?.url && <audio src={mediaUrl(audio.url)} controls className="max-w-full h-9" />}
+            {audio?.url && <AudioPlayer src={mediaUrl(audio.url)} compact />}
         </>
     );
 }

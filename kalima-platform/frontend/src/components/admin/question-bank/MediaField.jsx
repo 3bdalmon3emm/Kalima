@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import LoadingSpinner from '@/components/ui/loading-spinner';
 import { translateBackendMessage } from '@/lib/utils';
 import { mediaUrl, uploadMedia } from './api';
+import AudioPlayer from '@/components/ui/audio-player';
 
 // Recorder types in order of preference; the server takes the plain type
 // (without ";codecs=..."), so the file is named and typed from it.
@@ -110,7 +111,7 @@ export default function MediaField({ kind = 'image', bankId, value, onChange, co
                 {kind === 'image' ? (
                     <img src={mediaUrl(value.url)} alt="" className={compact ? 'max-h-24 rounded border' : 'max-h-56 rounded border'} />
                 ) : (
-                    <audio src={mediaUrl(value.url)} controls className="max-w-full" />
+                    <AudioPlayer src={mediaUrl(value.url)} className="w-[min(28rem,80vw)]" />
                 )}
                 {removeButton(() => onChange(null), t('media.remove'))}
             </div>
@@ -129,7 +130,7 @@ export default function MediaField({ kind = 'image', bankId, value, onChange, co
     } else if (canRecord && take) {
         body = (
             <div className="flex flex-wrap items-center gap-2">
-                <audio src={take.url} controls className="max-w-full" />
+                <AudioPlayer src={take.url} className="min-w-[16rem] flex-1" />
                 <Button type="button" size="sm" disabled={uploading} onClick={() => upload(take.file)}>
                     {uploading ? <LoadingSpinner className="h-4 w-4" /> : <Check className="h-4 w-4" />}{t('media.use')}
                 </Button>

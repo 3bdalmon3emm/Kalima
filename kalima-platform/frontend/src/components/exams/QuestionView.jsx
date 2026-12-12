@@ -6,12 +6,13 @@ import { Textarea } from '@/components/ui/textarea';
 import LoadingSpinner from '@/components/ui/loading-spinner';
 import MathText from '@/components/admin/question-bank/MathText';
 import { columnLetter, mediaUrl } from '@/components/admin/question-bank/api';
+import AudioPlayer from '@/components/ui/audio-player';
 
 export function Media({ image, audio, className = 'max-h-72' }) {
     return (
         <>
             {image?.url && <img src={mediaUrl(image.url)} alt="" className={`${className} max-w-full rounded border bg-white`} draggable={false} />}
-            {audio?.url && <audio src={mediaUrl(audio.url)} controls controlsList="nodownload" className="w-full max-w-md" />}
+            {audio?.url && <AudioPlayer src={mediaUrl(audio.url)} />}
         </>
     );
 }
