@@ -350,8 +350,6 @@
     "shareFailed": "This browser cannot make the video",
     "shareBrand": "Kalima Educational Platform",
     "shareTeacher": "A student of {{name}}",
-    "shareTeacher_male": "A student of Mr. {{name}}",
-    "shareTeacher_female": "A student of Ms. {{name}}",
     "sharePhotoHint": "Student photo",
     "shareReady": "Video ready, share it"
   },

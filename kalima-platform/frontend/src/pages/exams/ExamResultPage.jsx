@@ -232,7 +232,7 @@ export default function ExamResultPage() {
             setVideo(await makeShareVideo(result.band, {
                 headline: t(`result.headline.${result.band}`),
                 name: result.student?.name || user?.name || '',
-                teacher: result.teacher?.name ? t('result.shareTeacher', { name: result.teacher.name, context: result.teacher.gender || undefined }) : '',
+                teacher: result.teacher?.name ? t('result.shareTeacher', { name: result.teacher.name }) : '',
                 photoHint: t('result.sharePhotoHint'),
                 exam: result.exam?.name || '',
                 score: `${formatMark(result.score)} / ${formatMark(result.total)}`,
