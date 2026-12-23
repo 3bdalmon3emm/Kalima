@@ -44,8 +44,17 @@ export default function ImportDialog({ open, folderId, onClose, onImported }) {
     };
     useEffect(() => () => clearInterval(timer.current), []);
 
+    // While the import runs the page stays: closing or reloading asks first.
+    const importing = job?.status === 'importing' || (busy && !!report);
+    useEffect(() => {
+        if (!importing) return undefined;
+        const stay = (e) => { e.preventDefault(); e.returnValue = ''; };
+        window.addEventListener('beforeunload', stay);
+        return () => window.removeEventListener('beforeunload', stay);
+    }, [importing]);
+
     const close = () => {
-        if (job?.status === 'importing') return;
+        if (importing) return;
         if (report && !job) qbSend('delete', `/imports/${report.job_id}`).catch(() => {});
         reset();
         onClose();
@@ -106,7 +115,12 @@ export default function ImportDialog({ open, folderId, onClose, onImported }) {
 
     return (
         <Dialog open={open} onOpenChange={(v) => !v && close()}>
-            <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogContent
+                className="sm:max-w-2xl max-h-[90vh] overflow-y-auto"
+                showCloseButton={!importing}
+                onInteractOutside={(e) => importing && e.preventDefault()}
+                onEscapeKeyDown={(e) => importing && e.preventDefault()}
+            >
                 <DialogHeader>
                     <DialogTitle>{t('import.title')}</DialogTitle>
                     <DialogDescription>{t('import.description')}</DialogDescription>
@@ -167,11 +181,31 @@ export default function ImportDialog({ open, folderId, onClose, onImported }) {
                             <>
                                 <p className="text-sm">{t('import.importing')}</p>
                                 <Progress value={percent} />
-                                <p className="text-xs text-muted-foreground text-center">{percent}%</p>
+                                <p className="text-xs text-muted-foreground text-center">
+                                    {percent}% · {t('import.progressCount', { done: job.progress?.done ?? 0, total: job.progress?.total ?? 0 })}
+                                </p>
+                                <p className="text-sm font-medium text-amber-700 dark:text-amber-400 text-center">{t('import.stayHere')}</p>
                             </>
                         )}
                         {job.status === 'done' && (
-                            <p className="flex items-center gap-2 text-green-700 dark:text-green-400"><CheckCircle2 className="h-5 w-5" />{t('import.done', { count: job.imported })}</p>
+                            <div className="space-y-3">
+                                <p className="flex items-center gap-2 text-green-700 dark:text-green-400 font-medium"><CheckCircle2 className="h-5 w-5" />{t('import.done', { count: job.imported })}</p>
+                                {report.failed_rows > 0 && (
+                                    <div className="rounded-lg border p-3 space-y-2">
+                                        <p className="text-sm font-medium text-destructive">{t('import.skipped', { count: report.failed_rows })}</p>
+                                        <ul className="space-y-1.5">{errors.map((i, k) => <IssueLine key={k} issue={i} />)}</ul>
+                                    </div>
+                                )}
+                                {report.new_categories.length > 0 && (
+                                    <p className="text-sm"><span className="font-medium">{t('import.createdCategories')}</span> {report.new_categories.join('، ')}</p>
+                                )}
+                                {warnings.length > 0 && (
+                                    <div className="rounded-lg border p-3 space-y-2">
+                                        <p className="text-sm font-medium">{t('import.warningsTitle')}</p>
+                                        <ul className="space-y-1.5">{warnings.map((i, k) => <IssueLine key={k} issue={i} />)}</ul>
+                                    </div>
+                                )}
+                            </div>
                         )}
                         {job.status === 'failed' && (
                             <p className="flex items-center gap-2 text-destructive"><XCircle className="h-5 w-5" />{t('import.failedNothing')}</p>

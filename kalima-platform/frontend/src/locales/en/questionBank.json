@@ -350,6 +350,10 @@
       "image_unreadable": "The picture \"{{name}}\" cannot be read. Save it as PNG or JPG and put it in again.",
       "rule": "The question is incomplete: {{message}}",
       "reference_exists": "The reference number \"{{value}}\" is already in the bank."
-    }
+    },
+    "progressCount": "{{done}} of {{total}}",
+    "stayHere": "Stay on this page until the import finishes.",
+    "skipped": "{{count}} rows were not imported because of these problems:",
+    "createdCategories": "New categories created:"
   }
 }

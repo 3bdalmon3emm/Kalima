@@ -356,6 +356,10 @@
       "image_unreadable": "الصورة \"{{name}}\" مش مقروءة. احفظها PNG أو JPG وحطها تاني.",
       "rule": "السؤال مش كامل: {{message}}",
       "reference_exists": "الرقم المرجعي \"{{value}}\" موجود قبل كده في البنك."
-    }
+    },
+    "progressCount": "{{done}} من {{total}}",
+    "stayHere": "خليك في الصفحة دي لحد ما الرفع يخلص، وماتقفلهاش.",
+    "skipped": "{{count}} صف ماترفعوش بسبب المشاكل دي:",
+    "createdCategories": "تصنيفات اتعملت جديد:"
   }
 }
