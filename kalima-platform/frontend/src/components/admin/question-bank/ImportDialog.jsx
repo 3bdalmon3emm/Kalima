@@ -129,7 +129,10 @@ export default function ImportDialog({ open, folderId, bankId, onClose, onImport
     };
 
     const errors = report?.issues.filter((i) => !i.warning) ?? [];
-    const warnings = report?.issues.filter((i) => i.warning) ?? [];
+    // Questions already in the folder whose answer in the file is different.
+    const isDiffers = (i) => i.code.startsWith('answer_differs');
+    const differs = report?.issues.filter(isDiffers) ?? [];
+    const warnings = report?.issues.filter((i) => i.warning && !isDiffers(i)) ?? [];
     const percent = job?.progress?.total ? Math.round((job.progress.done / job.progress.total) * 100) : 0;
 
     return (
@@ -202,6 +205,13 @@ export default function ImportDialog({ open, folderId, bankId, onClose, onImport
                                 <ul className="space-y-1.5">{warnings.map((i, k) => <IssueLine key={k} issue={i} />)}</ul>
                             </div>
                         )}
+                        {differs.length > 0 && (
+                            <div className="rounded-lg border border-amber-500/60 p-3 space-y-2">
+                                <p className="text-sm font-medium">{t('import.differsTitle')}</p>
+                                <ul className="space-y-1.5">{differs.map((i, k) => <IssueLine key={k} issue={i} />)}</ul>
+                                <p className="text-xs text-muted-foreground">{t('import.differsHint')}</p>
+                            </div>
+                        )}
                         {report.failed_rows > 0 && report.ready > 0 && <p className="text-xs text-muted-foreground">{t('import.partialHint')}</p>}
                         {!report.ready && report.already > 0 && !report.failed_rows && <p className="text-sm font-medium">{t('import.nothingNew')}</p>}
                     </div>
@@ -222,7 +232,14 @@ export default function ImportDialog({ open, folderId, bankId, onClose, onImport
                         {job.status === 'done' && (
                             <div className="space-y-3">
                                 <p className="flex items-center gap-2 text-green-700 dark:text-green-400 font-medium"><CheckCircle2 className="h-5 w-5" />{t('import.done', { count: job.imported })}</p>
-                                {report.already > 0 && <p className="text-sm">{t('import.alreadySkipped', { count: report.already })}</p>}
+                                {job.already > 0 && <p className="text-sm">{t('import.alreadySkipped', { count: job.already })}</p>}
+                                {differs.length > 0 && (
+                                    <div className="rounded-lg border border-amber-500/60 p-3 space-y-2">
+                                        <p className="text-sm font-medium">{t('import.differsTitle')}</p>
+                                        <ul className="space-y-1.5">{differs.map((i, k) => <IssueLine key={k} issue={i} />)}</ul>
+                                        <p className="text-xs text-muted-foreground">{t('import.differsHint')}</p>
+                                    </div>
+                                )}
                                 {report.failed_rows > 0 && (
                                     <div className="rounded-lg border p-3 space-y-2">
                                         <p className="text-sm font-medium text-destructive">{t('import.skipped', { count: report.failed_rows })}</p>

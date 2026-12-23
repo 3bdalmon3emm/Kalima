@@ -356,5 +356,18 @@
   "Pick at least one account type": "اختر نوع حساب واحدًا على الأقل",
   "Pick at least one column": "اختر عمودًا واحدًا على الأقل",
   "Email already in use": "البريد الإلكتروني مسجّل بالفعل لحساب آخر",
-  "Phone number already in use": "رقم الهاتف مسجّل بالفعل لحساب آخر"
+  "Phone number already in use": "رقم الهاتف مسجّل بالفعل لحساب آخر",
+  "Choose the Excel file": "اختار ملف الإكسل",
+  "Files must be 400 MB or smaller together": "الملفات مع بعض لازم تكون 400 ميجا أو أقل",
+  "Files must be 400 MB or smaller": "الملف لازم يكون 400 ميجا أو أقل",
+  "The Excel file is too big": "ملف الإكسل كبير جدًا. قسم الأسئلة على كذا ملف.",
+  "This is not an Excel (.xlsx) file": "الملف ده مش ملف إكسل (xlsx)",
+  "The media file is not a ZIP file": "ملف الصور والأصوات مش ملف ZIP",
+  "This file is being imported": "الملف ده بيترفع دلوقتي",
+  "This file was already imported": "الملف ده اترفع قبل كده",
+  "Another file is being imported into this folder": "فيه ملف تاني بيترفع في الفولدر ده دلوقتي. استنى لما يخلص وجرب تاني.",
+  "This upload expired. Choose the file again.": "المراجعة دي انتهت. اختار الملف تاني.",
+  "The media file must be a .zip file": "ملف الصور والأصوات لازم يكون ZIP",
+  "The questions file must be an .xlsx file": "ملف الأسئلة لازم يكون xlsx",
+  "Send one Excel file and at most one ZIP file": "ابعت ملف إكسل واحد وملف ZIP واحد بالكتير"
 }

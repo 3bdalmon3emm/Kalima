@@ -47,6 +47,8 @@ interface Job {
   status: "checked" | "importing" | "done" | "failed";
   progress: { done: number; total: number };
   imported: number;
+  // Questions left out because the folder already had them.
+  already: number;
   error: string | null;
 }
 
@@ -88,7 +90,7 @@ class ExcelImportService {
 
     const job: Job = {
       id, user_id: userId, folder_id: folderId, bank_id: foldersService.bankIdOf(folder), dir,
-      created_at: Date.now(), status: "checked", progress: { done: 0, total: 0 }, imported: 0, error: null,
+      created_at: Date.now(), status: "checked", progress: { done: 0, total: 0 }, imported: 0, already: 0, error: null,
     };
     try {
       const { report, close } = await this.analyse(job);
@@ -203,7 +205,7 @@ class ExcelImportService {
     // A question left out as already there needs no note about its number.
     const notes = issues.filter((i) => !(i.code === "reference_exists" && already.skip.has(i.row!)));
     issues.length = 0;
-    issues.push(...notes);
+    issues.push(...notes, ...already.differs);
     const failedRows = new Set(parsed.rows.map((r) => r.row).filter((r) => !ok.some((d) => d.row === r)));
     issues.sort((a, b) => (a.sheet === b.sheet ? (a.row ?? 0) - (b.row ?? 0) : a.sheet === "file" ? -1 : a.sheet === "questions" ? -1 : 1));
     const report: Report = {
@@ -224,24 +226,32 @@ class ExcelImportService {
   // twice. A question counts as the same when its type, text, options and
   // reference number match; a question with no text at all (only pictures)
   // is never taken for another one. A passage already there keeps its place
-  // and gets only its new questions.
+  // and gets only its new questions. The import never changes a question that
+  // is there (students may have taken it), so a different answer is reported.
   private async alreadyInFolder(folderId: number, drafts: Draftx[]) {
     const skip = new Set<number>();
+    const differs: Issue[] = [];
     const passageIds = new Map<number, number>();
     const rows = await this.db.qb_questions.findMany({
       where: { folder_id: folderId, archived_at: null },
       select: {
         id: true, passage_id: true, type: true, stem_text: true, reference_no: true,
-        options: { where: { removed_at: null }, orderBy: [{ sort_order: "asc" }, { id: "asc" }], select: { text: true, image_id: true } },
-        matching_items: { where: { removed_at: null }, orderBy: [{ side: "asc" }, { sort_order: "asc" }, { id: "asc" }], select: { text: true, image_id: true } },
+        explanation_mode: true, explanation_text: true,
+        options: { where: { removed_at: null }, orderBy: [{ sort_order: "asc" }, { id: "asc" }], select: { text: true, image_id: true, is_correct: true } },
+        matching_items: { where: { removed_at: null }, orderBy: [{ side: "asc" }, { sort_order: "asc" }, { id: "asc" }], select: { id: true, side: true, text: true, image_id: true, match_item_id: true } },
       },
     });
-    if (!rows.length) return { skip, passageIds };
+    if (!rows.length) return { skip, passageIds, differs };
     const top = new Map<string, number>();
     const children = new Set<string>();
+    // The answers found in the folder for each question.
+    const answers = new Map<string, Set<string>>();
     for (const r of rows) {
       const key = fingerprint(r.type, r.stem_text, r.options, r.matching_items, r.reference_no);
-      if (r.passage_id === null) { if (!top.has(key)) top.set(key, r.id); } else children.add(`${r.passage_id}|${key}`);
+      const full = `${r.passage_id ?? ""}|${key}`;
+      if (r.passage_id === null) { if (!top.has(key)) top.set(key, r.id); } else children.add(full);
+      if (!answers.has(full)) answers.set(full, new Set());
+      answers.get(full)!.add(answerOf(r.type, r, r.matching_items.map((m) => ({ side: m.side, key: m.id, match: m.match_item_id }))));
     }
     const keyOf = (d: Draftx) => fingerprint(
       d.type, d.stem_text,
@@ -249,20 +259,35 @@ class ExcelImportService {
       d.matching_items.map((m) => ({ text: m.text, image_id: m.image ? 1 : null })),
       d.reference_no,
     );
+    const compare = (d: Draftx, full: string) => {
+      const inFolder = [...answers.get(full)!];
+      const inFile = answerOf(d.type, d, d.matching_items.map((m) => ({ side: m.side, key: m.key, match: m.match_key })));
+      if (inFolder.includes(inFile)) return;
+      const numbers = d.options.length > 0;
+      differs.push({
+        sheet: "questions", row: d.row, warning: true,
+        code: numbers ? "answer_differs" : "answer_differs_text",
+        params: numbers ? { file: inFile, bank: inFolder[0] } : undefined,
+      });
+    };
     const hasText = (d: Draftx) => !!(d.stem_text || d.options.some((o) => o.text) || d.matching_items.some((m) => m.text));
     for (const d of drafts) {
       if (d.passage_no !== null || !hasText(d)) continue;
       const id = top.get(keyOf(d));
       if (id === undefined) continue;
       skip.add(d.row);
+      compare(d, `|${keyOf(d)}`);
       if (d.type === "passage") passageIds.set(d.no, id);
     }
     for (const d of drafts) {
       if (d.passage_no === null || !hasText(d)) continue;
       const pid = passageIds.get(d.passage_no);
-      if (pid !== undefined && children.has(`${pid}|${keyOf(d)}`)) skip.add(d.row);
+      const full = `${pid}|${keyOf(d)}`;
+      if (pid === undefined || !children.has(full)) continue;
+      skip.add(d.row);
+      compare(d, full);
     }
-    return { skip, passageIds };
+    return { skip, passageIds, differs };
   }
 
   private async resolveMedia(
@@ -358,6 +383,12 @@ class ExcelImportService {
     if (job.status === "done") throw new BadRequestError("This file was already imported");
     const folder = await foldersService.getFolder(job.folder_id);
     await foldersService.assertUsable(folder);
+    // One import at a time in a folder: two together would not see each
+    // other's questions and would add them twice. Nothing is awaited between
+    // this check and taking the folder.
+    if ([...this.jobs.values()].some((j) => j.folder_id === job.folder_id && j.status === "importing")) {
+      throw new BadRequestError("Another file is being imported into this folder");
+    }
 
     job.status = "importing";
     job.error = null;
@@ -383,6 +414,7 @@ class ExcelImportService {
   }
 
   private async store(job: Job, { drafts: all, load, already }: Awaited<ReturnType<ExcelImportService["analyseBook"]>>) {
+    job.already = already.skip.size;
     const top = all.filter((d) => d.passage_no === null);
     const drafts = all.filter((d) => !already.skip.has(d.row));
     const children = new Map<number, Draftx[]>();
@@ -464,7 +496,7 @@ class ExcelImportService {
 
   status(jobId: string, userId: number) {
     const job = this.own(jobId, userId);
-    return { job_id: job.id, folder_id: job.folder_id, status: job.status, progress: job.progress, imported: job.imported, error: job.error };
+    return { job_id: job.id, folder_id: job.folder_id, status: job.status, progress: job.progress, imported: job.imported, already: job.already, error: job.error };
   }
 
   async cancel(jobId: string, userId: number) {
@@ -493,6 +525,20 @@ class ExcelImportService {
 }
 
 const flat = (s: string | null | undefined) => stripUnderline(s ?? "").replace(/\s+/g, " ").trim();
+// The answer of a question in a form that can be compared: numbers of the
+// correct options, the pairs of a matching question, or an essay's answer.
+function answerOf(
+  type: string,
+  q: { options: { is_correct: boolean }[]; explanation_mode: string; explanation_text: string | null },
+  items: { side: string; key: string | number; match: string | number | null }[],
+): string {
+  if (type === "matching") {
+    const right = items.filter((m) => m.side === "right").map((m) => m.key);
+    return items.filter((m) => m.side === "left").map((m) => (m.match === null ? "-" : right.indexOf(m.match) + 1)).join(" ");
+  }
+  if (type === "essay") return q.explanation_mode === "image" ? "[image]" : flat(q.explanation_text);
+  return q.options.flatMap((o, i) => (o.is_correct ? [i + 1] : [])).join(" ");
+}
 function fingerprint(
   type: string, stem: string | null, options: { text: string | null; image_id: number | null }[],
   items: { text: string | null; image_id: number | null }[], reference: string | null,

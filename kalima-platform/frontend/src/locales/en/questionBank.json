@@ -351,7 +351,9 @@
       "image_unreadable": "The picture \"{{name}}\" cannot be read. Save it as PNG or JPG and put it in again.",
       "rule": "The question is incomplete: {{message}}",
       "reference_exists": "The reference number \"{{value}}\" is already in the bank.",
-      "audio_unreadable": "The sound \"{{name}}\" cannot be read. Put it in the ZIP again."
+      "audio_unreadable": "The sound \"{{name}}\" cannot be read. Put it in the ZIP again.",
+      "answer_differs": "The answer is {{file}} in the file and {{bank}} on the platform.",
+      "answer_differs_text": "The answer in the file is different from the one on the platform."
     },
     "progressCount": "{{done}} of {{total}}",
     "stayHere": "Stay on this page until the import finishes.",
@@ -363,6 +365,8 @@
     "already": "{{count}} questions of this file are already in this folder and will not be added again.",
     "alreadySkipped": "{{count}} questions were already there and were left out.",
     "nothingNew": "Every question of the file is already there; nothing new to import.",
-    "sending": "Sending the file... {{percent}}%"
+    "sending": "Sending the file... {{percent}}%",
+    "differsTitle": "Questions already there with a different answer in the file",
+    "differsHint": "These questions will not change, because students may have taken them. If the file has the right answer, edit the question on the platform."
   }
 }
