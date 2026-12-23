@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import {
     Archive, ChevronLeft, ChevronRight, Copy, CopyPlus, Folder, FolderOpen, FolderPlus, GraduationCap,
-    Library, MoreVertical, Pencil, Plus, Tags, X,
+    FileSpreadsheet, Library, MoreVertical, Pencil, Plus, Tags, X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -24,6 +24,7 @@ import {
 import { QUESTION_TYPES, qbGet, qbSend } from '@/components/admin/question-bank/api';
 import { parseSmartPaste, pastedText, pastedType, setPendingPaste } from '@/components/admin/question-bank/smartPaste';
 import { SerialSearch } from './QuestionBankPage';
+import ImportDialog from '@/components/admin/question-bank/ImportDialog';
 
 const NONE = 'all';
 const UNCATEGORIZED = 'none';
@@ -117,6 +118,7 @@ export default function BankFolderPage() {
     const [copyFolder, setCopyFolder] = useState(null); // { id, name } picked for "copy to"
     const [levelsFolder, setLevelsFolder] = useState(null); // a subfolder's details, for its levels
     const [treeOpen, setTreeOpen] = useState(false);
+    const [importOpen, setImportOpen] = useState(false);
     const focusId = Number(params.get('focus')) || null;
 
     const loadFolder = useCallback(async () => {
@@ -446,8 +448,14 @@ export default function BankFolderPage() {
                             {t('question.list')}
                             {questions && <span className="text-muted-foreground font-normal"> ({folder.question_count})</span>}
                         </h2>
-                        <NewQuestionMenu folderId={folderId} />
+                        <div className="flex flex-wrap items-center gap-2">
+                            <Button variant="outline" onClick={() => setImportOpen(true)}>
+                                <FileSpreadsheet className="h-4 w-4" />{t('import.button')}
+                            </Button>
+                            <NewQuestionMenu folderId={folderId} />
+                        </div>
                     </div>
+                    <ImportDialog open={importOpen} folderId={folderId} onClose={() => setImportOpen(false)} onImported={refresh} />
                     <p className="text-xs text-muted-foreground">{t('question.pasteHint')}</p>
 
                     {(folder.question_count > 0 || filtered) && (

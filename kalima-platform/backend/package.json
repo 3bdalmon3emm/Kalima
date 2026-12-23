@@ -54,6 +54,8 @@
     "express-async-handler": "^1.2.0",
     "express-rate-limit": "^7.5.0",
     "express-session": "^1.18.1",
+    "fast-xml-parser": "^5.3.6",
+    "fflate": "^0.8.4",
     "firebase-admin": "^13.6.1",
     "googleapis": "^148.0.0",
     "http-errors": "^2.0.1",

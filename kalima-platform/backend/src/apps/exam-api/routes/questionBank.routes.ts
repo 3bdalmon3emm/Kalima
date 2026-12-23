@@ -12,6 +12,7 @@ import { bankCopyService } from "../services/bankCopy.service";
 import { bankPurgeService } from "../services/bankPurge.service";
 import { mediaService, uploadQuestionMedia } from "../services/media.service";
 import { parseQuestionInput } from "../services/questionInput";
+import { excelImportService, uploadImportFiles } from "../services/excelImport/excelImport.service";
 
 // Question bank API, mounted at /api/v2/question-bank. Admin and SubAdmin
 // have full control; nobody else reaches the bank.
@@ -156,6 +157,27 @@ router.post("/folders/:id/questions", handle(async (req, res) => {
     userId(req),
   );
   res.status(201).json(ok(question, "Question saved"));
+}));
+
+// ---------- Import from Excel ----------
+
+// Checks the file and reports every problem; nothing is saved yet.
+router.post("/folders/:id/import/check", uploadImportFiles, handle(async (req, res) => {
+  const files = (req.files ?? {}) as Record<string, Express.Multer.File[]>;
+  res.json(ok(await excelImportService.check(idParam(req), files.file?.[0], files.zip?.[0], userId(req))));
+}));
+
+router.post("/imports/:job/start", handle(async (req, res) => {
+  res.status(202).json(ok(await excelImportService.start(String(req.params.job), userId(req))));
+}));
+
+router.get("/imports/:job", handle(async (req, res) => {
+  res.json(ok(excelImportService.status(String(req.params.job), userId(req))));
+}));
+
+router.delete("/imports/:job", handle(async (req, res) => {
+  await excelImportService.cancel(String(req.params.job), userId(req));
+  res.json(ok(undefined, "Cancelled"));
 }));
 
 router.post("/questions/reorder", handle(async (req, res) => {

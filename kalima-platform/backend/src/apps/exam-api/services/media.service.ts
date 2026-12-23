@@ -15,13 +15,13 @@ import { foldersService } from "./folders.service";
 // development) under question-bank/<bank id>/images|audio/. Copies of a
 // question point at the same media rows, so nothing is uploaded twice.
 
-const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml", "image/avif"]);
-const AUDIO_TYPES = new Set([
+export const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml", "image/avif"]);
+export const AUDIO_TYPES = new Set([
   "audio/mpeg", "audio/mp3", "audio/wav", "audio/x-wav", "audio/wave", "audio/ogg",
   "audio/webm", "audio/mp4", "audio/aac", "audio/x-m4a", "audio/m4a",
 ]);
-const IMAGE_MAX_MB = 50;
-const AUDIO_MAX_MB = 30;
+export const IMAGE_MAX_MB = 50;
+export const AUDIO_MAX_MB = 30;
 const IMAGE_MAX_WIDTH = 1600;
 
 const AUDIO_EXT: Record<string, string> = {
@@ -147,14 +147,18 @@ class MediaService {
     const bank = await foldersService.getFolder(bankId);
     if (bank.bank_id !== null) throw new BadRequestError("Not a bank");
 
-    const isImage = IMAGE_TYPES.has(file.mimetype);
-    let body = file.buffer;
-    let mime = file.mimetype;
-    let ext = isImage ? IMAGE_EXT[mime] : AUDIO_EXT[mime];
-
-    if (!isImage && file.size > AUDIO_MAX_MB * 1024 * 1024) {
+    if (!IMAGE_TYPES.has(file.mimetype) && file.size > AUDIO_MAX_MB * 1024 * 1024) {
       throw new BadRequestError(`Audio files must be ${AUDIO_MAX_MB} MB or smaller`);
     }
+    return this.storeBankFile(bankId, file.buffer, file.mimetype, file.originalname, userId);
+  }
+
+  // Stores one image (compressed) or audio file of a bank and its media row.
+  async storeBankFile(bankId: number, data: Buffer, fileMime: string, filename: string | null | undefined, userId: number) {
+    const isImage = IMAGE_TYPES.has(fileMime);
+    let body = data;
+    let mime = fileMime;
+    let ext = isImage ? IMAGE_EXT[mime] : AUDIO_EXT[mime];
     if (isImage) ({ body, mime, ext } = await this.compress(body, mime));
 
     const kind = isImage ? "image" : "audio";
@@ -168,7 +172,7 @@ class MediaService {
         kind,
         mime_type: mime,
         size_bytes: body.length,
-        original_filename: file.originalname?.slice(0, 255) || null,
+        original_filename: filename?.slice(0, 255) || null,
         created_by: userId,
       },
     });

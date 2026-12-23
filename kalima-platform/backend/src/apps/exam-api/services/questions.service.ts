@@ -230,6 +230,26 @@ class QuestionsService {
     return this.getOne(id);
   }
 
+  // Inserts a checked question inside the caller's transaction (the Excel
+  // import), at the given place; the caller has checked the folder, the
+  // passage and the references.
+  async insertInTx(tx: Tx, folderId: number, passageId: number | null, input: QuestionInput, userId: number, sortOrder: number) {
+    const created = await tx.qb_questions.create({
+      data: {
+        ...this.columns(input),
+        serial: await newSerial(tx),
+        folder_id: folderId,
+        passage_id: passageId,
+        sort_order: sortOrder,
+        created_by: userId,
+        updated_by: userId,
+      },
+    });
+    await this.saveOptions(tx, created.id, input);
+    await this.saveMatching(tx, created.id, input);
+    return created.id;
+  }
+
   async update(id: number, input: QuestionInput, userId: number) {
     const current = await this.db.qb_questions.findUnique({ where: { id } });
     if (!current) throw new NotFoundError("Question not found");
