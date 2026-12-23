@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import MathInput from './MathInput';
+import MathText from './MathText';
 import MediaField from './MediaField';
 import { DIFFICULTIES, columnLetter } from './api';
 import { emptyOption, newKey, withPaste } from './questionForm';
@@ -58,7 +59,7 @@ function SmartPasteDialog({ open, onOpenChange, onApply, essay }) {
                 />
                 {text.trim() && (
                     <div className="rounded-md border p-3 text-sm space-y-1 max-h-48 overflow-y-auto">
-                        <p><span className="text-muted-foreground">{t('smartPaste.question')}: </span>{parsed.stem}</p>
+                        <p><span className="text-muted-foreground">{t('smartPaste.question')}: </span><MathText text={parsed.stem} /></p>
                         {!essay && (
                             <>
                                 <ol className="list-decimal ps-5">
@@ -401,7 +402,7 @@ export default function QuestionEditor({ value, onChange, bankId, categories = [
                         {t('smartPaste.button')}
                     </Button>
                 )}
-                <MathInput rows={isPassage ? 8 : 3} value={value.stem_text} onChange={(stem_text) => set({ stem_text })} />
+                <MathInput underline rows={isPassage ? 8 : 3} value={value.stem_text} onChange={(stem_text) => set({ stem_text })} />
                 <div className="flex flex-wrap gap-4">
                     <MediaField kind="image" bankId={bankId} value={value.stem_image} onChange={(stem_image) => set({ stem_image })} />
                     <MediaField kind="audio" bankId={bankId} value={value.stem_audio} onChange={(stem_audio) => set({ stem_audio })} />

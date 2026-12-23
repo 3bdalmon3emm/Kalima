@@ -1,4 +1,5 @@
 import { ValidationError } from "../../../libs/errors";
+import { stripUnderline, tidyUnderline } from "./underline";
 
 // Checks and cleans the body of a question save. Every rule that depends on
 // the question type lives here, so the service only stores what passed.
@@ -52,9 +53,11 @@ export interface QuestionInput {
 
 const text = (v: unknown): string | null => {
   if (typeof v !== "string") return null;
-  const t = v.trim();
+  const t = stripUnderline(v).trim();
   return t ? t : null;
 };
+// The question itself may have underlined words.
+const stem = (v: unknown): string | null => (typeof v === "string" && text(v) ? tidyUnderline(v).trim() : null);
 const id = (v: unknown): number | null => {
   const n = Number(v);
   return v !== null && v !== undefined && v !== "" && Number.isInteger(n) && n > 0 ? n : null;
@@ -74,7 +77,7 @@ export function parseQuestionInput(body: any): QuestionInput {
     category_id: isPassage ? null : id(body.category_id),
     subcategory_id: isPassage ? null : id(body.subcategory_id),
     reference_no: text(body.reference_no),
-    stem_text: text(body.stem_text),
+    stem_text: stem(body.stem_text),
     stem_image_id: id(body.stem_image_id),
     stem_audio_id: id(body.stem_audio_id),
     explanation_mode: isPassage ? "none" : body.explanation_mode ?? "none",

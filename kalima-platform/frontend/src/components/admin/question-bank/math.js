@@ -1,6 +1,9 @@
 import 'mathlive/fonts.css';
 import 'mathlive/static.css';
 import { MathfieldElement, convertLatexToMarkup } from 'mathlive';
+import { MATH_OPEN, MATH_CLOSE } from './mathMarks';
+
+export { MATH_OPEN, MATH_CLOSE };
 
 // Question text is plain text with equations written as LaTeX between \( and \).
 // The same format is used by the stem, options, explanations, model answers
@@ -9,9 +12,6 @@ import { MathfieldElement, convertLatexToMarkup } from 'mathlive';
 // Fonts come from the imported CSS (bundled by Vite); no runtime fetching.
 MathfieldElement.fontsDirectory = null;
 MathfieldElement.soundsDirectory = null;
-
-export const MATH_OPEN = '\\(';
-export const MATH_CLOSE = '\\)';
 
 // Splits text into [{ type: 'text' | 'math', value }].
 export function splitMath(text = '') {

@@ -12,6 +12,7 @@ import { foldersService } from "../folders.service";
 import { questionsService } from "../questions.service";
 import { AUDIO_MAX_MB, IMAGE_MAX_MB, mediaService } from "../media.service";
 import { parseQuestionInput, QuestionInput } from "../questionInput";
+import { stripUnderline } from "../underline";
 import { loose, Draft, Issue, MediaRef, parseWorkbook } from "./rows";
 import { MediaZip, readMediaZip, readWorkbook, Workbook, XlsxError } from "./xlsxReader";
 
@@ -491,7 +492,7 @@ class ExcelImportService {
   }
 }
 
-const flat = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
+const flat = (s: string | null | undefined) => stripUnderline(s ?? "").replace(/\s+/g, " ").trim();
 function fingerprint(
   type: string, stem: string | null, options: { text: string | null; image_id: number | null }[],
   items: { text: string | null; image_id: number | null }[], reference: string | null,

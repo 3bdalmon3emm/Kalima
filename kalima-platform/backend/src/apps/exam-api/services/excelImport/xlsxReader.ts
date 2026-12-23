@@ -1,6 +1,7 @@
 import path from "path";
 import { XMLParser } from "fast-xml-parser";
 import { openZip, ZipOnDisk } from "./zipFile";
+import { markUnderline } from "../underline";
 
 // Reads the parts of an .xlsx file the question import needs: the text of
 // every cell, pictures placed inside cells ("Place in Cell"), and pictures
@@ -11,6 +12,8 @@ export interface Crop { l: number; t: number; r: number; b: number } // fraction
 
 export interface SheetCell {
   text: string;
+  // The same text with its underlined words marked.
+  underlined: string;
   // A number Excel shows as a date, a time or a percent: what the teacher
   // typed is lost, so the importer reports it.
   converted: boolean;
@@ -40,7 +43,7 @@ export class XlsxError extends Error {}
 const MAX_SHEETS = 150 * 1024 * 1024;
 
 const ARRAYS = new Set([
-  "sheet", "Relationship", "si", "r", "c", "numFmt", "xf",
+  "sheet", "Relationship", "si", "r", "c", "numFmt", "xf", "font",
   "twoCellAnchor", "oneCellAnchor", "absoluteAnchor", "pic", "grpSp", "AlternateContent", "Choice", "Fallback",
   "metadataType", "futureMetadata", "bk", "rc", "rv", "rel", "s", "k", "ext",
 ]);
@@ -71,11 +74,19 @@ function textOf(node: any): string {
 const decodeEscapes = (s: string) => s.replace(/_x([0-9A-Fa-f]{4})_/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
 
 // Text of a shared or inline string: plain <t>, or rich text runs <r><t>.
-function stringItem(si: any): string {
-  if (!si) return "";
+// A run with no format of its own (under: null) looks like its cell.
+type Run = { text: string; under: boolean | null };
+function stringItem(si: any): Run[] {
+  if (!si) return [];
   const runs = arr(si.r);
-  const s = runs.length ? runs.map((r) => textOf(r.t)).join("") : textOf(si.t);
-  return decodeEscapes(s);
+  if (!runs.length) return [{ text: decodeEscapes(textOf(si.t)), under: null }];
+  return runs.map((r) => ({ text: decodeEscapes(textOf(r.t)), under: r.rPr === undefined ? null : isUnderlined(r.rPr) }));
+}
+
+// <u/> means a single line; <u val="none"/> means no line.
+function isUnderlined(font: any): boolean {
+  if (!font || typeof font !== "object" || !("u" in font)) return false;
+  return arr(font.u)[0]?.["@_val"] !== "none";
 }
 
 function colIndex(letters: string): number {
@@ -161,6 +172,9 @@ async function readSheets(zip: ZipOnDisk): Promise<Workbook> {
     return CONVERTING_BUILTIN.has(id) || (customCodes.has(id) && convertingCode(customCodes.get(id)!));
   });
 
+  const fontUnderlined = arr(styles?.fonts?.font).map(isUnderlined);
+  const xfUnderlined = arr(styles?.cellXfs?.xf).map((xf: any) => fontUnderlined[Number(xf["@_fontId"] || 0)] === true);
+
   const cellImages = readCellImages(xml, relsOf);
 
   const sheets = new Map<string, Sheet>();
@@ -177,21 +191,23 @@ async function readSheets(zip: ZipOnDisk): Promise<Workbook> {
         if (!ref) continue;
         const type = c["@_t"];
         const v = textOf(c.v);
-        let text = "";
+        let runs: Run[] = [];
         let converted = false;
         let image: string | null = null;
-        if (type === "s") text = sst[Number(v)] ?? "";
-        else if (type === "inlineStr") text = stringItem(c.is);
-        else if (type === "str" || type === "b") text = decodeEscapes(v);
-        else if (type === "e") text = "";
-        else {
-          text = v;
+        if (type === "s") runs = sst[Number(v)] ?? [];
+        else if (type === "inlineStr") runs = stringItem(c.is);
+        else if (type === "str" || type === "b") runs = [{ text: decodeEscapes(v), under: null }];
+        else if (type !== "e") {
+          runs = [{ text: v, under: null }];
           converted = v !== "" && xfConverts[Number(c["@_s"] || 0)] === true;
         }
         if (c["@_vm"] !== undefined) image = cellImages(Number(c["@_vm"]));
+        const text = runs.map((r) => r.text).join("");
         if (!text && !image) continue;
+        const cellUnder = xfUnderlined[Number(c["@_s"] || 0)] === true;
+        const underlined = markUnderline(runs.map((r) => ({ text: r.text, under: r.under ?? cellUnder })));
         if (!cells.has(ref.row)) cells.set(ref.row, new Map());
-        cells.get(ref.row)!.set(ref.col, { text, converted, image });
+        cells.get(ref.row)!.set(ref.col, { text, underlined, converted, image });
       }
     }
     const images: FloatingImage[] = [];

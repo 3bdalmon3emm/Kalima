@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Sigma, Check, X } from 'lucide-react';
+import { Sigma, Check, Underline, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { MATH_OPEN, MATH_CLOSE } from './math';
 import MathText from './MathText';
+import { hasUnderline, toggleUnderline } from './underline';
+import { underlinedText } from './smartPaste';
 import { fieldFontStyle, useQuestionFontContext } from './fonts';
 
 // The equation under the cursor, if the cursor sits inside \( ... \).
@@ -21,7 +23,9 @@ function equationAt(text, pos) {
 
 // Text field with an equation editor: the math keyboard writes LaTeX that is
 // stored inside the text between \( and \), and a preview shows the result.
-export default function MathInput({ value, onChange, placeholder, multiline = true, rows = 3, className }) {
+// With `underline`, words can be underlined, and a paste from Word keeps its
+// underlined words.
+export default function MathInput({ value, onChange, placeholder, multiline = true, rows = 3, className, underline = false }) {
     const { t } = useTranslation('questionBank');
     const fieldRef = useRef(null);
     const mathRef = useRef(null);
@@ -72,8 +76,31 @@ export default function MathInput({ value, onChange, placeholder, multiline = tr
         setEditing(null);
     };
 
+    // The page keeps its place in the text after the field is refilled.
+    const refill = (text, pos) => {
+        onChange(text);
+        requestAnimationFrame(() => {
+            fieldRef.current?.focus();
+            fieldRef.current?.setSelectionRange(pos, pos);
+        });
+    };
+    const underlineSelection = () => {
+        const el = fieldRef.current;
+        const text = value || '';
+        const next = toggleUnderline(text, el?.selectionStart ?? 0, el?.selectionEnd ?? 0);
+        if (next !== null) refill(next, Math.max(0, (el?.selectionEnd ?? 0) + next.length - text.length));
+    };
+    const pasteUnderlined = (e) => {
+        const pasted = underlinedText(e.clipboardData.getData('text/html'));
+        if (!pasted) return;
+        e.preventDefault();
+        const { selectionStart, selectionEnd } = e.currentTarget;
+        const text = value || '';
+        refill(text.slice(0, selectionStart) + pasted + text.slice(selectionEnd), selectionStart + pasted.length);
+    };
+
     const Field = multiline ? Textarea : Input;
-    const hasMath = (value || '').includes(MATH_OPEN);
+    const hasPreview = (value || '').includes(MATH_OPEN) || hasUnderline(value);
 
     return (
         <div className={className}>
@@ -82,6 +109,7 @@ export default function MathInput({ value, onChange, placeholder, multiline = tr
                     ref={fieldRef}
                     value={value || ''}
                     onChange={(e) => onChange(e.target.value)}
+                    onPaste={underline ? pasteUnderlined : undefined}
                     placeholder={placeholder}
                     dir="auto"
                     rows={multiline ? rows : undefined}
@@ -91,6 +119,20 @@ export default function MathInput({ value, onChange, placeholder, multiline = tr
                 <Button type="button" variant="outline" size="icon" onClick={openEditor} title={t('math.insert')}>
                     <Sigma className="h-4 w-4" />
                 </Button>
+                {underline && (
+                    <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        // Keeps the selection in the field.
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={underlineSelection}
+                        title={t('editor.underline')}
+                        aria-label={t('editor.underline')}
+                    >
+                        <Underline className="h-4 w-4 no-flip" />
+                    </Button>
+                )}
             </div>
 
             {editing && (
@@ -124,7 +166,7 @@ export default function MathInput({ value, onChange, placeholder, multiline = tr
                 </div>
             )}
 
-            {hasMath && !editing && (
+            {hasPreview && !editing && (
                 <div className="mt-2 rounded-md border border-dashed p-2 text-sm">
                     <span className="text-xs text-muted-foreground block mb-1">{t('math.preview')}</span>
                     <MathText text={value} />

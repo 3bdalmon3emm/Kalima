@@ -116,7 +116,8 @@
     "perOptionHint": "Write each option's explanation, or record it, under it in the options section.",
     "optionLabel": "Label",
     "optionLabelHint": "Shown to students instead of the numbering. Only for numbered shapes in the question image.",
-    "essayExplanationHint": "The explanation is the model answer; students see it with their result."
+    "essayExplanationHint": "The explanation is the model answer; students see it with their result.",
+    "underline": "Underline the selected words"
   },
   "card": {
     "ref": "Ref",

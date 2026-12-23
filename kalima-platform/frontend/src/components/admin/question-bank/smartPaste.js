@@ -1,3 +1,5 @@
+import { stripUnderline, writeUnderline } from './underline.js';
+
 // Splits a question copied from Word or a PDF into the question text and its
 // options. Options are lines that start with a marker such as "أ)", "ب-",
 // "a.", "B)", "1-", "(2)", "-" or "•" (a letter may carry a tatweel, as in
@@ -27,7 +29,8 @@ export const getPendingPaste = () => pendingPaste;
 // Teachers underline the correct answer in Word. A copy from Word carries
 // HTML where underlined text sits in <u> or has text-decoration: underline;
 // an option line that is mostly underlined gets the "*" correct mark. The
-// question line is never marked (it may underline a word being asked about).
+// question itself is never marked: its underlined words ("what is underlined")
+// stay underlined.
 const BLOCK_TAGS = new Set(['P', 'DIV', 'LI', 'TR', 'TD', 'TH', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'UL', 'OL', 'TABLE', 'BLOCKQUOTE']);
 
 function isUnderlined(el) {
@@ -48,7 +51,7 @@ function htmlLines(html) {
         if (node.nodeType === Node.TEXT_NODE) {
             const value = node.nodeValue.replace(/[\s ]+/g, ' ');
             line.text += value;
-            line.under.push(...Array.from(value, () => under));
+            for (let i = 0; i < value.length; i++) line.under.push(under);
             return;
         }
         if (node.nodeType !== Node.ELEMENT_NODE || ['STYLE', 'SCRIPT'].includes(node.tagName)) return;
@@ -63,18 +66,28 @@ function htmlLines(html) {
     return lines;
 }
 
-// The pasted text, with "*" after each underlined option line. Plain text when
+const withUnderline = (line) => writeUnderline(line.text, line.under).trim();
+
+// A copy whose underlined words are kept, or null when nothing is underlined.
+export function underlinedText(html) {
+    if (!html) return null;
+    const text = htmlLines(html).map(withUnderline).join('\n');
+    return text.includes('<u>') ? text : null;
+}
+
+// The pasted text, with "* after each underlined option line. Plain text when
 // the paste has no HTML or nothing in it is underlined.
 export function pastedText({ text, html }) {
     if (!html) return text || '';
     const lines = htmlLines(html);
+    const firstOption = lines.findIndex((l, i) => i > 0 && MARKER.test(l.text));
     let found = false;
     const marked = lines.map((line, i) => {
         const raw = line.text.trim();
-        if (i === 0) return raw;
+        if (i === 0 || i < firstOption) return withUnderline(line);
         // Measure only the option itself, not its "أ)" marker.
         const start = line.text.length - line.text.trimStart().length + (raw.match(MARKER)?.[0].length || 0);
-        const chars = Array.from(line.text).slice(start);
+        const chars = line.text.split('').slice(start);
         const flags = line.under.slice(start);
         const visible = chars.filter((c) => c.trim()).length;
         const underlined = chars.filter((c, j) => c.trim() && flags[j]).length;
@@ -82,7 +95,12 @@ export function pastedText({ text, html }) {
         found = true;
         return `${raw.replace(CORRECT, '')} *`;
     });
-    return found ? marked.join('\n') : text || marked.join('\n');
+    if (found || marked.some((l) => l.includes('<u>'))) {
+        // With no options at all, every line is the question.
+        return (found || firstOption > 0 ? marked : lines.map(withUnderline)).join('\n');
+    }
+    const whole = firstOption < 0 ? underlinedText(html) : null;
+    return whole || text || marked.join('\n');
 }
 
 // The question type a paste points to: no options is an essay, two options
@@ -126,10 +144,13 @@ export function parseSmartPaste(raw) {
 
     const options = optionLines.map(({ line, notes }) => {
         const is_correct = CORRECT.test(line);
-        const text = line.replace(CORRECT, '').replace(MARKER, '').trim();
-        return { text, is_correct, explanation: notes.join('\n').trim() };
+        const text = stripUnderline(line).replace(CORRECT, '').replace(MARKER, '').trim();
+        return { text, is_correct, explanation: stripUnderline(notes.join('\n')).trim() };
     }).filter((o) => o.text);
-    const stem = stemLines.join('\n').replace(QUESTION_PREFIX, '').trim();
+    const written = stemLines.join('\n');
+    // The question's number may itself be underlined.
+    const lead = written.startsWith('<u>') ? '<u>' : '';
+    const stem = (lead + written.slice(lead.length).replace(QUESTION_PREFIX, '')).trim();
 
     return { stem, options };
 }

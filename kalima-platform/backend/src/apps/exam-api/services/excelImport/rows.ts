@@ -137,6 +137,11 @@ class SheetView {
     return clean(this.cell(row, name)?.text);
   }
 
+  // The text with its underlined words marked.
+  underlined(row: number, name: string) {
+    return clean(this.cell(row, name)?.underlined);
+  }
+
   // The picture in the cell, or the one floating over it.
   picture(row: number, name: string): { ref: MediaRef | null; extra: number } {
     const c = this.col(name);
@@ -247,7 +252,8 @@ export function parseWorkbook(book: Workbook): ParsedSheet {
       category: q.text(row, "التصنيف"),
       subcategory: q.text(row, "التصنيف الفرعي"),
       reference_no: q.text(row, "الرقم المرجعي"),
-      stem_text: stemText,
+      // Only the question keeps its underlined words, never the options.
+      stem_text: stemText && q.underlined(row, "نص السؤال"),
       stem_image: null,
       stem_audio: null,
       explanation_mode: "none",
