@@ -279,10 +279,10 @@
     "newCategories": "New categories to create:",
     "errorsTitle": "Problems (these rows will not be imported)",
     "warningsTitle": "Notes (these rows are imported)",
-    "partialHint": "You can import the ready questions now, fix the other rows and import them later in a file of their own.",
+    "partialHint": "You can import the ready questions now, then fix the other rows in the same file and send it all again: questions already imported are not added twice. Or fix the file first.",
     "start": "Import {{count}} questions",
     "startReady": "Import the ready questions only ({{count}})",
-    "another": "Choose another file",
+    "another": "Fix the file first",
     "importing": "Importing the questions and pictures...",
     "done": "{{count}} questions imported",
     "failed": "Could not import the questions",
@@ -354,6 +354,12 @@
     "progressCount": "{{done}} of {{total}}",
     "stayHere": "Stay on this page until the import finishes.",
     "skipped": "{{count}} rows were not imported because of these problems:",
-    "createdCategories": "New categories created:"
+    "createdCategories": "New categories created:",
+    "templateHint": "The template comes with this bank's categories in its lists.",
+    "templateFile": "question-import-template.xlsx",
+    "templateFailed": "Could not download the template",
+    "already": "{{count}} questions of this file are already in this folder and will not be added again.",
+    "alreadySkipped": "{{count}} questions were already there and were left out.",
+    "nothingNew": "Every question of the file is already there; nothing new to import."
   }
 }

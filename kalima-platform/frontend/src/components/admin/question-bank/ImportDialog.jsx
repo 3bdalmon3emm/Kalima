@@ -13,7 +13,6 @@ import { showError } from './BankDialogs';
 // and sounds), see what will be imported and every problem by row, then
 // import the rows that are ready while a bar shows the progress.
 
-export const TEMPLATE_URL = '/templates/question-import-template.xlsx';
 const MAX_MB = 95;
 
 function IssueLine({ issue }) {
@@ -29,7 +28,7 @@ function IssueLine({ issue }) {
     );
 }
 
-export default function ImportDialog({ open, folderId, onClose, onImported }) {
+export default function ImportDialog({ open, folderId, bankId, onClose, onImported }) {
     const { t } = useTranslation('questionBank');
     const [sheet, setSheet] = useState(null);
     const [zip, setZip] = useState(null);
@@ -58,6 +57,21 @@ export default function ImportDialog({ open, folderId, onClose, onImported }) {
         if (report && !job) qbSend('delete', `/imports/${report.job_id}`).catch(() => {});
         reset();
         onClose();
+    };
+
+    // The template with this bank's categories in its lists.
+    const downloadTemplate = async () => {
+        try {
+            const res = await axios.get(qb(`/banks/${bankId}/import-template`), { responseType: 'blob' });
+            const url = URL.createObjectURL(res.data);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = t('import.templateFile');
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (err) {
+            showError(err, t('import.templateFailed'));
+        }
     };
 
     const check = async () => {
@@ -128,7 +142,8 @@ export default function ImportDialog({ open, folderId, onClose, onImported }) {
 
                 {!report && (
                     <div className="space-y-3">
-                        <a href={TEMPLATE_URL} download className="text-sm text-primary underline">{t('import.template')}</a>
+                        <button type="button" onClick={downloadTemplate} className="text-sm text-primary underline">{t('import.template')}</button>
+                        <p className="text-xs text-muted-foreground">{t('import.templateHint')}</p>
                         <label className="flex items-center gap-3 rounded-lg border border-dashed p-3 cursor-pointer hover:bg-muted/50">
                             <FileSpreadsheet className="h-5 w-5 text-green-700 shrink-0" />
                             <span className="text-sm flex-1">{sheet ? sheet.name : t('import.pickSheet')}</span>
@@ -156,6 +171,9 @@ export default function ImportDialog({ open, folderId, onClose, onImported }) {
                                 <div className="text-xs">{t('import.failedRows')}</div>
                             </div>
                         </div>
+                        {report.already > 0 && (
+                            <p className="text-sm rounded-lg bg-muted p-2">{t('import.already', { count: report.already })}</p>
+                        )}
                         {report.new_categories.length > 0 && (
                             <p className="text-sm"><span className="font-medium">{t('import.newCategories')}</span> {report.new_categories.join('، ')}</p>
                         )}
@@ -172,6 +190,7 @@ export default function ImportDialog({ open, folderId, onClose, onImported }) {
                             </div>
                         )}
                         {report.failed_rows > 0 && report.ready > 0 && <p className="text-xs text-muted-foreground">{t('import.partialHint')}</p>}
+                        {!report.ready && report.already > 0 && !report.failed_rows && <p className="text-sm font-medium">{t('import.nothingNew')}</p>}
                     </div>
                 )}
 
@@ -190,6 +209,7 @@ export default function ImportDialog({ open, folderId, onClose, onImported }) {
                         {job.status === 'done' && (
                             <div className="space-y-3">
                                 <p className="flex items-center gap-2 text-green-700 dark:text-green-400 font-medium"><CheckCircle2 className="h-5 w-5" />{t('import.done', { count: job.imported })}</p>
+                                {report.already > 0 && <p className="text-sm">{t('import.alreadySkipped', { count: report.already })}</p>}
                                 {report.failed_rows > 0 && (
                                     <div className="rounded-lg border p-3 space-y-2">
                                         <p className="text-sm font-medium text-destructive">{t('import.skipped', { count: report.failed_rows })}</p>
@@ -223,9 +243,9 @@ export default function ImportDialog({ open, folderId, onClose, onImported }) {
                     {report && !job && (
                         <>
                             <Button variant="outline" onClick={() => { qbSend('delete', `/imports/${report.job_id}`).catch(() => {}); reset(); }}>{t('import.another')}</Button>
-                            <Button onClick={start} disabled={!report.ready || busy}>
+                            {report.ready > 0 ? <Button onClick={start} disabled={busy}>
                                 {report.failed_rows ? t('import.startReady', { count: report.ready }) : t('import.start', { count: report.ready })}
-                            </Button>
+                            </Button> : <Button onClick={close}>{t('import.close')}</Button>}
                         </>
                     )}
                     {job && job.status !== 'importing' && <Button onClick={close}>{t('import.close')}</Button>}

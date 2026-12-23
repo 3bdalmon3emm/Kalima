@@ -50,6 +50,7 @@ interface Report {
   job_id: string;
   total: number;
   ready: number;
+  already: number;
   failed_rows: number;
   issues: Issue[];
   rows: { row: number; no: number | null; type: string | null; preview: string | null; ok: boolean }[];
@@ -180,18 +181,70 @@ class ExcelImportService {
     }
 
     const ok = drafts.filter((d) => !d.failed);
+    const already = await this.alreadyInFolder(job.folder_id, ok);
+    // A question left out as already there needs no note about its number.
+    const notes = issues.filter((i) => !(i.code === "reference_exists" && already.skip.has(i.row!)));
+    issues.length = 0;
+    issues.push(...notes);
     const failedRows = new Set(parsed.rows.map((r) => r.row).filter((r) => !ok.some((d) => d.row === r)));
     issues.sort((a, b) => (a.sheet === b.sheet ? (a.row ?? 0) - (b.row ?? 0) : a.sheet === "file" ? -1 : a.sheet === "questions" ? -1 : 1));
     const report: Report = {
       job_id: job.id,
       total: parsed.rows.length,
-      ready: ok.length,
+      ready: ok.filter((d) => !already.skip.has(d.row)).length,
+      already: already.skip.size,
       failed_rows: failedRows.size,
       issues,
       rows: parsed.rows.map((r) => ({ ...r, ok: !failedRows.has(r.row) })),
       new_categories: newCategories,
     };
-    return { report, drafts: ok, resolve, mediaIds };
+    return { report, drafts: ok, resolve, mediaIds, already };
+  }
+
+  // Questions of the file that are already in the folder: the same file sent
+  // again after fixing its problems. They are left out so nothing is added
+  // twice. A question counts as the same when its type, text, options and
+  // reference number match; a question with no text at all (only pictures)
+  // is never taken for another one. A passage already there keeps its place
+  // and gets only its new questions.
+  private async alreadyInFolder(folderId: number, drafts: Draftx[]) {
+    const skip = new Set<number>();
+    const passageIds = new Map<number, number>();
+    const rows = await this.db.qb_questions.findMany({
+      where: { folder_id: folderId, archived_at: null },
+      select: {
+        id: true, passage_id: true, type: true, stem_text: true, reference_no: true,
+        options: { where: { removed_at: null }, orderBy: [{ sort_order: "asc" }, { id: "asc" }], select: { text: true, image_id: true } },
+        matching_items: { where: { removed_at: null }, orderBy: [{ side: "asc" }, { sort_order: "asc" }, { id: "asc" }], select: { text: true, image_id: true } },
+      },
+    });
+    if (!rows.length) return { skip, passageIds };
+    const top = new Map<string, number>();
+    const children = new Set<string>();
+    for (const r of rows) {
+      const key = fingerprint(r.type, r.stem_text, r.options, r.matching_items, r.reference_no);
+      if (r.passage_id === null) { if (!top.has(key)) top.set(key, r.id); } else children.add(`${r.passage_id}|${key}`);
+    }
+    const keyOf = (d: Draftx) => fingerprint(
+      d.type, d.stem_text,
+      d.options.map((o) => ({ text: o.text, image_id: o.image ? 1 : null })),
+      d.matching_items.map((m) => ({ text: m.text, image_id: m.image ? 1 : null })),
+      d.reference_no,
+    );
+    const hasText = (d: Draftx) => !!(d.stem_text || d.options.some((o) => o.text) || d.matching_items.some((m) => m.text));
+    for (const d of drafts) {
+      if (d.passage_no !== null || !hasText(d)) continue;
+      const id = top.get(keyOf(d));
+      if (id === undefined) continue;
+      skip.add(d.row);
+      if (d.type === "passage") passageIds.set(d.no, id);
+    }
+    for (const d of drafts) {
+      if (d.passage_no === null || !hasText(d)) continue;
+      const pid = passageIds.get(d.passage_no);
+      if (pid !== undefined && children.has(`${pid}|${keyOf(d)}`)) skip.add(d.row);
+    }
+    return { skip, passageIds };
   }
 
   private async resolveMedia(
@@ -298,8 +351,9 @@ class ExcelImportService {
   }
 
   private async run(job: Job) {
-    const { drafts, resolve } = await this.analyse(job);
-    const top = drafts.filter((d) => d.passage_no === null);
+    const { drafts: all, resolve, already } = await this.analyse(job);
+    const top = all.filter((d) => d.passage_no === null);
+    const drafts = all.filter((d) => !already.skip.has(d.row));
     const children = new Map<number, Draftx[]>();
     for (const d of drafts) {
       if (d.passage_no !== null) children.set(d.passage_no, [...(children.get(d.passage_no) ?? []), d]);
@@ -332,10 +386,20 @@ class ExcelImportService {
         const last = await tx.qb_questions.aggregate({ where: { folder_id: job.folder_id, passage_id: null }, _max: { sort_order: true } });
         let order = last._max.sort_order ?? 0;
         for (const d of top) {
-          const id = await questionsService.insertInTx(tx, job.folder_id, null, await input(d), job.user_id, ++order);
-          count++;
-          job.progress.done++;
+          let id: number;
           let childOrder = 0;
+          if (already.skip.has(d.row)) {
+            // Already in the folder: only a passage's new questions go in.
+            const existing = d.type === "passage" ? already.passageIds.get(d.no) : undefined;
+            if (existing === undefined || !(children.get(d.no) ?? []).length) continue;
+            id = existing;
+            const lastChild = await tx.qb_questions.aggregate({ where: { passage_id: id }, _max: { sort_order: true } });
+            childOrder = lastChild._max.sort_order ?? 0;
+          } else {
+            id = await questionsService.insertInTx(tx, job.folder_id, null, await input(d), job.user_id, ++order);
+            count++;
+            job.progress.done++;
+          }
           for (const c of d.type === "passage" ? children.get(d.no) ?? [] : []) {
             await questionsService.insertInTx(tx, job.folder_id, id, await input(c), job.user_id, ++childOrder);
             count++;
@@ -396,6 +460,15 @@ class ExcelImportService {
       }
     }
   }
+}
+
+const flat = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
+function fingerprint(
+  type: string, stem: string | null, options: { text: string | null; image_id: number | null }[],
+  items: { text: string | null; image_id: number | null }[], reference: string | null,
+) {
+  const part = (x: { text: string | null; image_id: number | null }) => flat(x.text) || (x.image_id ? "[image]" : "");
+  return JSON.stringify([type, flat(stem), options.map(part), items.map(part), flat(reference)]);
 }
 
 function mediaOf(d: Draft): { ref: MediaRef; kind: "image" | "audio" }[] {

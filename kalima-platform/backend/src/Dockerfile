@@ -43,6 +43,9 @@ COPY src/apps/store-api/prisma/schema.prisma ./src/apps/store-api/prisma/schema.
 COPY src/apps/store-api/prisma/migrations ./src/apps/store-api/prisma/migrations
 
 # Copy entrypoint script that handles failed migrations automatically
+# The question import template (read at run time).
+COPY src/assets/templates/ ./src/assets/templates/
+
 COPY src/docker-entrypoint.sh ./docker-entrypoint.sh
 RUN chmod +x ./docker-entrypoint.sh
 

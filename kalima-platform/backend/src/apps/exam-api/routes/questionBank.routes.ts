@@ -13,6 +13,7 @@ import { bankPurgeService } from "../services/bankPurge.service";
 import { mediaService, uploadQuestionMedia } from "../services/media.service";
 import { parseQuestionInput } from "../services/questionInput";
 import { excelImportService, uploadImportFiles } from "../services/excelImport/excelImport.service";
+import { bankTemplate } from "../services/excelImport/template";
 
 // Question bank API, mounted at /api/v2/question-bank. Admin and SubAdmin
 // have full control; nobody else reaches the bank.
@@ -160,6 +161,14 @@ router.post("/folders/:id/questions", handle(async (req, res) => {
 }));
 
 // ---------- Import from Excel ----------
+
+// The empty template with this bank's categories in its lists.
+router.get("/banks/:id/import-template", handle(async (req, res) => {
+  const file = await bankTemplate(idParam(req));
+  res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+  res.setHeader("Content-Disposition", `attachment; filename="question-import-template.xlsx"`);
+  res.send(file);
+}));
 
 // Checks the file and reports every problem; nothing is saved yet.
 router.post("/folders/:id/import/check", uploadImportFiles, handle(async (req, res) => {

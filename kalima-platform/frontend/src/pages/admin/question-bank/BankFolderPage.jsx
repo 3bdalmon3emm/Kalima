@@ -455,7 +455,7 @@ export default function BankFolderPage() {
                             <NewQuestionMenu folderId={folderId} />
                         </div>
                     </div>
-                    <ImportDialog open={importOpen} folderId={folderId} onClose={() => setImportOpen(false)} onImported={refresh} />
+                    <ImportDialog open={importOpen} folderId={folderId} bankId={folder.bank_id ?? folder.id} onClose={() => setImportOpen(false)} onImported={refresh} />
                     <p className="text-xs text-muted-foreground">{t('question.pasteHint')}</p>
 
                     {(folder.question_count > 0 || filtered) && (
