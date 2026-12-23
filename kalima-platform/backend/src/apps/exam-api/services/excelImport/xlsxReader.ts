@@ -1,6 +1,6 @@
 import path from "path";
-import { unzipSync } from "fflate";
 import { XMLParser } from "fast-xml-parser";
+import { openZip, ZipOnDisk } from "./zipFile";
 
 // Reads the parts of an .xlsx file the question import needs: the text of
 // every cell, pictures placed inside cells ("Place in Cell"), and pictures
@@ -28,12 +28,16 @@ export interface Sheet {
 
 export interface Workbook {
   sheets: Map<string, Sheet>;
-  file(pathInPackage: string): Uint8Array | undefined;
+  // A picture of the package, read from disk when asked for.
+  fileSize(pathInPackage: string): number | null;
+  file(pathInPackage: string): Promise<Buffer>;
+  close(): void;
 }
 
 export class XlsxError extends Error {}
 
-const MAX_UNZIPPED = 400 * 1024 * 1024;
+// The sheets themselves (not the pictures) are held in memory.
+const MAX_SHEETS = 150 * 1024 * 1024;
 
 const ARRAYS = new Set([
   "sheet", "Relationship", "si", "r", "c", "numFmt", "xf",
@@ -93,32 +97,38 @@ function convertingCode(code: string): boolean {
   return /%/.test(bare) || /[dmyhs]/i.test(bare.replace(/General/gi, ""));
 }
 
-export function readWorkbook(data: Uint8Array): Workbook {
-  let files: Record<string, Uint8Array>;
+export async function readWorkbook(file: string): Promise<Workbook> {
+  let zip: ZipOnDisk;
   try {
-    let total = 0;
-    files = unzipSync(data, {
-      filter(f) {
-        total += f.originalSize;
-        if (total > MAX_UNZIPPED) throw new XlsxError("too_big");
-        return true;
-      },
-    });
-  } catch (err) {
-    if (err instanceof XlsxError) throw err;
+    zip = await openZip(file);
+  } catch {
     throw new XlsxError("not_xlsx");
   }
+  try {
+    return await readSheets(zip);
+  } catch (err) {
+    zip.close();
+    throw err instanceof XlsxError ? err : new XlsxError("not_xlsx");
+  }
+}
+
+async function readSheets(zip: ZipOnDisk): Promise<Workbook> {
   // Paths in a package are case-insensitive.
-  const byLower = new Map(Object.keys(files).map((k) => [k.toLowerCase(), k]));
+  const byLower = new Map(zip.names.map((k) => [k.toLowerCase(), k]));
+  const nameOf = (p: string) => byLower.get(p.replace(/^\//, "").toLowerCase());
+  const parts = zip.names.filter((n) => /\.(xml|rels)$/i.test(n));
+  if (parts.reduce((sum, n) => sum + zip.size(n), 0) > MAX_SHEETS) throw new XlsxError("too_big");
+  const loaded = new Map<string, Buffer>();
+  for (const n of parts) loaded.set(n, await zip.read(n));
   const raw = (p: string) => {
-    const key = byLower.get(p.replace(/^\//, "").toLowerCase());
-    return key ? files[key] : undefined;
+    const key = nameOf(p);
+    return key ? loaded.get(key) : undefined;
   };
   const xml = (p: string): any => {
     const bytes = raw(p);
     if (!bytes) return null;
     try {
-      return parser.parse(Buffer.from(bytes).toString("utf8"));
+      return parser.parse(bytes.toString("utf8"));
     } catch {
       throw new XlsxError("not_xlsx");
     }
@@ -202,7 +212,12 @@ export function readWorkbook(data: Uint8Array): Workbook {
     }
     sheets.set(name, { name, cells, images });
   }
-  return { sheets, file: raw };
+  return {
+    sheets,
+    fileSize: (p) => { const key = nameOf(p); return key ? zip.size(key) : null; },
+    file: (p) => zip.read(nameOf(p) ?? ""),
+    close: () => zip.close(),
+  };
 }
 
 // Pictures inside an anchor, also inside groups and compatibility wrappers.
@@ -261,31 +276,34 @@ function readCellImages(xml: (p: string) => any, relsOf: (p: string) => { id: st
   };
 }
 
-// Files of the ZIP sent with the sheet, by lower-case file name. Folders are
+export interface MediaZip {
+  find(name: string): { name: string; size: number; read(): Promise<Buffer> } | "ambiguous" | null;
+  close(): void;
+}
+
+// Files of the ZIP sent with the sheet, by file name in any case. Folders are
 // ignored; two files with the same name are marked ambiguous.
-export function readMediaZip(data: Uint8Array | null) {
-  const files = new Map<string, { name: string; data: Uint8Array } | "ambiguous">();
-  if (!data) return files;
-  let unzipped: Record<string, Uint8Array>;
+export async function readMediaZip(file: string): Promise<MediaZip> {
+  let zip: ZipOnDisk;
   try {
-    let total = 0;
-    unzipped = unzipSync(data, {
-      filter(f) {
-        if (f.name.startsWith("__MACOSX/") || f.name.endsWith("/")) return false;
-        total += f.originalSize;
-        if (total > MAX_UNZIPPED) throw new XlsxError("zip_too_big");
-        return true;
-      },
-    });
-  } catch (err) {
-    if (err instanceof XlsxError) throw err;
+    zip = await openZip(file);
+  } catch {
     throw new XlsxError("not_zip");
   }
-  for (const [full, bytes] of Object.entries(unzipped)) {
-    const name = path.posix.basename(full.replace(/\\/g, "/"));
-    if (!name || name.startsWith("._")) continue;
+  const files = new Map<string, string | null>();
+  for (const full of zip.names) {
+    const name = path.posix.basename(full);
+    if (full.startsWith("__MACOSX/") || !name || name.startsWith("._")) continue;
     const key = name.normalize("NFC").toLowerCase();
-    files.set(key, files.has(key) ? "ambiguous" : { name, data: bytes });
+    files.set(key, files.has(key) ? null : full);
   }
-  return files;
+  return {
+    find(name) {
+      const full = files.get(name.normalize("NFC").toLowerCase());
+      if (full === undefined) return null;
+      if (full === null) return "ambiguous";
+      return { name: path.posix.basename(full), size: zip.size(full), read: () => zip.read(full) };
+    },
+    close: () => zip.close(),
+  };
 }

@@ -349,7 +349,8 @@
       "image_too_big": "The picture \"{{name}}\" is bigger than {{mb}} MB.",
       "image_unreadable": "The picture \"{{name}}\" cannot be read. Save it as PNG or JPG and put it in again.",
       "rule": "The question is incomplete: {{message}}",
-      "reference_exists": "The reference number \"{{value}}\" is already in the bank."
+      "reference_exists": "The reference number \"{{value}}\" is already in the bank.",
+      "audio_unreadable": "The sound \"{{name}}\" cannot be read. Put it in the ZIP again."
     },
     "progressCount": "{{done}} of {{total}}",
     "stayHere": "Stay on this page until the import finishes.",
@@ -360,6 +361,7 @@
     "templateFailed": "Could not download the template",
     "already": "{{count}} questions of this file are already in this folder and will not be added again.",
     "alreadySkipped": "{{count}} questions were already there and were left out.",
-    "nothingNew": "Every question of the file is already there; nothing new to import."
+    "nothingNew": "Every question of the file is already there; nothing new to import.",
+    "sending": "Sending the file... {{percent}}%"
   }
 }

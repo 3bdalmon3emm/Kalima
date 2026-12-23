@@ -154,6 +154,9 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 3000;
 
 const httpServer = createServer(app);
+// Node drops a request still arriving after 5 minutes; a big question file
+// on a slow line takes longer.
+httpServer.requestTimeout = 60 * 60 * 1000;
 
 const io = setupStoreSocket(httpServer);
 app.set("io", io);

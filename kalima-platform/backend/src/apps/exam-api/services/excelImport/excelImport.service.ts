@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import os from "os";
 import path from "path";
-import { promises as fs } from "fs";
+import { promises as fs, mkdirSync, rmSync } from "fs";
 import sharp from "sharp";
 import multer from "multer";
 import { NextFunction, Request, Response } from "express";
@@ -13,18 +13,21 @@ import { questionsService } from "../questions.service";
 import { AUDIO_MAX_MB, IMAGE_MAX_MB, mediaService } from "../media.service";
 import { parseQuestionInput, QuestionInput } from "../questionInput";
 import { loose, Draft, Issue, MediaRef, parseWorkbook } from "./rows";
-import { readMediaZip, readWorkbook, Workbook, XlsxError } from "./xlsxReader";
+import { MediaZip, readMediaZip, readWorkbook, Workbook, XlsxError } from "./xlsxReader";
 
 // Questions from an Excel file. Two steps: check (reads everything and
 // reports every problem, writes nothing) and import (stores the media, then
 // the categories and questions in one transaction, so a failure leaves
 // nothing half done). The import runs in the background and reports its
-// progress. The uploaded files wait in a temp folder between the two steps.
+// progress. The uploaded files wait in a temp folder between the two steps and
+// pictures are read from there one at a time, so a big file costs no memory.
 
 type Draftx = Draft & { failed: boolean };
 
 const JOB_TTL_MS = 60 * 60 * 1000;
 const TEMP_ROOT = path.join(os.tmpdir(), "kalima-question-import");
+// Files left by a run that ended in the middle.
+rmSync(TEMP_ROOT, { recursive: true, force: true });
 
 const AUDIO_MIME: Record<string, string> = {
   mp3: "audio/mpeg", wav: "audio/wav", ogg: "audio/ogg", m4a: "audio/mp4", mp4: "audio/mp4", aac: "audio/aac", webm: "audio/webm",
@@ -69,6 +72,9 @@ class ExcelImportService {
 
   async check(folderId: number, sheetFile: Express.Multer.File | undefined, zipFile: Express.Multer.File | undefined, userId: number): Promise<Report> {
     if (!sheetFile) throw new BadRequestError("Choose the Excel file");
+    if (sheetFile.size + (zipFile?.size ?? 0) > IMPORT_MAX_MB * 1024 * 1024) {
+      throw new BadRequestError(`Files must be ${IMPORT_MAX_MB} MB or smaller together`);
+    }
     const folder = await foldersService.getFolder(folderId);
     await foldersService.assertUsable(folder);
     this.sweep();
@@ -76,15 +82,16 @@ class ExcelImportService {
     const id = crypto.randomUUID();
     const dir = path.join(TEMP_ROOT, id);
     await fs.mkdir(dir, { recursive: true });
-    await fs.writeFile(path.join(dir, "sheet.xlsx"), sheetFile.buffer);
-    if (zipFile) await fs.writeFile(path.join(dir, "media.zip"), zipFile.buffer);
+    await fs.rename(sheetFile.path, path.join(dir, "sheet.xlsx"));
+    if (zipFile) await fs.rename(zipFile.path, path.join(dir, "media.zip"));
 
     const job: Job = {
       id, user_id: userId, folder_id: folderId, bank_id: foldersService.bankIdOf(folder), dir,
       created_at: Date.now(), status: "checked", progress: { done: 0, total: 0 }, imported: 0, error: null,
     };
     try {
-      const { report } = await this.analyse(job);
+      const { report, close } = await this.analyse(job);
+      close();
       this.jobs.set(id, job);
       return report;
     } catch (err) {
@@ -96,21 +103,31 @@ class ExcelImportService {
   // Reads the files of a job and checks every row: the sheet rules, the
   // media, and the same rules as saving a question by hand.
   private async analyse(job: Job) {
-    const sheetData = await fs.readFile(path.join(job.dir, "sheet.xlsx"));
-    const zipData = await fs.readFile(path.join(job.dir, "media.zip")).catch(() => null);
+    const zipPath = path.join(job.dir, "media.zip");
+    const hasZip = await fs.access(zipPath).then(() => true, () => false);
     let book: Workbook;
-    let zip: ReturnType<typeof readMediaZip>;
+    let zip: MediaZip | null = null;
     try {
-      book = readWorkbook(sheetData);
+      book = await readWorkbook(path.join(job.dir, "sheet.xlsx"));
     } catch (err) {
       throw new BadRequestError(err instanceof XlsxError && err.message === "too_big" ? "The Excel file is too big" : "This is not an Excel (.xlsx) file");
     }
     try {
-      zip = readMediaZip(zipData);
-    } catch (err) {
-      throw new BadRequestError(err instanceof XlsxError && err.message === "zip_too_big" ? "The ZIP file is too big" : "The media file is not a ZIP file");
+      if (hasZip) zip = await readMediaZip(zipPath);
+    } catch {
+      book.close();
+      throw new BadRequestError("The media file is not a ZIP file");
     }
+    const close = () => { book.close(); zip?.close(); };
+    try {
+      return { ...(await this.analyseBook(job, book, zip)), close };
+    } catch (err) {
+      close();
+      throw err;
+    }
+  }
 
+  private async analyseBook(job: Job, book: Workbook, zip: MediaZip | null) {
     const parsed = parseWorkbook(book);
     const issues = [...parsed.issues];
     const drafts = parsed.drafts as Draftx[];
@@ -120,17 +137,17 @@ class ExcelImportService {
     };
 
     // Media: every reference must lead to a usable file.
-    const cache = new Map<string, Resolved>();
-    const resolve = async (ref: MediaRef, kind: "image" | "audio"): Promise<Resolved> => {
-      const key = `${kind}:${ref.from === "zip" ? `zip:${ref.name.toLowerCase()}` : `sheet:${ref.path}:${JSON.stringify(ref.crop)}`}`;
-      if (!cache.has(key)) cache.set(key, await this.resolveMedia(ref, kind, book, zip, !!zipData));
-      return cache.get(key)!;
-    };
-    const mediaIds = new Map<string, number>();
+    const load = (ref: MediaRef, kind: "image" | "audio") => this.resolveMedia(ref, kind, book, zip);
+    const problems = new Map<string, Extract<Resolved, { ok: false }> | null>();
     for (const d of drafts) {
       for (const { ref, kind } of mediaOf(d)) {
-        const r = await resolve(ref, kind);
-        if (!r.ok) { const bad = r as Extract<Resolved, { ok: false }>; fail(d, bad.code, bad.params); }
+        const key = mediaKey(ref, kind);
+        if (!problems.has(key)) {
+          const r = await load(ref, kind);
+          problems.set(key, r.ok ? null : r as Extract<Resolved, { ok: false }>);
+        }
+        const bad = problems.get(key);
+        if (bad) fail(d, bad.code, bad.params);
       }
     }
 
@@ -198,7 +215,7 @@ class ExcelImportService {
       rows: parsed.rows.map((r) => ({ ...r, ok: !failedRows.has(r.row) })),
       new_categories: newCategories,
     };
-    return { report, drafts: ok, resolve, mediaIds, already };
+    return { report, drafts: ok, load, already };
   }
 
   // Questions of the file that are already in the folder: the same file sent
@@ -248,33 +265,38 @@ class ExcelImportService {
   }
 
   private async resolveMedia(
-    ref: MediaRef, kind: "image" | "audio", book: Workbook, zip: ReturnType<typeof readMediaZip>, hasZip: boolean,
+    ref: MediaRef, kind: "image" | "audio", book: Workbook, zip: MediaZip | null,
   ): Promise<Resolved> {
-    let data: Buffer;
+    let size: number;
     let name: string;
+    let read: () => Promise<Buffer>;
     if (ref.from === "zip") {
-      const f = zip.get(ref.name.normalize("NFC").toLowerCase());
-      if (!f) return { ok: false, code: hasZip ? "file_not_in_zip" : "needs_zip", params: { name: ref.name } };
+      const f = zip?.find(ref.name) ?? null;
+      if (!f) return { ok: false, code: zip ? "file_not_in_zip" : "needs_zip", params: { name: ref.name } };
       if (f === "ambiguous") return { ok: false, code: "file_twice_in_zip", params: { name: ref.name } };
-      data = Buffer.from(f.data);
-      name = f.name;
+      ({ size, name, read } = f);
     } else {
-      const bytes = book.file(ref.path);
-      if (!bytes) return { ok: false, code: "picture_missing" };
-      data = Buffer.from(bytes);
+      const inBook = book.fileSize(ref.path);
+      if (inBook === null) return { ok: false, code: "picture_missing" };
+      size = inBook;
       name = path.posix.basename(ref.path);
+      read = () => book.file(ref.path);
     }
 
     if (kind === "audio") {
-      const ext = name.split(".").pop()!.toLowerCase();
-      const mime = AUDIO_MIME[ext];
+      const mime = AUDIO_MIME[name.split(".").pop()!.toLowerCase()];
       if (!mime) return { ok: false, code: "audio_format", params: { name } };
-      if (data.length > AUDIO_MAX_MB * 1024 * 1024) return { ok: false, code: "audio_too_big", params: { name, mb: AUDIO_MAX_MB } };
-      return { ok: true, data, mime, name };
+      if (size > AUDIO_MAX_MB * 1024 * 1024) return { ok: false, code: "audio_too_big", params: { name, mb: AUDIO_MAX_MB } };
+      try {
+        return { ok: true, data: await read(), mime, name };
+      } catch {
+        return { ok: false, code: "audio_unreadable", params: { name } };
+      }
     }
 
-    if (data.length > IMAGE_MAX_MB * 1024 * 1024) return { ok: false, code: "image_too_big", params: { name, mb: IMAGE_MAX_MB } };
+    if (size > IMAGE_MAX_MB * 1024 * 1024) return { ok: false, code: "image_too_big", params: { name, mb: IMAGE_MAX_MB } };
     try {
+      let data = await read();
       const metaInfo = await sharp(data).metadata();
       let mime = metaInfo.format ? IMAGE_MIME[metaInfo.format] : undefined;
       // Pictures cropped in Excel keep the whole image; the crop is applied here.
@@ -351,7 +373,15 @@ class ExcelImportService {
   }
 
   private async run(job: Job) {
-    const { drafts: all, resolve, already } = await this.analyse(job);
+    const analysed = await this.analyse(job);
+    try {
+      return await this.store(job, analysed);
+    } finally {
+      analysed.close();
+    }
+  }
+
+  private async store(job: Job, { drafts: all, load, already }: Awaited<ReturnType<ExcelImportService["analyseBook"]>>) {
     const top = all.filter((d) => d.passage_no === null);
     const drafts = all.filter((d) => !already.skip.has(d.row));
     const children = new Map<number, Draftx[]>();
@@ -361,14 +391,13 @@ class ExcelImportService {
 
     // Media first, each file once.
     const refs = new Map<string, { ref: MediaRef; kind: "image" | "audio" }>();
-    const keyOf = (ref: MediaRef, kind: string) => `${kind}:${ref.from === "zip" ? `zip:${ref.name.toLowerCase()}` : `sheet:${ref.path}:${JSON.stringify(ref.crop)}`}`;
-    for (const d of drafts) for (const m of mediaOf(d)) refs.set(keyOf(m.ref, m.kind), m);
+    for (const d of drafts) for (const m of mediaOf(d)) refs.set(mediaKey(m.ref, m.kind), m);
     job.progress = { done: 0, total: refs.size + drafts.length };
 
     const ids = new Map<string, number>();
     try {
       for (const [key, { ref, kind }] of refs) {
-        const r = await resolve(ref, kind);
+        const r = await load(ref, kind);
         if (!r.ok) throw new BadRequestError("A file changed between the check and the import");
         const stored = await mediaService.storeBankFile(job.bank_id, r.data, r.mime, r.name, job.user_id);
         ids.set(key, stored.id);
@@ -381,7 +410,7 @@ class ExcelImportService {
         const input = async (d: Draftx): Promise<QuestionInput> => {
           const cat = d.category ? await categoryIds(d.category, null) : null;
           const sub = cat && d.subcategory ? await categoryIds(d.subcategory, cat) : null;
-          return parseQuestionInput(this.body(d, (ref, kind) => ids.get(keyOf(ref, kind))!, cat, sub));
+          return parseQuestionInput(this.body(d, (ref, kind) => ids.get(mediaKey(ref, kind))!, cat, sub));
         };
         const last = await tx.qb_questions.aggregate({ where: { folder_id: job.folder_id, passage_id: null }, _max: { sort_order: true } });
         let order = last._max.sort_order ?? 0;
@@ -471,6 +500,10 @@ function fingerprint(
   return JSON.stringify([type, flat(stem), options.map(part), items.map(part), flat(reference)]);
 }
 
+const mediaKey = (ref: MediaRef, kind: string) => (
+  `${kind}:${ref.from === "zip" ? `zip:${ref.name.toLowerCase()}` : `sheet:${ref.path}:${JSON.stringify(ref.crop)}`}`
+);
+
 function mediaOf(d: Draft): { ref: MediaRef; kind: "image" | "audio" }[] {
   const out: { ref: MediaRef; kind: "image" | "audio" }[] = [];
   const push = (ref: MediaRef | null, kind: "image" | "audio") => { if (ref) out.push({ ref, kind }); };
@@ -485,10 +518,17 @@ function mediaOf(d: Draft): { ref: MediaRef; kind: "image" | "audio" }[] {
 export const excelImportService = new ExcelImportService();
 
 // The Excel file ("file") and the optional ZIP of pictures and sounds ("zip").
-// Kept under 100 MB together, the most a proxy in front of the API takes.
-export const IMPORT_MAX_MB = 95;
+// Received straight to disk; the limit is for both together.
+export const IMPORT_MAX_MB = 400;
 const receiveImport = multer({
-  storage: multer.memoryStorage(),
+  storage: multer.diskStorage({
+    destination: (_req, _file, cb) => {
+      const dir = path.join(TEMP_ROOT, "incoming");
+      mkdirSync(dir, { recursive: true });
+      cb(null, dir);
+    },
+    filename: (_req, _file, cb) => cb(null, crypto.randomUUID()),
+  }),
   limits: { fileSize: IMPORT_MAX_MB * 1024 * 1024, files: 2 },
   fileFilter: (_req, file, cb) => {
     const name = file.originalname.toLowerCase();
@@ -499,6 +539,10 @@ const receiveImport = multer({
 }).fields([{ name: "file", maxCount: 1 }, { name: "zip", maxCount: 1 }]);
 
 export function uploadImportFiles(req: Request, res: Response, next: NextFunction) {
+  // Whatever the check did not take over is removed with the response.
+  res.on("close", () => {
+    for (const f of Object.values((req.files ?? {}) as Record<string, Express.Multer.File[]>).flat()) void fs.rm(f.path, { force: true });
+  });
   receiveImport(req, res, (err: any) => {
     if (err?.code === "LIMIT_FILE_SIZE") return next(new BadRequestError(`Files must be ${IMPORT_MAX_MB} MB or smaller`));
     if (err?.code === "LIMIT_FILE_COUNT" || err?.code === "LIMIT_UNEXPECTED_FILE") return next(new BadRequestError("Send one Excel file and at most one ZIP file"));

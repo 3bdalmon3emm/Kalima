@@ -13,7 +13,7 @@ import { showError } from './BankDialogs';
 // and sounds), see what will be imported and every problem by row, then
 // import the rows that are ready while a bar shows the progress.
 
-const MAX_MB = 95;
+const MAX_MB = 400;
 
 function IssueLine({ issue }) {
     const { t } = useTranslation('questionBank');
@@ -34,6 +34,7 @@ export default function ImportDialog({ open, folderId, bankId, onClose, onImport
     const [zip, setZip] = useState(null);
     const [busy, setBusy] = useState(false);
     const [report, setReport] = useState(null);
+    const [sent, setSent] = useState(0); // percent of the file sent for the check
     const [job, setJob] = useState(null); // status while importing
     const timer = useRef(null);
 
@@ -43,8 +44,8 @@ export default function ImportDialog({ open, folderId, bankId, onClose, onImport
     };
     useEffect(() => () => clearInterval(timer.current), []);
 
-    // While the import runs the page stays: closing or reloading asks first.
-    const importing = job?.status === 'importing' || (busy && !!report);
+    // While the file is sent, checked or imported the page stays: closing or reloading asks first.
+    const importing = job?.status === 'importing' || busy;
     useEffect(() => {
         if (!importing) return undefined;
         const stay = (e) => { e.preventDefault(); e.returnValue = ''; };
@@ -81,11 +82,15 @@ export default function ImportDialog({ open, folderId, bankId, onClose, onImport
             return;
         }
         setBusy(true);
+        setSent(0);
         try {
             const form = new FormData();
             form.append('file', sheet);
             if (zip) form.append('zip', zip);
-            const res = await axios.post(qb(`/folders/${folderId}/import/check`), form, { timeout: 10 * 60 * 1000 });
+            const res = await axios.post(qb(`/folders/${folderId}/import/check`), form, {
+                timeout: 0,
+                onUploadProgress: (e) => e.total && setSent(Math.round((e.loaded / e.total) * 100)),
+            });
             setReport(res.data.data);
         } catch (err) {
             showError(err, t('import.checkFailed'));
@@ -156,6 +161,14 @@ export default function ImportDialog({ open, folderId, bankId, onClose, onImport
                             <input type="file" accept=".zip" className="hidden" onChange={(e) => setZip(e.target.files?.[0] || null)} />
                         </label>
                         <p className="text-xs text-muted-foreground">{t('import.zipHint')}</p>
+                        {busy && (
+                            <div className="space-y-2">
+                                <Progress value={sent} />
+                                <p className="text-xs text-muted-foreground text-center">
+                                    {sent < 100 ? t('import.sending', { percent: sent }) : t('import.checking')}
+                                </p>
+                            </div>
+                        )}
                     </div>
                 )}
 
@@ -236,7 +249,7 @@ export default function ImportDialog({ open, folderId, bankId, onClose, onImport
                 <DialogFooter className="gap-2">
                     {!report && (
                         <>
-                            <Button variant="outline" onClick={close}>{t('common.cancel')}</Button>
+                            <Button variant="outline" onClick={close} disabled={busy}>{t('common.cancel')}</Button>
                             <Button onClick={check} disabled={!sheet || busy}>{busy ? t('import.checking') : t('import.check')}</Button>
                         </>
                     )}
