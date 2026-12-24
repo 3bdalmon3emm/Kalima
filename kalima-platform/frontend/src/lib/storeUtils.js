@@ -200,7 +200,7 @@ export function formatCheckoutItems(cartItems = []) {
 /**
  * Valid order statuses for filters and general usage
  */
-export const ORDER_STATUSES = ['pending', 'received', 'confirmed', 'delivered', 'returned'];
+export const ORDER_STATUSES = ['pending', 'paid', 'received', 'confirmed', 'delivered', 'returned'];
 
 /**
  * Formats amount into EGP currency string
@@ -240,6 +240,7 @@ export function formatOrderDate(dateString, lang = 'en') {
 export function getStatusColor(status) {
   switch (status?.toLowerCase()) {
     case 'pending': return 'bg-highlight/10 text-highlight hover:bg-highlight/30 border-highlight/50';
+    case 'paid': return 'bg-chart-2/20 text-chart-2 hover:bg-chart-2/30 border-chart-2/50';
     case 'received': return 'bg-primary/20 text-primary hover:bg-primary/30 border-primary/50';
     case 'confirmed': return 'bg-success/20 text-success hover:bg-success/30 border-success/50';
     case 'delivered': return 'bg-success/20 text-success hover:bg-success/30 border-success/50';

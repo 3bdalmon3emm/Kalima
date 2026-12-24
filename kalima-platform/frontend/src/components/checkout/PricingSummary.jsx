@@ -23,6 +23,13 @@ export default function PricingSummary({ pricing, onPay }) {
                     </div>
                 )}
 
+                {Number(pricing.coverFees) > 0 && (
+                    <div className="flex justify-between text-sm">
+                        <span className="text-muted-foreground font-medium">{t('cart:cover.fees')}</span>
+                        <span className="font-bold text-foreground">{pricing.coverFees} <span className="text-[10px] opacity-70 uppercase">{t("cart:L.E")}</span></span>
+                    </div>
+                )}
+
                 {pricing.walletCredit > 0 && (
                     <div className="flex justify-between text-sm">
                         <span className="text-emerald-700 dark:text-emerald-400 font-medium">{t('orderSummary.walletCredit', { defaultValue: 'رصيد المحفظة المطبق' })}</span>

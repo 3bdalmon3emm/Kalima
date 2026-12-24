@@ -146,5 +146,32 @@
   "valueEmptySync": "Please enter a value before applying to others",
   "saveAllChanges": "Save all items",
   "savingAll": "Saving all changes...",
-  "itemAlreadyInCart": "This item is already in your cart"
+  "itemAlreadyInCart": "This item is already in your cart",
+  "fillAllEmpty": "Apply all to empty",
+  "cover": {
+    "title": "Cover design",
+    "needsChoice": "Choose one",
+    "original": "The booklet's original cover",
+    "own": "I have a design",
+    "ownFee": "Cover change fee: {{fee}} EGP",
+    "orderDesign": "Use a design from this order",
+    "noFee": "No fee",
+    "free": "Free",
+    "addDesignFirst": "Add a design product to the cart first",
+    "whichDesign": "Which design?",
+    "designNumber": "Design {{number}}",
+    "removeImage": "Remove my image",
+    "removeImageAndFee": "Remove my image and the fee",
+    "tooLarge": "The image is larger than {{size}} MB",
+    "itemFee": "+ {{fee}} EGP cover fee",
+    "fees": "Cover change fees",
+    "removeDesignWarning": "This design is used on: {{booklets}}. If you remove it, choose a cover for these booklets again.",
+    "summaryTitle": "Check the covers before paying",
+    "summaryDescription": "This is what will be printed on each booklet.",
+    "summaryOwn": "Your own design",
+    "summaryOwnFee": "Your own design ({{fee}} EGP fee)",
+    "designAlone": "A design on its own, not used on a booklet",
+    "summaryBack": "Back to edit",
+    "summaryConfirm": "Continue to payment"
+  }
 }

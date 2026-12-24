@@ -29,6 +29,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
+import DesignFieldCheckbox from './DesignFieldCheckbox';
 import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const schema = z.object({
@@ -41,6 +42,7 @@ const schema = z.object({
     required_error: 'Field type is required',
   }),
   active: z.boolean(),
+  is_design: z.boolean(),
 });
 
 export default function EditRequiredFieldDialog({
@@ -58,6 +60,7 @@ export default function EditRequiredFieldDialog({
       label: '',
       field_type: 'text',
       active: true,
+      is_design: false,
     },
     mode: 'onChange',
   });
@@ -68,12 +71,13 @@ export default function EditRequiredFieldDialog({
         label: field.label || '',
         field_type: field.field_type || 'text',
         active: field.active !== undefined ? field.active : true,
+        is_design: !!field.is_design,
       });
     }
   }, [field, form]);
 
   const onSubmit = async (values) => {
-    const result = await onSubmitField(field.id, values);
+    const result = await onSubmitField(field.id, { ...values, is_design: values.field_type === 'image' && values.is_design });
     if (result) {
       onOpenChange(false);
     }
@@ -144,6 +148,8 @@ export default function EditRequiredFieldDialog({
                 </FormItem>
               )}
             />
+
+            <DesignFieldCheckbox form={form} />
 
             <FormField
               control={form.control}

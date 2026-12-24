@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 export default function PrintableReceipt({ purchase, paymentMethodName = '', baseURL = '', receiptRef, dir = 'ltr' }) {
-  const { t } = useTranslation('checkout');
+  const { t } = useTranslation(['checkout', 'cart']);
   if (!purchase) return null;
 
   const paymentDate = new Date().toLocaleString();
@@ -21,6 +21,7 @@ export default function PrintableReceipt({ purchase, paymentMethodName = '', bas
             <div> {t('receipt.status', 'Status')}: {t(`receipt.statuses.${purchase.status}`, purchase.status)}</div>
             <div> {t('receipt.subtotal', 'Subtotal')}: {purchase.subtotal} </div>
             <div> {t('receipt.discount', 'Discount')}: {purchase.discount} </div>
+            {Number(purchase.cover_fees) > 0 && <div> {t('cart:cover.fees')}: {purchase.cover_fees} </div>}
             <div> {t('receipt.total', 'Total')}: {purchase.total} </div>
             <div> {t('receipt.items', 'Items')}: {purchase.purchase_items?.length || 0}</div>
             {paymentMethodName && <div>{t('receipt.paymentMethod', 'Payment Method')}: {paymentMethodName}</div>}

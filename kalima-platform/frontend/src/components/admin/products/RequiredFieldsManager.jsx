@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { X, PlusCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Switch } from '@/components/ui/switch';
 import {
     Select,
     SelectContent,
@@ -19,9 +20,10 @@ import {
     TableRow,
 } from '@/components/ui/table';
 
-export default function RequiredFieldsManager({ product, fieldDefinitions, onAttach, onDetach, onLoadDefinitions, loading }) {
+export default function RequiredFieldsManager({ product, fieldDefinitions, onAttach, onDetach, onToggleRequired, onLoadDefinitions, loading }) {
     const { t, i18n } = useTranslation('admin');
     const [selectedDefId, setSelectedDefId] = useState('');
+    const [isRequired, setIsRequired] = useState(true);
 
     // Load definitions on mount
     useEffect(() => {
@@ -36,8 +38,9 @@ export default function RequiredFieldsManager({ product, fieldDefinitions, onAtt
 
     const handleAttach = () => {
         if (!selectedDefId) return;
-        onAttach([{ field_definition_id: parseInt(selectedDefId), is_required: true }]);
+        onAttach([{ field_definition_id: parseInt(selectedDefId), is_required: isRequired }]);
         setSelectedDefId('');
+        setIsRequired(true);
     };
 
     return (
@@ -56,7 +59,7 @@ export default function RequiredFieldsManager({ product, fieldDefinitions, onAtt
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {attachedFields.map((field) => (
+                        {[...attachedFields].sort((a, b) => a.id - b.id).map((field) => (
                             <TableRow key={field.id} data-testid={`required-field-row-${field.id}`}>
                                 <TableCell truncate className="font-medium" title={field.required_field_definitions?.label}>
                                     {field.required_field_definitions?.label}
@@ -67,7 +70,16 @@ export default function RequiredFieldsManager({ product, fieldDefinitions, onAtt
                                     </Badge>
                                 </TableCell>
                                 <TableCell status>
-                                    {field.is_required ? t('products.detail.yes') : t('products.detail.no')}
+                                    <div className="flex items-center gap-2">
+                                        <Switch
+                                            checked={!!field.is_required}
+                                            disabled={loading}
+                                            onCheckedChange={(checked) => onToggleRequired(field.id, checked)}
+                                            aria-label={t('products.detail.toggleRequiredStatus')}
+                                            data-testid={`required-field-toggle-${field.id}`}
+                                        />
+                                        <span className="text-sm">{field.is_required ? t('products.detail.fieldRequired') : t('products.detail.fieldOptional')}</span>
+                                    </div>
                                 </TableCell>
                                 <TableCell actions>
                                     <Button
@@ -91,9 +103,9 @@ export default function RequiredFieldsManager({ product, fieldDefinitions, onAtt
 
             {/* Attach picker */}
             {availableDefinitions.length > 0 && (
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-3">
                     <Select dir={i18n.dir()} value={selectedDefId} onValueChange={setSelectedDefId}>
-                        <SelectTrigger className="flex-1" data-testid="required-fields-manager-select">
+                        <SelectTrigger className="min-w-48 flex-1" data-testid="required-fields-manager-select">
                             <SelectValue placeholder={t('products.detail.selectField')} />
                         </SelectTrigger>
                         <SelectContent>
@@ -104,6 +116,10 @@ export default function RequiredFieldsManager({ product, fieldDefinitions, onAtt
                             ))}
                         </SelectContent>
                     </Select>
+                    <label className="flex items-center gap-2 text-sm">
+                        <Switch checked={isRequired} onCheckedChange={setIsRequired} data-testid="required-fields-manager-required" />
+                        {isRequired ? t('products.detail.fieldRequired') : t('products.detail.fieldOptional')}
+                    </label>
                     <Button
                         type="button"
                         size="sm"

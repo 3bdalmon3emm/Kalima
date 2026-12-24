@@ -4,31 +4,45 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { formatCurrency, buildProductImages } from '@/lib/storeUtils';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Trash2, ChevronDown, ChevronUp } from 'lucide-react';
-import {
-    AlertDialog,
-    AlertDialogAction,
-    AlertDialogCancel,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+import { Trash2, ChevronDown, ChevronUp, Palette } from 'lucide-react';
+import ItemCoverInfo from './ItemCoverInfo';
+import { canChangeCover } from '@/lib/covers';
 
-export default function OrderItemsTable({ items, onDeleteItem, orderId }) {
+// onRemove and onChangeCover are left out when the order can no longer change.
+export default function OrderItemsTable({ items, onRemove, onChangeCover }) {
     const { t } = useTranslation('admin');
-    const [deleteItemId, setDeleteItemId] = useState(null);
     const [isExpanded, setIsExpanded] = useState(true);
 
-    const handleDeleteConfirm = () => {
-        if (deleteItemId) {
-            onDeleteItem(orderId, deleteItemId);
-            setDeleteItemId(null);
-        }
-    };
-
     if (!items?.length) return null;
+    const activeCount = items.filter((i) => !i.is_deleted).length;
+
+    const itemActions = (item, suffix = '') => (
+        <div className="flex shrink-0 items-center justify-end gap-1">
+            {onChangeCover && !item.is_deleted && canChangeCover(item) && (
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => onChangeCover(item)}
+                    title={t('orders.change.changeCover')}
+                    aria-label={t('orders.change.changeCover')}
+                    data-testid={`admin-orders-item-cover${suffix}-${item.id}`}
+                >
+                    <Palette className="h-4 w-4 text-primary" />
+                </Button>
+            )}
+            <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => onRemove(item)}
+                disabled={!onRemove || activeCount <= 1 || item.is_deleted}
+                title={item.is_deleted ? t('orders.items.removed') : activeCount <= 1 ? t('orders.change.lastItem') : t('orders.actions.deleteItem')}
+                aria-label={t('orders.actions.deleteItem')}
+                data-testid={`admin-orders-item-delete${suffix}-${item.id}`}
+            >
+                <Trash2 className="h-4 w-4 text-destructive" />
+            </Button>
+        </div>
+    );
 
     return (
         <div className="space-y-4">
@@ -36,7 +50,7 @@ export default function OrderItemsTable({ items, onDeleteItem, orderId }) {
                 <div className="font-medium">
                     {t('orders.details.orderItems')}
                     <span className="text-muted-foreground ml-2 rtl:mr-2 rtl:ml-0 text-sm font-normal">
-                        ({items.length})
+                        ({activeCount})
                     </span>
                 </div>
                 <Button
@@ -56,23 +70,6 @@ export default function OrderItemsTable({ items, onDeleteItem, orderId }) {
                     )}
                 </Button>
             </div>
-
-            <AlertDialog open={!!deleteItemId} onOpenChange={(open) => !open && setDeleteItemId(null)}>
-                <AlertDialogContent>
-                    <AlertDialogHeader>
-                        <AlertDialogTitle>{t('orders.actions.deleteItem', 'Remove Item')}</AlertDialogTitle>
-                        <AlertDialogDescription>
-                            {t('orders.messages.deleteItemWarning', 'Are you sure you want to remove this item from the order? This action cannot be undone.')}
-                        </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                        <AlertDialogCancel>{t('common.cancel', 'Cancel')}</AlertDialogCancel>
-                        <AlertDialogAction onClick={handleDeleteConfirm} className="bg-destructive hover:bg-destructive/90 text-destructive-foreground">
-                            {t('common.confirm', 'Confirm')}
-                        </AlertDialogAction>
-                    </AlertDialogFooter>
-                </AlertDialogContent>
-            </AlertDialog>
 
             {isExpanded && (
                 <div className="space-y-4 animate-in fade-in duration-200">
@@ -107,7 +104,7 @@ export default function OrderItemsTable({ items, onDeleteItem, orderId }) {
                                                             {item.is_deleted && (
                                                                 <Badge variant="destructive" className="gap-1 text-[10px] px-1.5 py-0">
                                                                     <Trash2 className="h-3 w-3" />
-                                                                    {t('orders.deleted', 'Deleted')}
+                                                                    {t('orders.items.removed')}
                                                                 </Badge>
                                                             )}
                                                         </div>
@@ -123,6 +120,7 @@ export default function OrderItemsTable({ items, onDeleteItem, orderId }) {
                                                                 <span className="font-mono text-foreground">{product.serial}</span>
                                                             </div>
                                                         )}
+                                                        <ItemCoverInfo item={item} items={items} />
                                                     </div>
                                                 </div>
                                             </TableCell>
@@ -131,18 +129,7 @@ export default function OrderItemsTable({ items, onDeleteItem, orderId }) {
                                             <TableCell numeric className="text-success">
                                                 {item.discount && item.discount > 0 ? formatCurrency(item.discount, t) : '-'}
                                             </TableCell>
-                                            <TableCell actions>
-                                                <Button
-                                                    variant="ghost"
-                                                    size="icon"
-                                                    onClick={() => setDeleteItemId(item.id)}
-                                                    disabled={items.length <= 1 || item.is_deleted}
-                                                    title={item.is_deleted ? t('orders.deleted', 'Deleted') : items.length <= 1 ? "Cannot delete the only item" : t('orders.actions.deleteItem')}
-                                                    data-testid={`admin-orders-item-delete-${item.id}`}
-                                                >
-                                                    <Trash2 className="h-4 w-4 text-destructive hover:scale-110 cursor-pointer" />
-                                                </Button>
-                                            </TableCell>
+                                            <TableCell actions>{itemActions(item)}</TableCell>
                                         </TableRow>
                                     );
                                 })}
@@ -172,7 +159,7 @@ export default function OrderItemsTable({ items, onDeleteItem, orderId }) {
                                                 {item.is_deleted && (
                                                     <Badge variant="destructive" className="gap-1 text-[10px] px-1.5 py-0 shrink-0">
                                                         <Trash2 className="h-3 w-3" />
-                                                        {t('orders.deleted', 'Deleted')}
+                                                        {t('orders.items.removed')}
                                                     </Badge>
                                                 )}
                                             </div>
@@ -186,17 +173,9 @@ export default function OrderItemsTable({ items, onDeleteItem, orderId }) {
                                                 {product?.serial ? ' • ' : ''}
                                                 {product?.type || item.item_type || t('common.na', 'N/A')}
                                             </div>
+                                            <ItemCoverInfo item={item} items={items} />
                                         </div>
-                                        <Button
-                                            variant="ghost"
-                                            size="icon"
-                                            onClick={() => setDeleteItemId(item.id)}
-                                            disabled={items.length <= 1 || item.is_deleted}
-                                            className="shrink-0 h-8 w-8"
-                                            data-testid={`admin-orders-item-delete-mobile-${item.id}`}
-                                        >
-                                            <Trash2 className="h-4 w-4 text-destructive" />
-                                        </Button>
+                                        {itemActions(item, '-mobile')}
                                     </div>
 
                                     <div className="grid grid-cols-2 gap-2 text-sm bg-muted/30 p-2 rounded-md">

@@ -146,5 +146,32 @@
   "valueEmptySync": "يرجى إدخال قيمة قبل التطبيق على الآخرين",
   "saveAllChanges": "حفظ جميع العناصر",
   "savingAll": "جاري حفظ جميع التغييرات...",
-  "itemAlreadyInCart": "هذا المنتج موجود بالفعل في عربة التسوق"
+  "itemAlreadyInCart": "هذا المنتج موجود بالفعل في عربة التسوق",
+  "fillAllEmpty": "تطبيق الكل للفاضي",
+  "cover": {
+    "title": "تصميم الغلاف",
+    "needsChoice": "لازم تختار",
+    "original": "غلاف المذكرة الأصلي",
+    "own": "عندي تصميم",
+    "ownFee": "رسوم تغيير الغلاف {{fee}} ج.م",
+    "orderDesign": "هستخدم تصميم من الأوردر ده",
+    "noFee": "من غير رسوم",
+    "free": "مجانًا",
+    "addDesignFirst": "ضيف منتج تصميم للعربة الأول",
+    "whichDesign": "أنهي تصميم؟",
+    "designNumber": "تصميم {{number}}",
+    "removeImage": "شيل صورتي",
+    "removeImageAndFee": "شيل صورتي والرسوم",
+    "tooLarge": "الصورة أكبر من {{size}} ميجا",
+    "itemFee": "+ {{fee}} ج.م رسوم الغلاف",
+    "fees": "رسوم تغيير الغلاف",
+    "removeDesignWarning": "التصميم ده مستخدم على: {{booklets}}. لو مسحته هتحتاج تختار غلاف للمذكرات دي من تاني.",
+    "summaryTitle": "راجع الأغلفة قبل الدفع",
+    "summaryDescription": "ده اللي هيتطبع على كل مذكرة.",
+    "summaryOwn": "تصميم من عندك",
+    "summaryOwnFee": "تصميم من عندك (رسوم {{fee}} ج.م)",
+    "designAlone": "تصميم لوحده، مش متطبق على مذكرة",
+    "summaryBack": "رجوع للتعديل",
+    "summaryConfirm": "تمام، كمّل للدفع"
+  }
 }

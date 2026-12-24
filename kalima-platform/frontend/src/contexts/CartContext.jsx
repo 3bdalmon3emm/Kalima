@@ -23,11 +23,12 @@ export function CartProvider({ children }) {
     removeCoupon: removeCouponNetwork,
     updateCartItemRequiredFields: updateCartItemRequiredFieldsNetwork,
     updateCartItemRequiredFieldsImage: updateCartItemRequiredFieldsImageNetwork,
+    setCartItemCover: setCartItemCoverNetwork,
     loading,
     error,
   } = useCartNetwork();
 
-  const EMPTY_CART = { cart_items: [], subtotal: 0, discount: 0, total: 0 };
+  const EMPTY_CART = { cart_items: [], design_items: [], subtotal: 0, discount: 0, cover_fees: 0, total: 0 };
   const [cart, setCart] = useState(EMPTY_CART);
 
   const normalizeCart = (raw) => {
@@ -113,6 +114,15 @@ export function CartProvider({ children }) {
         await loadCart();
     }
 
+    const setCartItemCover = async (itemId, choice) => {
+        try {
+            setCart(normalizeCart(await setCartItemCoverNetwork(itemId, choice)));
+        } catch (e) {
+            await loadCart();
+            throw e;
+        }
+    };
+
     const trackPurchasePixel = (purchase) => {
         if (!purchase || typeof window === 'undefined' || !window.fbq) return;
         const reducedPrice = parseFloat(purchase.total || 0) * 0.75;
@@ -143,6 +153,7 @@ export function CartProvider({ children }) {
     removeCoupon,
     updateCartItemRequiredFields,
     updateCartItemRequiredFieldsImage,
+    setCartItemCover,
     checkout,
     getPaymentMethods,
   };

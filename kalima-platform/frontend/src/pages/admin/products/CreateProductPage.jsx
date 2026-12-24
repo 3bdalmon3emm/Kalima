@@ -54,6 +54,7 @@ import {
 } from '@/components/ui/select';
 import { Progress } from '@/components/ui/progress';
 import { Switch } from '@/components/ui/switch';
+import DesignProductSwitch from '@/components/admin/products/DesignProductSwitch';
 import {
     Tooltip,
     TooltipContent,
@@ -92,6 +93,7 @@ export default function CreateProductPage() {
             z.coerce.number().int(t('products.form.couponIdMustBeInteger')).positive(t('products.form.couponIdMustBeGreaterThan0')).optional()
         ),
         release_at: z.string().optional().or(z.literal('')),
+        is_design_product: z.boolean(),
         perks: z.string().optional().or(z.literal('')),
     }).refine(
         (data) => {
@@ -197,6 +199,7 @@ export default function CreateProductPage() {
             serial: '',
             coupon_id: '',
             release_at: '',
+            is_design_product: false,
             perks: '',
         },
     });
@@ -374,6 +377,7 @@ export default function CreateProductPage() {
             if (values.coupon_id) formData.append('coupon_id', values.coupon_id);
             if (values.release_at) formData.append('release_at', new Date(values.release_at).toISOString());
             if (values.perks) formData.append('perks', values.perks);
+            if (values.is_design_product) formData.append('is_design_product', 'true');
             if (pickedCategory) {
                 formData.append('category_id', String(pickedCategory.id));
                 formData.append('category_ids', JSON.stringify([pickedCategory.id]));
@@ -794,6 +798,8 @@ export default function CreateProductPage() {
                                 )}
                             />
                         </div>
+
+                        <DesignProductSwitch control={form.control} testId="create-product-design-toggle" />
 
                         {/* Release At + Perks */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

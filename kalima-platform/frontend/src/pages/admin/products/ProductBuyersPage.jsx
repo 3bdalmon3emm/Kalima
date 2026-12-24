@@ -192,6 +192,13 @@ export default function ProductBuyersPage() {
                         {t('products.buyers.filterStatusReturned', 'Returned')}
                     </Badge>
                 );
+            case 'paid':
+                return (
+                    <Badge variant="outline" className="bg-chart-2/20 text-chart-2 border-chart-2/50 gap-1 font-medium">
+                        <CheckCircle2 className="h-3 w-3" />
+                        {t('orders.statusPaid')}
+                    </Badge>
+                );
             case 'pending':
             default:
                 return (
@@ -397,6 +404,7 @@ export default function ProductBuyersPage() {
                         <SelectItem value="confirmed">{t('products.buyers.filterStatusConfirmed', 'Confirmed')}</SelectItem>
                         <SelectItem value="received">{t('products.buyers.filterStatusReceived', 'Received')}</SelectItem>
                         <SelectItem value="pending">{t('products.buyers.filterStatusPending', 'Pending')}</SelectItem>
+                        <SelectItem value="paid">{t('orders.statusPaid')}</SelectItem>
                         <SelectItem value="delivered">{t('products.buyers.filterStatusDelivered', 'Delivered')}</SelectItem>
                         <SelectItem value="returned">{t('products.buyers.filterStatusReturned', 'Returned')}</SelectItem>
                     </SelectContent>

@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ORDER_STATUSES } from '@/lib/storeUtils';
 
-export default function OrdersToolbar({ filters, onSearchChange, onStatusChange, onDateRangeChange, onFlagChange }) {
+export default function OrdersToolbar({ filters, onSearchChange, onStatusChange, onDesignStatusChange, onDateRangeChange, onFlagChange }) {
     const { t, i18n } = useTranslation('admin');
     const isRtl = i18n.language?.startsWith('ar');
     const [searchValue, setSearchValue] = useState(filters.search || '');
@@ -41,6 +41,7 @@ export default function OrdersToolbar({ filters, onSearchChange, onStatusChange,
         setSearchValue('');
         onSearchChange('');
         onStatusChange('all');
+        onDesignStatusChange('all');
         if (onFlagChange) onFlagChange('all');
         if (onDateRangeChange) {
             onDateRangeChange({ from: null, to: null });
@@ -48,7 +49,7 @@ export default function OrdersToolbar({ filters, onSearchChange, onStatusChange,
     };
 
     return (
-        <div className="flex flex-col sm:flex-row gap-4 mb-6">
+        <div className="flex flex-col 2xl:flex-row gap-4 mb-6">
             <form onSubmit={handleSearchSubmit} className="flex-1">
                 <div className="relative">
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -63,7 +64,7 @@ export default function OrdersToolbar({ filters, onSearchChange, onStatusChange,
                 </div>
             </form>
 
-            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto mt-4 sm:mt-0">
+            <div className="flex flex-col sm:flex-row gap-3 w-full 2xl:w-auto">
                 <Popover>
                     <PopoverTrigger asChild>
                         <Button
@@ -122,6 +123,21 @@ export default function OrdersToolbar({ filters, onSearchChange, onStatusChange,
                         {ORDER_STATUSES.map(status => (
                             <DropdownMenuItem key={status} onClick={() => onStatusChange(status)}>
                                 {t(`orders.status${status.charAt(0).toUpperCase() + status.slice(1).toLowerCase()}`)}
+                            </DropdownMenuItem>
+                        ))}
+                    </DropdownMenuContent>
+                </DropdownMenu>
+
+                <DropdownMenu dir={i18n.dir()}>
+                    <DropdownMenuTrigger asChild>
+                        <Button variant="outline" className="flex-1 sm:w-[180px] justify-start text-muted-foreground w-full" data-testid="admin-orders-toolbar-design-filter">
+                            {filters.designStatus ? t(`orders.design.status.${filters.designStatus}`) : t('orders.design.status.all')}
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-[180px]">
+                        {['all', 'pending', 'done'].map((value) => (
+                            <DropdownMenuItem key={value} onClick={() => onDesignStatusChange(value)}>
+                                {t(`orders.design.status.${value}`)}
                             </DropdownMenuItem>
                         ))}
                     </DropdownMenuContent>

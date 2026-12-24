@@ -16,6 +16,13 @@ export default function StatusTimeline({ order }) {
             active: true, // always created
         },
         {
+            key: 'paid',
+            label: 'Paid',
+            date: order.paid_at,
+            user: order.paid_by_user?.name,
+            active: !!order.paid_at,
+        },
+        {
             key: 'received',
             label: 'Received',
             date: order.received_at,

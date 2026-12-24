@@ -2,6 +2,8 @@ import FastBuyOrderSummaryCard from "./FastBuyOrderSummaryCard";
 import FastBuyPaymentDetailsCard from "./FastBuyPaymentDetailsCard";
 import FastBuyNotesCard from "./FastBuyNotesCard";
 import FastBuyDynamicFields from "./FastBuyDynamicFields";
+import CoverChoice from "@/components/cart/CoverChoice";
+import { getBaseUrl } from "@/lib/storeUtils";
 import { Skeleton } from "@/components/ui/skeleton";
 
 function FastBuySkeleton() {
@@ -79,6 +81,17 @@ export default function FastBuyCheckoutForm({ form, onApplyCoupon, loading }) {
           paymentMethods={paymentMethods}
         />
 
+        {form.computed.coverItems.map((item) => (
+          <CoverChoice
+            key={item.id}
+            item={item}
+            fee={form.preview?.cover_change_fee}
+            baseURL={getBaseUrl()}
+            onChange={form.setItemCover}
+            allowOrderDesign={false}
+          />
+        ))}
+
         <FastBuyDynamicFields
           requiredFieldItems={form.computed.requiredFieldItems}
           itemFields={form.itemFields}
@@ -93,6 +106,7 @@ export default function FastBuyCheckoutForm({ form, onApplyCoupon, loading }) {
         subtotal={form.computed.subtotal}
         total={form.computed.total}
         discount={form.computed.discount}
+        coverFees={form.computed.coverFees}
         loading={loading}
         isSubmitDisabled={form.computed.isSubmitDisabled}
         onSubmit={form.checkoutFastBuy}

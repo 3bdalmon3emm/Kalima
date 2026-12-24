@@ -20,6 +20,7 @@ const getOrderPricing = (order) => {
     const total = toAmount(order?.total);
     const persistedDiscount = toAmount(order?.discount);
     const persistedSubtotal = toAmount(order?.subtotal);
+    const coverFees = toAmount(order?.cover_fees);
     const itemOriginalSubtotal = items.reduce((sum, item) => {
         const quantity = Math.max(1, toAmount(item?.quantity) || 1);
         const productPrice = toAmount(item?.products?.price);
@@ -29,8 +30,8 @@ const getOrderPricing = (order) => {
         return sum + originalUnitPrice * quantity;
     }, 0);
     const beforeDiscount = Math.max(
-        itemOriginalSubtotal,
-        persistedSubtotal + persistedDiscount,
+        itemOriginalSubtotal + coverFees,
+        persistedSubtotal + persistedDiscount + coverFees,
         total + persistedDiscount,
         total
     );
@@ -61,7 +62,7 @@ const OrderCard = ({ order }) => {
 
     const getStatusTranslation = (status) => {
         if (!status) return "";
-        if (status === 'deleted') return t('orders.deleted', 'Deleted');
+        if (status === 'deleted') return t('orders.statusDeleted');
         return t(`orders.status.${status.toLowerCase()}`, status);
     };
 

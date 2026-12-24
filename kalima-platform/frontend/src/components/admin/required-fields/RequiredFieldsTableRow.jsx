@@ -63,6 +63,7 @@ export default function RequiredFieldsTableRow({
         <Badge variant={getFieldTypeVariant(field.field_type)}>
           {getFieldTypeLabel(field.field_type, t)}
         </Badge>
+        {field.is_design && <Badge variant="outline" className="ms-2">{t('requiredFields.fields.isDesign')}</Badge>}
       </TableCell>
       <TableCell status>
         <div className="flex items-center gap-3">

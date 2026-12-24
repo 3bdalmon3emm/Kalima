@@ -52,6 +52,7 @@ export default function ProductDetailPage() {
         detachCategory,
         attachRequiredFields,
         detachRequiredField,
+        toggleRequiredFieldIsRequired,
         getProductCoupons,
         updateProductSample,
         removeProductSample,
@@ -351,6 +352,7 @@ export default function ProductDetailPage() {
                         <h1 className="text-2xl font-bold tracking-tight">{product.title}</h1>
                         <div className="flex flex-wrap items-center gap-2 mt-1">
                             <Badge variant="outline">{t(`products.type.${product.type}`, product.type)}</Badge>
+                            {product.is_design_product && <Badge variant="outline">{t('products.form.isDesignProduct')}</Badge>}
                             <Badge
                                 className={cn(
                                     product.is_archived
@@ -540,6 +542,7 @@ export default function ProductDetailPage() {
                     fieldDefinitions={fieldDefinitions}
                     onAttach={(fields) => attachRequiredFields(id, fields)}
                     onDetach={(defId) => detachRequiredField(id, defId)}
+                    onToggleRequired={(fieldId, isRequired) => toggleRequiredFieldIsRequired(id, fieldId, isRequired)}
                     onLoadDefinitions={fetchFieldDefinitions}
                     loading={actionLoading}
                 />

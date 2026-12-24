@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import CartItemRequiredFields from './CartItemRequiredFields';
+import CoverChoice from './CoverChoice';
+import { designLabel } from '@/lib/covers';
 
 export default function CartItem({
     item,
@@ -14,6 +16,9 @@ export default function CartItem({
     removeCoupon,
     updateCartItemRequiredFields,
     updateCartItemRequiredFieldsImage,
+    setCartItemCover,
+    designItems,
+    coverFee,
     onOpenChange
 }) {
     const { t, i18n } = useTranslation('cart');
@@ -43,10 +48,20 @@ export default function CartItem({
                     <div>
                         <div className="flex items-start justify-between gap-4">
                             <h3 className="text-base font-bold text-foreground line-clamp-2 leading-tight flex-1">
+                                {designLabel(item, t) && (
+                                    <span className="me-2 inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary" data-testid={`cart-item-design-number-${item.id}`}>
+                                        {designLabel(item, t)}
+                                    </span>
+                                )}
                                 {item?.products?.title}
                             </h3>
                             <div className="text-lg font-black text-primary whitespace-nowrap">
                                 {item?.final_price} <span className="text-[10px] uppercase opacity-70">{t('L.E')}</span>
+                                {Number(item?.cover_fee) > 0 && (
+                                    <div className="text-end text-xs font-bold text-muted-foreground" data-testid={`cart-item-cover-fee-${item.id}`}>
+                                        {t('cover.itemFee', { fee: Number(item.cover_fee) })}
+                                    </div>
+                                )}
                             </div>
                         </div>
                         <p className="text-sm font-medium text-muted-foreground line-clamp-1 mt-1 opacity-80">
@@ -123,6 +138,15 @@ export default function CartItem({
                     </div>
                 </div>
             </div>
+
+            {/* Cover of the booklet */}
+            <CoverChoice
+                item={item}
+                designItems={designItems}
+                fee={coverFee}
+                baseURL={baseURL}
+                onChange={setCartItemCover}
+            />
 
             {/* Required Fields Section */}
             <div className="mt-6 pt-4 border-t border-border/5">

@@ -2,13 +2,16 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AccountLevelBadge from '@/components/admin/AccountLevelBadge';
-import { ChevronLeft, Package, CheckCircle, RotateCcw, Trash2, ArrowLeft, MessageCircle, ExternalLink, Copy, Truck } from 'lucide-react';
+import { ChevronLeft, Package, CheckCircle, RotateCcw, Trash2, ArrowLeft, MessageCircle, ExternalLink, Copy, Truck, Banknote } from 'lucide-react';
 import { toast } from 'sonner';
 import useOrders from '@/hooks/useOrders';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import StatusTimeline from '@/components/admin/orders/StatusTimeline';
 import OrderItemsTable from '@/components/admin/orders/OrderItemsTable';
+import ChangeOrderDialog from '@/components/admin/orders/ChangeOrderDialog';
+import OrderDesignsSection from '@/components/admin/orders/OrderDesignsSection';
+import OrderPaymentRecord from '@/components/admin/orders/OrderPaymentRecord';
 import AdminNotesSection from '@/components/admin/orders/AdminNotesSection';
 import SendNotificationModal from '@/components/admin/notifications/SendNotificationModal';
 import { Bell } from 'lucide-react';
@@ -46,23 +49,26 @@ export default function OrderDetailPage() {
         selectedOrder: order,
         loading,
         actionLoading,
+        fetchOrderById,
+        payOrder,
         receiveOrder,
         confirmOrder,
         deliverOrder,
         returnOrder,
         deleteOrder,
-        addAdminNote,
-        deleteOrderItem
+        addAdminNote
     } = useOrders(id);
 
     const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
     const [deleteReason, setDeleteReason] = useState('');
+    const [change, setChange] = useState(null);
     const [isWhatsAppDialogOpen, setIsWhatsAppDialogOpen] = useState(false);
     const [isNotifModalOpen, setIsNotifModalOpen] = useState(false);
     const [editableWhatsAppMessage, setEditableWhatsAppMessage] = useState('');
 
 
-    if (loading) {
+    // Refreshing the same order keeps it on screen.
+    if (loading && String(order?.id) !== String(id)) {
         return <div className="p-8 text-center text-muted-foreground">{t('orders.details.loading', 'Loading details...')}</div>;
     }
 
@@ -78,6 +84,9 @@ export default function OrderDetailPage() {
     }
 
     const status = order.status?.toLowerCase();
+    // Nothing to pay: a free order goes straight to "received".
+    const isFree = Number(order.total) <= 0;
+    const canChange = !order.is_deleted && status !== 'returned';
     const purchaserRoles = [
         order.users?.role,
         ...(order.users?.user_roles?.map((userRole) => userRole?.role) || []),
@@ -96,7 +105,7 @@ export default function OrderDetailPage() {
     );
 
     const whatsappPhone = order.users?.phone?.replace(/\D/g, '');
-    const whatsappItems = (order?.purchase_items ?? []).map((item, index) => {
+    const whatsappItems = (order?.purchase_items ?? []).filter((item) => !item.is_deleted).map((item, index) => {
         const title = item.products?.title || item.product?.title || item.title || `#${item.id}`;
         return `- منتج ${index + 1}: ${title} (${item.quantity}x ${item.price} جم)`;
     });
@@ -245,7 +254,7 @@ export default function OrderDetailPage() {
                             {order.is_deleted && (
                                 <Badge variant="destructive" className="gap-1" data-testid="order-detail-deleted-badge">
                                     <Trash2 className="h-3.5 w-3.5" />
-                                    {t('orders.deleted', 'Deleted')}
+                                    {t('orders.statusDeleted')}
                                 </Badge>
                             )}
                         </div>
@@ -256,7 +265,14 @@ export default function OrderDetailPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                    {status === 'pending' && (
+                    {status === 'pending' && !isFree && (
+                        <Button onClick={() => payOrder(order.id)} disabled={actionLoading} data-testid="order-detail-pay-button">
+                            <Banknote className="me-2 h-4 w-4" />
+                            {t('orders.actions.pay')}
+                        </Button>
+                    )}
+
+                    {(status === 'paid' || (status === 'pending' && isFree)) && (
                         <Button
                             onClick={() => receiveOrder(order.id)}
                             disabled={actionLoading}
@@ -288,7 +304,7 @@ export default function OrderDetailPage() {
                         </Button>
                     )}
 
-                    {(status === 'received' || status === 'confirmed' || status === 'delivered') && (
+                    {['paid', 'received', 'confirmed', 'delivered'].includes(status) && (
                         <Button
                             onClick={() => returnOrder(order.id)}
                             disabled={actionLoading}
@@ -339,9 +355,11 @@ export default function OrderDetailPage() {
                     {/* Items table */}
                     <OrderItemsTable
                         items={order.purchase_items}
-                        orderId={order.id}
-                        onDeleteItem={deleteOrderItem}
+                        onRemove={canChange ? (item) => setChange({ type: 'remove', item }) : undefined}
+                        onChangeCover={canChange ? (item) => setChange({ type: 'cover', item }) : undefined}
                     />
+
+                    <OrderDesignsSection order={order} onChanged={() => fetchOrderById(order.id)} />
 
                     {/* Required fields collected per purchase item */}
                     {hasPurchaseItemRequiredFields && (
@@ -467,7 +485,7 @@ export default function OrderDetailPage() {
                         <div className="space-y-2 text-sm">
                             <div className="flex justify-between">
                                 <span className="text-muted-foreground">{t('orders.details.itemsCount')}:</span>
-                                <span>{order.purchase_items?.length || 0}</span>
+                                <span>{(order.purchase_items || []).filter((item) => !item.is_deleted).length}</span>
                             </div>
                             <div className="flex justify-between items-center text-sm">
                                 <span className="text-muted-foreground">{t('orders.details.subtotal', 'Subtotal')}:</span>
@@ -477,6 +495,12 @@ export default function OrderDetailPage() {
                                 <span className="text-muted-foreground">{t('orders.details.discount', 'Discount')}:</span>
                                 <span className="text-success" dir="ltr">-{formatCurrency(order.discount, t)}</span>
                             </div>
+                            {Number(order.cover_fees) > 0 && (
+                                <div className="flex justify-between items-center text-sm" data-testid="order-detail-cover-fees">
+                                    <span className="text-muted-foreground">{t('orders.design.fees')}:</span>
+                                    <span>{formatCurrency(order.cover_fees, t)}</span>
+                                </div>
+                            )}
                             <div className="flex justify-between items-center font-bold text-lg border-t pt-4">
                                 <span>{t('orders.details.total', 'Total')}:</span>
                                 <span>{formatCurrency(order.total, t)}</span>
@@ -485,6 +509,8 @@ export default function OrderDetailPage() {
                     </div>
 
 
+
+                    <OrderPaymentRecord order={order} />
 
                     {/* Customer Notes
                     {order.notes && (
@@ -545,6 +571,15 @@ export default function OrderDetailPage() {
                     )}
                 </div>
             </div>
+
+            {change && (
+                <ChangeOrderDialog
+                    order={order}
+                    action={change}
+                    onClose={() => setChange(null)}
+                    onChanged={() => fetchOrderById(order.id)}
+                />
+            )}
 
             <SendNotificationModal 
                 open={isNotifModalOpen} 

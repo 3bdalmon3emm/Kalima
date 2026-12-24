@@ -27,6 +27,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import DesignFieldCheckbox from './DesignFieldCheckbox';
 import LoadingSpinner from '@/components/ui/loading-spinner';
 
 const schema = z.object({
@@ -38,6 +39,7 @@ const schema = z.object({
   field_type: z.enum(['text', 'number', 'date', 'image'], {
     required_error: 'Field type is required',
   }),
+  is_design: z.boolean(),
 });
 
 export default function CreateRequiredFieldDialog({
@@ -53,16 +55,18 @@ export default function CreateRequiredFieldDialog({
     defaultValues: {
       label: '',
       field_type: 'text',
+      is_design: false,
     },
     mode: 'onChange',
   });
 
   const onSubmit = async (values) => {
-    const result = await onSubmitField(values);
+    const result = await onSubmitField({ ...values, is_design: values.field_type === 'image' && values.is_design });
     if (result) {
       form.reset({
         label: '',
         field_type: 'text',
+        is_design: false,
       });
       onOpenChange(false);
     }
@@ -133,6 +137,8 @@ export default function CreateRequiredFieldDialog({
                 </FormItem>
               )}
             />
+
+            <DesignFieldCheckbox form={form} />
 
             <DialogFooter>
               <Button

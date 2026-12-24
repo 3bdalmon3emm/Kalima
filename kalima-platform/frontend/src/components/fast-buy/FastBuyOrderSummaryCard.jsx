@@ -14,6 +14,7 @@ export default function FastBuyOrderSummaryCard({
   subtotal,
   total,
   discount,
+  coverFees = 0,
   loading,
   isSubmitDisabled,
   onSubmit,
@@ -103,6 +104,13 @@ export default function FastBuyOrderSummaryCard({
                   {t("orderSummary.discount", "Discount")}
                 </span>
                 <span className="text-end">-{formatPrice(discount)} {t('L.E')}</span>
+              </div>
+            )}
+
+            {coverFees > 0 && (
+              <div className="flex justify-between items-center text-muted-foreground font-medium text-sm" data-testid="fastbuy-summary-cover-fees">
+                <span className="text-start">{t("cart:cover.fees")}</span>
+                <span className="text-end font-bold">{formatPrice(coverFees)} {t('L.E')}</span>
               </div>
             )}
 

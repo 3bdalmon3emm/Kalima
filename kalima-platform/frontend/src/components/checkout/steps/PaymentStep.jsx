@@ -132,6 +132,7 @@ export default function PaymentStep({ onBack }) {
         subtotal: cart?.subtotal || 0,
         total: cart?.total || 0,
         discount: cart?.discount || 0,
+        coverFees: cart?.cover_fees || 0,
     };
     const isFreeOrder = Number(pricing.total || 0) <= 0;
 

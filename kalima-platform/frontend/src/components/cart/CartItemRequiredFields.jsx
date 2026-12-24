@@ -722,21 +722,32 @@ export default function CartItemRequiredFields({
                                     )}
                                 </div>
                             ))}
-                            {(isDirty || missingFields.length > 0) && (
-                                <div className="flex justify-center sm:justify-end mt-4 p-2">
+                            <div className="flex flex-col items-center gap-3 mt-4 p-2 sm:flex-row sm:justify-end">
+                                <Button
+                                    size="lg"
+                                    type="button"
+                                    variant="outline"
+                                    onClick={() => syncAllFieldsToOthers(true)}
+                                    className="w-full sm:w-auto h-12 px-6 text-base font-bold rounded-xl border-primary/40 text-primary hover:bg-primary/5 hover:text-primary"
+                                    data-testid={`cart-item-fields-fill-empty-${item.id}`}
+                                >
+                                    <Copy className="w-5 h-5 me-2" />
+                                    {t('fillAllEmpty')}
+                                </Button>
+                                {(isDirty || missingFields.length > 0) && (
                                     <Button
                                         size="lg"
                                         type="submit"
                                         className={cn(
-                                            "w-full sm:w-auto font-bold rounded-xl shadow-lg transition-all duration-300",
+                                            "w-full sm:w-auto h-12 px-6 text-base font-bold rounded-xl shadow-lg transition-all duration-300",
                                             highlightSave ? 'scale-[1.02] ring-4 ring-primary/20 animate-pulse bg-primary/90' : ''
                                         )}
                                         data-testid={`cart-item-fields-save-${item.id}`}
                                     >
                                         {t('save', 'Save Changes')}
                                     </Button>
-                                </div>
-                            )}
+                                )}
+                            </div>
                         </form>
                     </AccordionContent>
                 </AccordionItem>

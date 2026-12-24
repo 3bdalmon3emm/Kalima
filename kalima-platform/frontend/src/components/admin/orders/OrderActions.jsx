@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MoreHorizontal, Eye, CheckCircle, RotateCcw, Package, Trash2, FileText, MessageCircle, Truck } from 'lucide-react';
+import { MoreHorizontal, Eye, CheckCircle, RotateCcw, Package, Trash2, FileText, MessageCircle, Truck, Banknote } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
     DropdownMenu,
@@ -35,7 +35,7 @@ export default function OrderActions({ order, onActionSuccess }) {
     const { t, i18n } = useTranslation('admin');
     // autoFetch off: the parent page owns the list; without this every row
     // would fetch the whole orders list itself on mount.
-    const { receiveOrder, confirmOrder, deliverOrder, returnOrder, deleteOrder, actionLoading } = useOrders({ autoFetch: false });
+    const { payOrder, receiveOrder, confirmOrder, deliverOrder, returnOrder, deleteOrder, actionLoading } = useOrders({ autoFetch: false });
 
     const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
     const [deleteReason, setDeleteReason] = useState('');
@@ -106,6 +106,8 @@ export default function OrderActions({ order, onActionSuccess }) {
     };
 
     const status = order?.status?.toLowerCase();
+    // Nothing to pay: a free order goes straight to "received".
+    const isFree = Number(order?.total) <= 0;
 
     return (
         <div className="flex items-center justify-end gap-1">
@@ -215,7 +217,18 @@ export default function OrderActions({ order, onActionSuccess }) {
                         </DropdownMenuItem>
                     )}
 
-                    {status === 'pending' && (
+                    {status === 'pending' && !isFree && (
+                        <DropdownMenuItem
+                            onClick={() => handleAction(() => payOrder(order.id))}
+                            className="cursor-pointer flex items-center"
+                            data-testid="admin-orders-action-pay"
+                        >
+                            <Banknote className="me-2 h-4 w-4" />
+                            {t('orders.actions.pay')}
+                        </DropdownMenuItem>
+                    )}
+
+                    {(status === 'paid' || (status === 'pending' && isFree)) && (
                         <DropdownMenuItem
                             onClick={() => handleAction(() => receiveOrder(order.id))}
                             className="cursor-pointer flex items-center"
@@ -243,7 +256,7 @@ export default function OrderActions({ order, onActionSuccess }) {
                         </DropdownMenuItem>
                     )}
 
-                    {(status === 'received' || status === 'confirmed' || status === 'delivered') && (
+                    {['paid', 'received', 'confirmed', 'delivered'].includes(status) && (
                         <DropdownMenuItem
                             onClick={() => handleAction(() => returnOrder(order.id))}
                             className="cursor-pointer flex items-center text-highlight focus:text-highlight"

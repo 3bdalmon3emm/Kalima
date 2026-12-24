@@ -155,6 +155,7 @@ export const useOrders = (optionsOrId = null) => {
         }
     };
 
+    const payOrder = (orderId) => handleAction(() => fetchApi({ endpoint: `/purchases/${orderId}/pay`, method: 'patch' }).then(res => { if (!id) fetchOrders(); else fetchOrderById(id); return res; }));
     const receiveOrder = (orderId) => handleAction(() => fetchApi({ endpoint: `/purchases/${orderId}/receive`, method: 'patch' }).then(res => { if (!id) fetchOrders(); else fetchOrderById(id); return res; }));
     const confirmOrder = (orderId) => handleAction(() => fetchApi({ endpoint: `/purchases/${orderId}/confirm`, method: 'patch' }).then(res => { if (!id) fetchOrders(); else fetchOrderById(id); return res; }));
     const deliverOrder = (orderId) => handleAction(() => fetchApi({ endpoint: `/purchases/${orderId}/deliver`, method: 'patch' }).then(res => { if (!id) fetchOrders(); else fetchOrderById(id); return res; }));
@@ -163,7 +164,6 @@ export const useOrders = (optionsOrId = null) => {
 
     // Deleting needs a reason (kept with the order for the Admin).
     const deleteOrder = (orderId, reason) => handleAction(() => fetchApi({ endpoint: `/purchases/${orderId}`, method: 'delete', data: { reason } }).then(res => { if (!id) fetchOrders(); return res; }));
-    const deleteOrderItem = (orderId, itemId) => handleAction(() => fetchApi({ endpoint: `/purchases/${orderId}/items/${itemId}`, method: 'delete' }).then(res => { if (id) fetchOrderById(id); return res; }));
 
     const setSearch = useCallback((query) => {
         setFilters((prev) => ({ ...prev, search: query }));
@@ -172,6 +172,12 @@ export const useOrders = (optionsOrId = null) => {
 
     const setStatus = useCallback((status) => {
         setFilters((prev) => ({ ...prev, status }));
+        setPagination((prev) => ({ ...prev, page: 1 }));
+    }, []);
+
+    // 'pending' | 'done': orders that have designs, by whether they are ready.
+    const setDesignStatus = useCallback((designStatus) => {
+        setFilters((prev) => ({ ...prev, designStatus: designStatus === 'all' ? '' : designStatus }));
         setPagination((prev) => ({ ...prev, page: 1 }));
     }, []);
 
@@ -203,17 +209,18 @@ export const useOrders = (optionsOrId = null) => {
         fetchOrders,
         fetchMyOrders,
         fetchOrderById,
+        payOrder,
         receiveOrder,
         confirmOrder,
         deliverOrder,
         returnOrder,
         addAdminNote,
         deleteOrder,
-        deleteOrderItem,
 
         // Setters
         setSearch,
         setStatus,
+        setDesignStatus,
         setFlag,
         setDateRange,
         setPage

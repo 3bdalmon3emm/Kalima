@@ -122,7 +122,10 @@
       "confirmedRevenue": "الإيرادات المؤكدة",
       "pendingPurchases": "مشتريات قيد الانتظار",
       "ordersValue": "قيمة الطلبات",
-      "averageConfirmed": "متوسط الطلب المؤكد"
+      "averageConfirmed": "متوسط الطلب المؤكد",
+      "revenue": "الإيراد",
+      "averagePaid": "متوسط الطلب المدفوع",
+      "afterRefunds": "بعد خصم مرتجع {{amount}}"
     },
     "status": {
       "label": "الحالة",
@@ -136,7 +139,8 @@
       "refunded": "مسترد",
       "returned": "مرتجع",
       "created": "تم الإنشاء",
-      "delivered": "تم التوصيل"
+      "delivered": "تم التوصيل",
+      "paid": "تم الدفع"
     },
     "total": "الإجمالي",
     "subtotal": "المجموع الفرعي",
@@ -220,7 +224,8 @@
       "payment": "طريقة الدفع",
       "actions": "إجراءات",
       "selectAll": "تحديد الكل",
-      "selectAllOrders": "تحديد جميع الطلبات"
+      "selectAllOrders": "تحديد جميع الطلبات",
+      "designs": "حالة التصاميم"
     },
     "items": {
       "items": "الطلبات",
@@ -230,7 +235,8 @@
       "price": "السعر",
       "discount": "الخصم",
       "actions": "الإجراءات",
-      "unknownProduct": "منتج غير معروف"
+      "unknownProduct": "منتج غير معروف",
+      "removed": "تمت إزالته"
     },
     "actions": {
       "view": "عرض التفاصيل",
@@ -265,7 +271,8 @@
       "clearFilters": "مسح التصفية",
       "filterByDate": "تصفية حسب التاريخ",
       "searchPlaceholder": "ابحث في الطلبات...",
-      "deliver": "تأكيد التوصيل"
+      "deliver": "تأكيد التوصيل",
+      "pay": "تحديد كمدفوع"
     },
     "messages": {
       "receiveSuccess": "تم تحديث الطلب إلى مستلم",
@@ -326,7 +333,75 @@
       "reasonHint": "إجباري. الطلب المحذوف يبقى محفوظًا للسجل لكنه لا يدخل في أي حسابات."
     },
     "levelAll": "كل المستويات",
-    "levelAtOrder": "وقت الطلب"
+    "levelAtOrder": "وقت الطلب",
+    "statusPaid": "تم الدفع",
+    "design": {
+      "title": "التصاميم النهائية",
+      "number": "تصميم {{number}}",
+      "usedOn": "مستخدم على: {{booklets}}",
+      "alone": "مش مستخدم على مذكرة",
+      "coverOwn": "غلاف من تصميم العميل",
+      "coverFrom": "الغلاف من {{design}}",
+      "fees": "رسوم تغيير الغلاف",
+      "customerImage": "صورة العميل",
+      "upload": "رفع التصميم النهائي",
+      "replace": "استبدال",
+      "download": "تحميل التصميم",
+      "removeFile": "مسح الملف",
+      "uploaded": "تم رفع التصميم",
+      "tooLarge": "الملف أكبر من {{size}} ميجا",
+      "status": {
+        "all": "كل التصاميم",
+        "pending": "في انتظار التصاميم",
+        "done": "تم تسليم التصاميم"
+      },
+      "item": {
+        "pending": "مستني التصميم",
+        "done": "تم"
+      }
+    },
+    "change": {
+      "cancelItem": "إلغاء منتج من الطلب",
+      "cancelDesign": "إلغاء التصميم",
+      "changeCover": "تغيير غلاف المذكرة",
+      "bookletsNeedCover": "التصميم ده مستخدم على المذكرات دي. اختار غلاف كل واحدة:",
+      "originalCover": "الغلاف الأصلي",
+      "ownCover": "تصميم من العميل (برسوم)",
+      "useDesign": "{{design}}",
+      "removeBookletToo": "إلغاء المذكرة كمان",
+      "requiredWarning": "الغلاف إجباري في المنتج ده. لو كملت، المذكرة هتتطبع بالغلاف الأصلي.",
+      "cancelDesignToo": "إلغاء {{design}} كمان ({{price}})، لأنه مش مستخدم على مذكرة تانية",
+      "uploadImage": "رفع صورة العميل",
+      "replaceImage": "تغيير الصورة",
+      "oldTotal": "الإجمالي الحالي",
+      "newTotal": "الإجمالي بعد التعديل",
+      "notPaidYet": "الطلب لسه مش مدفوع، فمفيش مبلغ يرجع.",
+      "refundAmount": "المبلغ اللي هيرجع للعميل",
+      "collectAmount": "المبلغ اللي العميل دفعه زيادة",
+      "amountHint": "المقترح {{suggested}}، والحد الأقصى {{max}}. ممكن تكتب 0.",
+      "reason": "السبب",
+      "back": "رجوع",
+      "confirm": "تأكيد",
+      "saved": "تم تعديل الطلب",
+      "previewFailed": "تعذر حساب الإجمالي الجديد",
+      "lastItem": "ده آخر منتج في الطلب. احذف الطلب كله بدل كده."
+    },
+    "refunds": {
+      "title": "المدفوع والمرتجع",
+      "paid": "المدفوع",
+      "refunded": "رجع للعميل",
+      "collected": "دفعه العميل زيادة",
+      "reason": "السبب",
+      "net": "الصافي",
+      "changes": {
+        "removed": "إلغاء {{name}}",
+        "cover_none": "رجوع {{name}} للغلاف الأصلي",
+        "cover_own": "غلاف من العميل على {{name}}",
+        "cover_order_design": "تصميم من الطلب على {{name}}"
+      }
+    },
+    "statusDeleted": "محذوف",
+    "removedItemsNotice": "تمت إزالة منتج من الطلب ده."
   },
   "products": {
     "title": "إدارة المنتجات",
@@ -463,7 +538,9 @@
       "discountedPriceMustBeLessThanOriginalPrice": "السعر بعد الخصم يجب أن يكون أقل من السعر الأصلي",
       "sampleTitle": "عنوان العينة",
       "sampleTitlePlaceholder": "أدخل عنوان العينة",
-      "sampleTitleRequired": "عنوان العينة مطلوب عند إرفاق عينة"
+      "sampleTitleRequired": "عنوان العينة مطلوب عند إرفاق عينة",
+      "isDesignProduct": "منتج تصميم",
+      "isDesignProductHint": "العميل بيطلب مننا نصمم له، ويقدر يستخدم التصميم على مذكرات نفس الطلب."
     },
     "create": {
       "dialogTitle": "إنشاء منتج جديد",
@@ -1147,6 +1224,12 @@
       "stageDeleted": "تم حذف المرحلة",
       "deleteStage": "حذف المرحلة",
       "deleteStageConfirm": "هل تريد حذف هذه المرحلة؟"
+    },
+    "coverFee": {
+      "title": "رسوم تغيير الغلاف",
+      "description": "بتتضاف على كل مذكرة العميل يرفع لها غلاف من عنده.",
+      "label": "الرسوم (ج.م)",
+      "save": "حفظ"
     }
   },
   "paymentMethods": {
@@ -1247,7 +1330,9 @@
       "label": "الاسم",
       "fieldType": "نوع الحقل",
       "active": "نشط",
-      "createdAt": "تاريخ الإنشاء"
+      "createdAt": "تاريخ الإنشاء",
+      "isDesign": "حقل تصميم",
+      "isDesignHint": "صورة غلاف المذكرة. العميل يرفع تصميمه برسوم، أو يستخدم تصميم من نفس الطلب."
     },
     "types": {
       "text": "نص",

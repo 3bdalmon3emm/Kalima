@@ -69,8 +69,8 @@ export default function AnalyticsPage() {
         },
         {
             icon: DollarSign,
-            label: t('dashboard.confirmedRevenue', 'Confirmed Revenue'),
-            value: storeStats?.confirmedRevenue !== undefined ? `${fmt(storeStats.confirmedRevenue)} ${t('dashboard.currency', 'EGP')}` : '—',
+            label: t('orders.statsToday.ordersValue'),
+            value: storeStats?.ordersValue !== undefined ? `${fmt(storeStats.ordersValue)} ${t('dashboard.currency', 'EGP')}` : '—',
             color: 'text-emerald-600',
         },
         {

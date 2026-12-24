@@ -31,6 +31,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
+import DesignProductSwitch from '@/components/admin/products/DesignProductSwitch';
 import {
     Tooltip,
     TooltipContent,
@@ -74,6 +75,7 @@ export default function EditProductPage() {
             z.coerce.number().int(t('products.form.couponIdMustBeInteger')).positive(t('products.form.couponIdMustBeGreaterThan0')).optional()
         ),
         release_at: z.string().optional().or(z.literal('')),
+        is_design_product: z.boolean(),
         perks: z.string().optional().or(z.literal('')),
         is_archived: z.boolean(),
     }).refine(
@@ -166,6 +168,7 @@ export default function EditProductPage() {
             serial: '',
             coupon_id: '',
             release_at: '',
+            is_design_product: false,
             perks: '',
             is_archived: false,
         },
@@ -206,6 +209,7 @@ export default function EditProductPage() {
                 release_at: selectedProduct.release_at ? new Date(new Date(selectedProduct.release_at).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '',
                 perks: selectedProduct.perks ?? '',
                 is_archived: selectedProduct.is_archived ?? false,
+                is_design_product: !!selectedProduct.is_design_product,
             });
 
             const existingCat = selectedProduct?.product_categories?.[0];
@@ -441,6 +445,7 @@ export default function EditProductPage() {
             type: values.type,
             price: values.price,
             is_archived: values.is_archived,
+            is_design_product: values.is_design_product,
         };
         if (values.description) payload.description = values.description;
         if (values.isFreePreview) {
@@ -705,6 +710,8 @@ export default function EditProductPage() {
                                 )}
                             />
                         </div>
+
+                        <DesignProductSwitch control={form.control} testId="edit-product-design-toggle" />
 
                         {/* Release At + Perks */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

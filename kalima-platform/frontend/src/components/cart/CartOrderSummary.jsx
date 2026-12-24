@@ -11,6 +11,7 @@ import { useWhatsAppContact } from '@/lib/whatsappUtils';
 export default function CartOrderSummary({
   subtotal,
   discount = '0',
+  coverFees = 0,
   total,
   isCartItemsRequiredFieldsFilled = true,
   onProceed
@@ -124,6 +125,12 @@ export default function CartOrderSummary({
               <div className="flex justify-between text-sm text-destructive font-bold">
                 <span className="">{t('discount', 'Discount')}</span>
                 <span className="">-{discount} <span>{t('L.E')}</span></span>
+              </div>
+            )}
+            {Number(coverFees) > 0 && (
+              <div className="flex justify-between text-sm" data-testid="cart-summary-cover-fees">
+                <span className="text-muted-foreground font-medium">{t('cover.fees')}</span>
+                <span className="font-bold">{coverFees} <span className="text-[10px] opacity-70 uppercase">{t('L.E')}</span></span>
               </div>
             )}
           </div>

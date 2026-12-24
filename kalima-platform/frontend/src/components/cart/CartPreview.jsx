@@ -22,6 +22,7 @@ import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import { getBaseUrl } from '@/lib/storeUtils';
 import { useCart } from '@/contexts/CartContext';
+import RemoveItemWarning from './RemoveItemWarning';
 import { toast } from 'sonner';
 
 export default function CartPreview({ open, onOpenChange, cart, onViewFullCart }) {
@@ -205,7 +206,7 @@ export default function CartPreview({ open, onOpenChange, cart, onViewFullCart }
           <AlertDialogHeader>
             <AlertDialogTitle>{t('confirmDeleteTitle', 'Delete item')}</AlertDialogTitle>
             <AlertDialogDescription>
-              {t('confirmDeleteDesc', 'Are you sure you want to remove this item from your cart? This action cannot be undone.')}
+              <RemoveItemWarning cartItems={cart?.cart_items} itemId={itemToRemove} />
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

@@ -15,6 +15,7 @@ import {
   AlertDialogAction,
 } from '@/components/ui/alert-dialog';
 import CartItem from './CartItem';
+import RemoveItemWarning from './RemoveItemWarning';
 
 export default function CartItemsTable({
   cartItems,
@@ -22,7 +23,10 @@ export default function CartItemsTable({
   applyCoupon,
   removeCoupon,
   updateCartItemRequiredFields,
-  updateCartItemRequiredFieldsImage
+  updateCartItemRequiredFieldsImage,
+  setCartItemCover,
+  designItems,
+  coverFee
 }) {
   const { t } = useTranslation('cart');
 
@@ -112,6 +116,9 @@ export default function CartItemsTable({
             removeCoupon={handleRemoveCoupon}
             updateCartItemRequiredFields={updateCartItemRequiredFields}
             updateCartItemRequiredFieldsImage={updateCartItemRequiredFieldsImage}
+            setCartItemCover={setCartItemCover}
+            designItems={designItems}
+            coverFee={coverFee}
             onOpenChange={handleOpenChange}
           />
         ))}
@@ -154,7 +161,7 @@ export default function CartItemsTable({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t('confirmDeleteTitle', 'Delete item')}</AlertDialogTitle>
-            <AlertDialogDescription>{t('confirmDeleteDesc', 'Are you sure you want to remove this item from your cart? This action cannot be undone.')}</AlertDialogDescription>
+            <AlertDialogDescription><RemoveItemWarning cartItems={cartItems} itemId={itemToDelete} /></AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel onClick={() => setDialogOpen(false)} data-testid="cart-delete-cancel">{t('cancel', 'Cancel')}</AlertDialogCancel>

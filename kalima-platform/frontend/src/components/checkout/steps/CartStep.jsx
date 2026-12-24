@@ -1,8 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import CartHeader from '@/components/cart/CartHeader';
 import CartItemsTable from '@/components/cart/CartItemsTable';
 import CartOrderSummary from '@/components/cart/CartOrderSummary';
+import CoverSummaryDialog from '@/components/cart/CoverSummaryDialog';
 import { useCart } from '@/contexts/CartContext';
+import { hasCoverDecisions } from '@/lib/covers';
+import { getBaseUrl } from '@/lib/storeUtils';
 
 export default function CartStep({ onProceed }) {
     const {
@@ -11,8 +14,10 @@ export default function CartStep({ onProceed }) {
         applyCoupon,
         removeCoupon,
         updateCartItemRequiredFields,
-        updateCartItemRequiredFieldsImage
+        updateCartItemRequiredFieldsImage,
+        setCartItemCover
     } = useCart();
+    const [confirmingCovers, setConfirmingCovers] = useState(false);
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -33,6 +38,9 @@ export default function CartStep({ onProceed }) {
                         removeCoupon={removeCoupon}
                         updateCartItemRequiredFields={updateCartItemRequiredFields}
                         updateCartItemRequiredFieldsImage={updateCartItemRequiredFieldsImage}
+                        setCartItemCover={setCartItemCover}
+                        designItems={cart?.design_items}
+                        coverFee={cart?.cover_change_fee}
                     />
                 </div>
 
@@ -41,12 +49,21 @@ export default function CartStep({ onProceed }) {
                     <CartOrderSummary
                         subtotal={cart?.subtotal}
                         discount={cart?.discount}
+                        coverFees={cart?.cover_fees}
                         total={cart?.total}
                         isCartItemsRequiredFieldsFilled={cart?.cart_items?.every(item => item.required_fields_filled)}
-                        onProceed={onProceed}
+                        onProceed={() => (hasCoverDecisions(cart?.cart_items) ? setConfirmingCovers(true) : onProceed())}
                     />
                 </div>
             </div>
+
+            <CoverSummaryDialog
+                open={confirmingCovers}
+                onOpenChange={setConfirmingCovers}
+                cart={cart}
+                baseURL={getBaseUrl()}
+                onConfirm={onProceed}
+            />
         </div>
     );
 }

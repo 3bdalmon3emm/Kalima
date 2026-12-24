@@ -39,7 +39,8 @@ export default function useCart() {
             const items = currentCart?.cart_items || [];
 
             // Check if product is already in cart
-            const exists = items.some(item => (item.product_id === productId || item.products?.id === productId));
+            // A design can be added again: each one is a separate design.
+            const exists = items.some(item => (item.product_id === productId || item.products?.id === productId) && !item.products?.is_design_product);
 
             if (exists) {
                 toast.info(t("itemAlreadyInCart", "This item is already in your cart"));
@@ -201,6 +202,16 @@ export default function useCart() {
         }
     }, []);
 
+    // choice: { mode, design_item_id, field_definition_id, file }. Returns the new cart.
+    const setCartItemCover = useCallback(async (itemId, choice) => {
+        const formData = new FormData();
+        Object.entries(choice).forEach(([key, value]) => {
+            if (value !== undefined && value !== null) formData.append(key === 'file' ? 'image' : key, value);
+        });
+        const res = await mutate({ method: "PATCH", endpoint: `/cart/items/${itemId}/cover`, data: formData }, false);
+        return res.data;
+    }, [mutate]);
+
     const checkout = useCallback(async (checkoutData) => {
         try {
             const res = await mutate({
@@ -256,6 +267,7 @@ export default function useCart() {
         removeCoupon,
         updateCartItemRequiredFields,
         updateCartItemRequiredFieldsImage,
+        setCartItemCover,
         checkout,
         getPaymentMethods,
         loading,

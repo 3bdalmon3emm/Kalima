@@ -40,6 +40,7 @@ export default function OrdersPage() {
         loading,
         setSearch,
         setStatus,
+        setDesignStatus,
         setFlag,
         setDateRange,
         setPage,
@@ -138,6 +139,7 @@ export default function OrdersPage() {
                 filters={filters}
                 onSearchChange={handleSearch}
                 onStatusChange={handleStatus}
+                onDesignStatusChange={setDesignStatus}
                 onDateRangeChange={handleDateRangeChange}
                 onFlagChange={setFlag}
             />

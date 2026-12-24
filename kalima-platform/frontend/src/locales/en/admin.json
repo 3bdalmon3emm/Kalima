@@ -122,7 +122,10 @@
       "confirmedRevenue": "Confirmed revenue",
       "pendingPurchases": "Pending purchases",
       "ordersValue": "Orders value",
-      "averageConfirmed": "Average confirmed order"
+      "averageConfirmed": "Average confirmed order",
+      "revenue": "Revenue",
+      "averagePaid": "Average paid order",
+      "afterRefunds": "After {{amount}} returned"
     },
     "status": {
       "label": "Status",
@@ -136,7 +139,8 @@
       "refunded": "Refunded",
       "returned": "Returned",
       "created": "Created",
-      "delivered": "Delivered"
+      "delivered": "Delivered",
+      "paid": "Paid"
     },
     "total": "Total",
     "subtotal": "Subtotal",
@@ -220,7 +224,8 @@
       "payment": "Payment Method",
       "actions": "Actions",
       "selectAll": "Select all",
-      "selectAllOrders": "Select all orders"
+      "selectAllOrders": "Select all orders",
+      "designs": "Designs"
     },
     "items": {
       "items": "Items",
@@ -230,7 +235,8 @@
       "price": "Price",
       "discount": "Discount",
       "actions": "Actions",
-      "unknownProduct": "Unknown Product"
+      "unknownProduct": "Unknown Product",
+      "removed": "Removed"
     },
     "actions": {
       "view": "View Details",
@@ -265,7 +271,8 @@
       "whatsappTotal": "Total: {{total}} {{currency}}",
       "whatsappSupport": "If you have any questions, feel free to contact us.",
       "whatsappClosing": "Thank you for choosing Kalima Platform!",
-      "deliver": "Mark delivered"
+      "deliver": "Mark delivered",
+      "pay": "Mark as paid"
     },
     "messages": {
       "receiveSuccess": "Order marked as received",
@@ -326,7 +333,75 @@
       "reasonHint": "Required. A deleted order is kept for the record but counts nowhere."
     },
     "levelAll": "All levels",
-    "levelAtOrder": "At ordering"
+    "levelAtOrder": "At ordering",
+    "statusPaid": "Paid",
+    "design": {
+      "title": "Final designs",
+      "number": "Design {{number}}",
+      "usedOn": "Used on: {{booklets}}",
+      "alone": "Not used on a booklet",
+      "coverOwn": "Customer's own cover",
+      "coverFrom": "Cover from {{design}}",
+      "fees": "Cover change fees",
+      "customerImage": "Customer's image",
+      "upload": "Upload final design",
+      "replace": "Replace",
+      "download": "Download design",
+      "removeFile": "Remove file",
+      "uploaded": "Design uploaded",
+      "tooLarge": "The file is larger than {{size}} MB",
+      "status": {
+        "all": "All designs",
+        "pending": "Waiting for designs",
+        "done": "Designs delivered"
+      },
+      "item": {
+        "pending": "Waiting",
+        "done": "Done"
+      }
+    },
+    "change": {
+      "cancelItem": "Cancel an item",
+      "cancelDesign": "Cancel the design",
+      "changeCover": "Change the cover",
+      "bookletsNeedCover": "These booklets use this design. Choose a cover for each:",
+      "originalCover": "Original cover",
+      "ownCover": "Customer's own design (with the fee)",
+      "useDesign": "{{design}}",
+      "removeBookletToo": "Cancel the booklet too",
+      "requiredWarning": "The cover is required for this product. If you continue, the booklet is printed with its original cover.",
+      "cancelDesignToo": "Also cancel {{design}} ({{price}}); no other booklet uses it",
+      "uploadImage": "Upload the customer's image",
+      "replaceImage": "Change the image",
+      "oldTotal": "Current total",
+      "newTotal": "New total",
+      "notPaidYet": "The order is not paid yet, so nothing is refunded.",
+      "refundAmount": "Amount to refund",
+      "collectAmount": "Extra amount the customer paid",
+      "amountHint": "Suggested {{suggested}}, at most {{max}}. You can enter 0.",
+      "reason": "Reason",
+      "back": "Back",
+      "confirm": "Confirm",
+      "saved": "Order updated",
+      "previewFailed": "Could not work out the new total",
+      "lastItem": "This is the last item. Delete the whole order instead."
+    },
+    "refunds": {
+      "title": "Paid and refunded",
+      "paid": "Paid",
+      "refunded": "Refunded",
+      "collected": "Extra paid by the customer",
+      "reason": "Reason",
+      "net": "Net",
+      "changes": {
+        "removed": "Cancelled {{name}}",
+        "cover_none": "{{name}} back to its original cover",
+        "cover_own": "Customer's cover on {{name}}",
+        "cover_order_design": "Order design on {{name}}"
+      }
+    },
+    "statusDeleted": "Deleted",
+    "removedItemsNotice": "An item was removed from this order."
   },
   "products": {
     "title": "Products Management",
@@ -463,7 +538,9 @@
       "discountedPriceMustBeLessThanOriginalPrice": "Discounted price must be less than the original price",
       "sampleTitle": "Sample Title",
       "sampleTitlePlaceholder": "Enter a title for the sample",
-      "sampleTitleRequired": "Sample title is required when attaching a sample"
+      "sampleTitleRequired": "Sample title is required when attaching a sample",
+      "isDesignProduct": "Design product",
+      "isDesignProductHint": "We design it for the customer, who can use it on booklets in the same order."
     },
     "create": {
       "dialogTitle": "Create New Product",
@@ -1147,6 +1224,12 @@
       "stageDeleted": "Stage deleted",
       "deleteStage": "Delete stage",
       "deleteStageConfirm": "Delete this stage?"
+    },
+    "coverFee": {
+      "title": "Cover change fee",
+      "description": "Added to each booklet the customer uploads their own cover for.",
+      "label": "Fee (EGP)",
+      "save": "Save"
     }
   },
   "paymentMethods": {
@@ -1247,7 +1330,9 @@
       "label": "Label",
       "fieldType": "Field Type",
       "active": "Active",
-      "createdAt": "Created At"
+      "createdAt": "Created At",
+      "isDesign": "Design field",
+      "isDesignHint": "The booklet's cover image. The customer uploads their own for a fee, or uses a design from the same order."
     },
     "types": {
       "text": "Text",

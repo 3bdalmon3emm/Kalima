@@ -67,7 +67,8 @@ const buildRequiredFieldItems = (cartItems = [], fallbackMissingItems = []) => {
     }))
     .filter((item) => item.required_fields.length > 0);
 
-  if (items.length > 0) return items;
+  // The cart lists every field; the preview is only for a cart that failed to load.
+  if (cartItems.length > 0) return items;
 
   return fallbackMissingItems.map((item) => ({
     cart_item_id: item.cart_item_id,
@@ -200,6 +201,8 @@ export function useFastBuy({ checkout = false } = {}) {
       subtotal: parseFloat(preview?.subtotal || 0),
       total,
       discount: parseFloat(preview?.discount || 0),
+      coverFees: parseFloat(preview?.cover_fees || 0),
+      coverItems: (preview?.cart_items || []).filter((item) => item.cover),
       isFreeOrder,
       needsScreenshot,
       needsTransferNumber,
@@ -207,6 +210,7 @@ export function useFastBuy({ checkout = false } = {}) {
       screenshotName: formData.paymentScreenshot?.name || "",
       isSubmitDisabled:
         !areAllRequiredFieldsFilled(requiredFieldItems, itemFields, t) ||
+        (preview?.cart_items || []).some((item) => item.cover?.needs_choice) ||
         missingTransNum ||
         missingScreenshot ||
         invalidTransferNumber,
@@ -253,6 +257,21 @@ export function useFastBuy({ checkout = false } = {}) {
     } catch {
       // Handled by global error toaster
     }
+  };
+
+  // Saved at once, so the total shows the fee before the customer pays.
+  const setItemCover = async (itemId, { file, ...choice }) => {
+    const data = new FormData();
+    Object.entries(choice).forEach(([key, value]) => {
+      if (value !== undefined && value !== null) data.append(key, value);
+    });
+    if (file) data.append("image", file);
+    const response = await axios.patch(`/cart/fast-buy/items/${itemId}/cover`, data);
+    const cart = response.data.data;
+    setPreview((prev) => ({ ...prev, ...cart }));
+    // Turning free or paid changes which payment details are asked for.
+    const previewRes = await axios.get("/cart/fast-buy/checkout/preview").catch(() => null);
+    if (previewRes) setPreview((prev) => ({ ...prev, ...previewRes.data.data }));
   };
 
   const updateField = (field, value) => {
@@ -383,6 +402,7 @@ export function useFastBuy({ checkout = false } = {}) {
       computed,
       updateField,
       updateItemField,
+      setItemCover,
       fetchCheckoutData,
       checkoutFastBuy,
       repeatPurchase,

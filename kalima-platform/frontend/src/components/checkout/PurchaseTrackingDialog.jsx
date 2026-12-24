@@ -47,6 +47,9 @@ export default function PurchaseTrackingDialog({ purchase, paymentMethodName = "
                 <p>{t("receipt.status", "Status")}: {t(`receipt.statuses.${purchase.status}`, purchase.status)}</p>
                 <p>{t("receipt.subtotal", "Subtotal")}: {purchase.subtotal} {t("cart:L.E")}</p>
                 <p>{t("receipt.discount", "Discount")}: {purchase.discount} {t("cart:L.E")}</p>
+                {Number(purchase.cover_fees) > 0 && (
+                  <p>{t("cart:cover.fees")}: {purchase.cover_fees} {t("cart:L.E")}</p>
+                )}
                 <p>{t("receipt.total", "Total")}: {purchase.total} {t("cart:L.E")}</p>
                 <p>{t("receipt.items", "Items")}: {purchase.purchase_items?.length || 0}</p>
                 {paymentMethodName && (

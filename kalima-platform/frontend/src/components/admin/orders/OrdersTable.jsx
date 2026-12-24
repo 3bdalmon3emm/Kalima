@@ -7,6 +7,16 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Trash2 } from 'lucide-react';
 import OrderActions from './OrderActions';
 import { Link } from 'react-router-dom';
+import { DESIGN_STATUS_CLASS } from '@/lib/covers';
+
+function DesignStatusBadge({ status, t }) {
+    if (!status) return <span className="text-muted-foreground">-</span>;
+    return (
+        <Badge variant="outline" className={DESIGN_STATUS_CLASS[status]} data-testid="orders-design-status">
+            {t(`orders.design.status.${status}`)}
+        </Badge>
+    );
+}
 
 export default function OrdersTable({
     orders,
@@ -44,6 +54,7 @@ export default function OrdersTable({
                             <TableHead>{t('orders.table.serial')}</TableHead>
                             <TableHead>{t('orders.table.customer')}</TableHead>
                             <TableHead>{t('orders.table.status')}</TableHead>
+                            <TableHead>{t('orders.table.designs')}</TableHead>
                             <TableHead numeric>{t('orders.table.total')}</TableHead>
                             <TableHead>{t('orders.table.payment')}</TableHead>
                             <TableHead actions>{t('orders.table.actions')}</TableHead>
@@ -68,7 +79,7 @@ export default function OrdersTable({
                                         {order.is_deleted && (
                                             <Badge variant="destructive" className="gap-1 text-[10px] px-1.5 py-0">
                                                 <Trash2 className="h-3 w-3" />
-                                                {t('orders.deleted', 'Deleted')}
+                                                {t('orders.statusDeleted')}
                                             </Badge>
                                         )}
                                     </div>
@@ -95,6 +106,9 @@ export default function OrdersTable({
                                     <Badge variant="outline" className={getStatusColor(order.status)}>
                                         {t(`orders.status${order.status.charAt(0).toUpperCase() + order.status.slice(1).toLowerCase()}`, { defaultValue: order.status })}
                                     </Badge>
+                                </TableCell>
+                                <TableCell status>
+                                    <DesignStatusBadge status={order.design_status} t={t} />
                                 </TableCell>
                                 <TableCell numeric>
                                     {formatCurrency(order.total, t)}
@@ -131,7 +145,7 @@ export default function OrdersTable({
                                         {order.is_deleted && (
                                             <Badge variant="destructive" className="gap-1 text-[10px] px-1.5 py-0">
                                                 <Trash2 className="h-3 w-3" />
-                                                {t('orders.deleted', 'Deleted')}
+                                                {t('orders.statusDeleted')}
                                             </Badge>
                                         )}
                                     </div>
@@ -140,9 +154,12 @@ export default function OrdersTable({
                                     </div>
                                 </div>
                             </div>
-                            <Badge variant="outline" className={getStatusColor(order.status)}>
-                                {t(`orders.status${order.status.charAt(0).toUpperCase() + order.status.slice(1).toLowerCase()}`, { defaultValue: order.status })}
-                            </Badge>
+                            <div className="flex flex-col items-end gap-1.5">
+                                <Badge variant="outline" className={getStatusColor(order.status)}>
+                                    {t(`orders.status${order.status.charAt(0).toUpperCase() + order.status.slice(1).toLowerCase()}`, { defaultValue: order.status })}
+                                </Badge>
+                                {order.design_status && <DesignStatusBadge status={order.design_status} t={t} />}
+                            </div>
                         </div>
 
                         <div className="grid grid-cols-2 gap-2 text-sm">

@@ -11,6 +11,9 @@ import {
 } from '@/components/ui/dialog';
 import { formatCurrency, formatOrderDate, getImageUrl } from '@/lib/storeUtils';
 import { cn } from '@/lib/utils';
+import { Download } from 'lucide-react';
+import ItemCoverInfo from '@/components/admin/orders/ItemCoverInfo';
+import { downloadFinalDesign } from '@/lib/finalDesign';
 
 function DetailRow({ label, value }) {
   return (
@@ -27,7 +30,7 @@ export default function OrderDetailsDialog({ order }) {
   const screenshotUrl = getImageUrl(order?.payment_screenshot?.url);
   const isDeleted = Boolean(order?.is_deleted || order?.deleted_at);
   const statusValue = isDeleted
-    ? t('orders.deleted', 'Deleted')
+    ? t('orders.statusDeleted')
     : t(`orders.status.${(order?.status || '').toLowerCase()}`, order?.status || '-');
 
   return (
@@ -59,6 +62,9 @@ export default function OrderDetailsDialog({ order }) {
             )}
             <DetailRow label={t('orders.subtotal', 'Subtotal')} value={formatCurrency(order?.subtotal, t)} />
             <DetailRow label={t('orders.discount', 'Discount')} value={formatCurrency(order?.discount, t)} />
+            {Number(order?.cover_fees) > 0 && (
+              <DetailRow label={t('orders.design.fees')} value={formatCurrency(order.cover_fees, t)} />
+            )}
             <DetailRow label={t('orders.total', 'Total')} value={formatCurrency(order?.total, t)} />
           </section>
 
@@ -127,6 +133,20 @@ export default function OrderDetailsDialog({ order }) {
                           {t('orders.productSerial', 'Product serial number')}: {product?.serial || '-'}
                         </p>
                         <p className="text-xs mt-1">{t('orders.itemPrice', 'Item price')}: {formatCurrency(item?.price_at_purchase, t)}</p>
+                        <ItemCoverInfo item={item} items={order.purchase_items} />
+                        {item.has_final_design && !isRemoved && (
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            className="mt-2"
+                            onClick={() => downloadFinalDesign(order.id, item.id, item.final_design_name).catch(() => {})}
+                            data-testid={`order-final-design-${item.id}`}
+                          >
+                            <Download className="me-2 h-4 w-4" />
+                            {t('orders.design.download')}
+                          </Button>
+                        )}
                       </div>
                     </div>
 
