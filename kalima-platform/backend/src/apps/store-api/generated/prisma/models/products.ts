@@ -60,6 +60,7 @@ export type ProductsMinAggregateOutputType = {
   is_deleted: boolean | null
   deleted_by: number | null
   perks: string | null
+  is_design_product: boolean | null
 }
 
 export type ProductsMaxAggregateOutputType = {
@@ -80,6 +81,7 @@ export type ProductsMaxAggregateOutputType = {
   is_deleted: boolean | null
   deleted_by: number | null
   perks: string | null
+  is_design_product: boolean | null
 }
 
 export type ProductsCountAggregateOutputType = {
@@ -100,6 +102,7 @@ export type ProductsCountAggregateOutputType = {
   is_deleted: number
   deleted_by: number
   perks: number
+  is_design_product: number
   _all: number
 }
 
@@ -138,6 +141,7 @@ export type ProductsMinAggregateInputType = {
   is_deleted?: true
   deleted_by?: true
   perks?: true
+  is_design_product?: true
 }
 
 export type ProductsMaxAggregateInputType = {
@@ -158,6 +162,7 @@ export type ProductsMaxAggregateInputType = {
   is_deleted?: true
   deleted_by?: true
   perks?: true
+  is_design_product?: true
 }
 
 export type ProductsCountAggregateInputType = {
@@ -178,6 +183,7 @@ export type ProductsCountAggregateInputType = {
   is_deleted?: true
   deleted_by?: true
   perks?: true
+  is_design_product?: true
   _all?: true
 }
 
@@ -285,6 +291,7 @@ export type ProductsGroupByOutputType = {
   is_deleted: boolean | null
   deleted_by: number | null
   perks: string | null
+  is_design_product: boolean
   _count: ProductsCountAggregateOutputType | null
   _avg: ProductsAvgAggregateOutputType | null
   _sum: ProductsSumAggregateOutputType | null
@@ -328,6 +335,7 @@ export type productsWhereInput = {
   is_deleted?: Prisma.BoolNullableFilter<"products"> | boolean | null
   deleted_by?: Prisma.IntNullableFilter<"products"> | number | null
   perks?: Prisma.StringNullableFilter<"products"> | string | null
+  is_design_product?: Prisma.BoolFilter<"products"> | boolean
   product_required_fields?: Prisma.Product_required_fieldsListRelationFilter
   product_categories?: Prisma.Product_categoriesListRelationFilter
   product_gallery?: Prisma.Product_galleryListRelationFilter
@@ -359,6 +367,7 @@ export type productsOrderByWithRelationInput = {
   is_deleted?: Prisma.SortOrderInput | Prisma.SortOrder
   deleted_by?: Prisma.SortOrderInput | Prisma.SortOrder
   perks?: Prisma.SortOrderInput | Prisma.SortOrder
+  is_design_product?: Prisma.SortOrder
   product_required_fields?: Prisma.product_required_fieldsOrderByRelationAggregateInput
   product_categories?: Prisma.product_categoriesOrderByRelationAggregateInput
   product_gallery?: Prisma.product_galleryOrderByRelationAggregateInput
@@ -393,6 +402,7 @@ export type productsWhereUniqueInput = Prisma.AtLeast<{
   is_deleted?: Prisma.BoolNullableFilter<"products"> | boolean | null
   deleted_by?: Prisma.IntNullableFilter<"products"> | number | null
   perks?: Prisma.StringNullableFilter<"products"> | string | null
+  is_design_product?: Prisma.BoolFilter<"products"> | boolean
   product_required_fields?: Prisma.Product_required_fieldsListRelationFilter
   product_categories?: Prisma.Product_categoriesListRelationFilter
   product_gallery?: Prisma.Product_galleryListRelationFilter
@@ -424,6 +434,7 @@ export type productsOrderByWithAggregationInput = {
   is_deleted?: Prisma.SortOrderInput | Prisma.SortOrder
   deleted_by?: Prisma.SortOrderInput | Prisma.SortOrder
   perks?: Prisma.SortOrderInput | Prisma.SortOrder
+  is_design_product?: Prisma.SortOrder
   _count?: Prisma.productsCountOrderByAggregateInput
   _avg?: Prisma.productsAvgOrderByAggregateInput
   _max?: Prisma.productsMaxOrderByAggregateInput
@@ -452,6 +463,7 @@ export type productsScalarWhereWithAggregatesInput = {
   is_deleted?: Prisma.BoolNullableWithAggregatesFilter<"products"> | boolean | null
   deleted_by?: Prisma.IntNullableWithAggregatesFilter<"products"> | number | null
   perks?: Prisma.StringNullableWithAggregatesFilter<"products"> | string | null
+  is_design_product?: Prisma.BoolWithAggregatesFilter<"products"> | boolean
 }
 
 export type productsCreateInput = {
@@ -469,6 +481,7 @@ export type productsCreateInput = {
   deleted_at?: Date | string | null
   is_deleted?: boolean | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryCreateNestedManyWithoutProductsInput
@@ -500,6 +513,7 @@ export type productsUncheckedCreateInput = {
   is_deleted?: boolean | null
   deleted_by?: number | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesUncheckedCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryUncheckedCreateNestedManyWithoutProductsInput
@@ -526,6 +540,7 @@ export type productsUpdateInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUpdateManyWithoutProductsNestedInput
@@ -557,6 +572,7 @@ export type productsUncheckedUpdateInput = {
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUncheckedUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUncheckedUpdateManyWithoutProductsNestedInput
@@ -586,6 +602,7 @@ export type productsCreateManyInput = {
   is_deleted?: boolean | null
   deleted_by?: number | null
   perks?: string | null
+  is_design_product?: boolean
 }
 
 export type productsUpdateManyMutationInput = {
@@ -603,6 +620,7 @@ export type productsUpdateManyMutationInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type productsUncheckedUpdateManyInput = {
@@ -623,6 +641,7 @@ export type productsUncheckedUpdateManyInput = {
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type ProductsListRelationFilter = {
@@ -663,6 +682,7 @@ export type productsCountOrderByAggregateInput = {
   is_deleted?: Prisma.SortOrder
   deleted_by?: Prisma.SortOrder
   perks?: Prisma.SortOrder
+  is_design_product?: Prisma.SortOrder
 }
 
 export type productsAvgOrderByAggregateInput = {
@@ -691,6 +711,7 @@ export type productsMaxOrderByAggregateInput = {
   is_deleted?: Prisma.SortOrder
   deleted_by?: Prisma.SortOrder
   perks?: Prisma.SortOrder
+  is_design_product?: Prisma.SortOrder
 }
 
 export type productsMinOrderByAggregateInput = {
@@ -711,6 +732,7 @@ export type productsMinOrderByAggregateInput = {
   is_deleted?: Prisma.SortOrder
   deleted_by?: Prisma.SortOrder
   perks?: Prisma.SortOrder
+  is_design_product?: Prisma.SortOrder
 }
 
 export type productsSumOrderByAggregateInput = {
@@ -962,6 +984,7 @@ export type productsCreateWithoutDeleted_by_userInput = {
   deleted_at?: Date | string | null
   is_deleted?: boolean | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryCreateNestedManyWithoutProductsInput
@@ -991,6 +1014,7 @@ export type productsUncheckedCreateWithoutDeleted_by_userInput = {
   deleted_at?: Date | string | null
   is_deleted?: boolean | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesUncheckedCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryUncheckedCreateNestedManyWithoutProductsInput
@@ -1049,6 +1073,7 @@ export type productsScalarWhereInput = {
   is_deleted?: Prisma.BoolNullableFilter<"products"> | boolean | null
   deleted_by?: Prisma.IntNullableFilter<"products"> | number | null
   perks?: Prisma.StringNullableFilter<"products"> | string | null
+  is_design_product?: Prisma.BoolFilter<"products"> | boolean
 }
 
 export type productsCreateWithoutProduct_categoriesInput = {
@@ -1066,6 +1091,7 @@ export type productsCreateWithoutProduct_categoriesInput = {
   deleted_at?: Date | string | null
   is_deleted?: boolean | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryCreateNestedManyWithoutProductsInput
   product_gallery_videos?: Prisma.product_gallery_videosCreateNestedManyWithoutProductsInput
@@ -1096,6 +1122,7 @@ export type productsUncheckedCreateWithoutProduct_categoriesInput = {
   is_deleted?: boolean | null
   deleted_by?: number | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryUncheckedCreateNestedManyWithoutProductsInput
   product_gallery_videos?: Prisma.product_gallery_videosUncheckedCreateNestedManyWithoutProductsInput
@@ -1137,6 +1164,7 @@ export type productsUpdateWithoutProduct_categoriesInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUpdateManyWithoutProductsNestedInput
   product_gallery_videos?: Prisma.product_gallery_videosUpdateManyWithoutProductsNestedInput
@@ -1167,6 +1195,7 @@ export type productsUncheckedUpdateWithoutProduct_categoriesInput = {
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUncheckedUpdateManyWithoutProductsNestedInput
   product_gallery_videos?: Prisma.product_gallery_videosUncheckedUpdateManyWithoutProductsNestedInput
@@ -1192,6 +1221,7 @@ export type productsCreateWithoutCouponsInput = {
   deleted_at?: Date | string | null
   is_deleted?: boolean | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryCreateNestedManyWithoutProductsInput
@@ -1222,6 +1252,7 @@ export type productsUncheckedCreateWithoutCouponsInput = {
   is_deleted?: boolean | null
   deleted_by?: number | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesUncheckedCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryUncheckedCreateNestedManyWithoutProductsInput
@@ -1263,6 +1294,7 @@ export type productsUpdateWithoutCouponsInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUpdateManyWithoutProductsNestedInput
@@ -1293,6 +1325,7 @@ export type productsUncheckedUpdateWithoutCouponsInput = {
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUncheckedUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUncheckedUpdateManyWithoutProductsNestedInput
@@ -1318,6 +1351,7 @@ export type productsCreateWithoutProduct_required_fieldsInput = {
   deleted_at?: Date | string | null
   is_deleted?: boolean | null
   perks?: string | null
+  is_design_product?: boolean
   product_categories?: Prisma.product_categoriesCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryCreateNestedManyWithoutProductsInput
   product_gallery_videos?: Prisma.product_gallery_videosCreateNestedManyWithoutProductsInput
@@ -1348,6 +1382,7 @@ export type productsUncheckedCreateWithoutProduct_required_fieldsInput = {
   is_deleted?: boolean | null
   deleted_by?: number | null
   perks?: string | null
+  is_design_product?: boolean
   product_categories?: Prisma.product_categoriesUncheckedCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryUncheckedCreateNestedManyWithoutProductsInput
   product_gallery_videos?: Prisma.product_gallery_videosUncheckedCreateNestedManyWithoutProductsInput
@@ -1389,6 +1424,7 @@ export type productsUpdateWithoutProduct_required_fieldsInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_categories?: Prisma.product_categoriesUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUpdateManyWithoutProductsNestedInput
   product_gallery_videos?: Prisma.product_gallery_videosUpdateManyWithoutProductsNestedInput
@@ -1419,6 +1455,7 @@ export type productsUncheckedUpdateWithoutProduct_required_fieldsInput = {
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_categories?: Prisma.product_categoriesUncheckedUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUncheckedUpdateManyWithoutProductsNestedInput
   product_gallery_videos?: Prisma.product_gallery_videosUncheckedUpdateManyWithoutProductsNestedInput
@@ -1444,6 +1481,7 @@ export type productsCreateWithoutProduct_reviewsInput = {
   deleted_at?: Date | string | null
   is_deleted?: boolean | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryCreateNestedManyWithoutProductsInput
@@ -1474,6 +1512,7 @@ export type productsUncheckedCreateWithoutProduct_reviewsInput = {
   is_deleted?: boolean | null
   deleted_by?: number | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesUncheckedCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryUncheckedCreateNestedManyWithoutProductsInput
@@ -1515,6 +1554,7 @@ export type productsUpdateWithoutProduct_reviewsInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUpdateManyWithoutProductsNestedInput
@@ -1545,6 +1585,7 @@ export type productsUncheckedUpdateWithoutProduct_reviewsInput = {
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUncheckedUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUncheckedUpdateManyWithoutProductsNestedInput
@@ -1570,6 +1611,7 @@ export type productsCreateWithoutSamplesInput = {
   deleted_at?: Date | string | null
   is_deleted?: boolean | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryCreateNestedManyWithoutProductsInput
@@ -1600,6 +1642,7 @@ export type productsUncheckedCreateWithoutSamplesInput = {
   is_deleted?: boolean | null
   deleted_by?: number | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesUncheckedCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryUncheckedCreateNestedManyWithoutProductsInput
@@ -1641,6 +1684,7 @@ export type productsUpdateWithoutSamplesInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUpdateManyWithoutProductsNestedInput
@@ -1671,6 +1715,7 @@ export type productsUncheckedUpdateWithoutSamplesInput = {
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUncheckedUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUncheckedUpdateManyWithoutProductsNestedInput
@@ -1696,6 +1741,7 @@ export type productsCreateWithoutCart_itemsInput = {
   deleted_at?: Date | string | null
   is_deleted?: boolean | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryCreateNestedManyWithoutProductsInput
@@ -1726,6 +1772,7 @@ export type productsUncheckedCreateWithoutCart_itemsInput = {
   is_deleted?: boolean | null
   deleted_by?: number | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesUncheckedCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryUncheckedCreateNestedManyWithoutProductsInput
@@ -1767,6 +1814,7 @@ export type productsUpdateWithoutCart_itemsInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUpdateManyWithoutProductsNestedInput
@@ -1797,6 +1845,7 @@ export type productsUncheckedUpdateWithoutCart_itemsInput = {
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUncheckedUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUncheckedUpdateManyWithoutProductsNestedInput
@@ -1822,6 +1871,7 @@ export type productsCreateWithoutPurchase_itemsInput = {
   deleted_at?: Date | string | null
   is_deleted?: boolean | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryCreateNestedManyWithoutProductsInput
@@ -1852,6 +1902,7 @@ export type productsUncheckedCreateWithoutPurchase_itemsInput = {
   is_deleted?: boolean | null
   deleted_by?: number | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesUncheckedCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryUncheckedCreateNestedManyWithoutProductsInput
@@ -1893,6 +1944,7 @@ export type productsUpdateWithoutPurchase_itemsInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUpdateManyWithoutProductsNestedInput
@@ -1923,6 +1975,7 @@ export type productsUncheckedUpdateWithoutPurchase_itemsInput = {
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUncheckedUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUncheckedUpdateManyWithoutProductsNestedInput
@@ -1948,6 +2001,7 @@ export type productsCreateWithoutThumbnail_imageInput = {
   deleted_at?: Date | string | null
   is_deleted?: boolean | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryCreateNestedManyWithoutProductsInput
@@ -1977,6 +2031,7 @@ export type productsUncheckedCreateWithoutThumbnail_imageInput = {
   is_deleted?: boolean | null
   deleted_by?: number | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesUncheckedCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryUncheckedCreateNestedManyWithoutProductsInput
@@ -2029,6 +2084,7 @@ export type productsCreateWithoutProduct_galleryInput = {
   deleted_at?: Date | string | null
   is_deleted?: boolean | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesCreateNestedManyWithoutProductsInput
   product_gallery_videos?: Prisma.product_gallery_videosCreateNestedManyWithoutProductsInput
@@ -2059,6 +2115,7 @@ export type productsUncheckedCreateWithoutProduct_galleryInput = {
   is_deleted?: boolean | null
   deleted_by?: number | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesUncheckedCreateNestedManyWithoutProductsInput
   product_gallery_videos?: Prisma.product_gallery_videosUncheckedCreateNestedManyWithoutProductsInput
@@ -2100,6 +2157,7 @@ export type productsUpdateWithoutProduct_galleryInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUpdateManyWithoutProductsNestedInput
   product_gallery_videos?: Prisma.product_gallery_videosUpdateManyWithoutProductsNestedInput
@@ -2130,6 +2188,7 @@ export type productsUncheckedUpdateWithoutProduct_galleryInput = {
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUncheckedUpdateManyWithoutProductsNestedInput
   product_gallery_videos?: Prisma.product_gallery_videosUncheckedUpdateManyWithoutProductsNestedInput
@@ -2155,6 +2214,7 @@ export type productsCreateWithoutProduct_gallery_videosInput = {
   deleted_at?: Date | string | null
   is_deleted?: boolean | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryCreateNestedManyWithoutProductsInput
@@ -2185,6 +2245,7 @@ export type productsUncheckedCreateWithoutProduct_gallery_videosInput = {
   is_deleted?: boolean | null
   deleted_by?: number | null
   perks?: string | null
+  is_design_product?: boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedCreateNestedManyWithoutProductsInput
   product_categories?: Prisma.product_categoriesUncheckedCreateNestedManyWithoutProductsInput
   product_gallery?: Prisma.product_galleryUncheckedCreateNestedManyWithoutProductsInput
@@ -2226,6 +2287,7 @@ export type productsUpdateWithoutProduct_gallery_videosInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUpdateManyWithoutProductsNestedInput
@@ -2256,6 +2318,7 @@ export type productsUncheckedUpdateWithoutProduct_gallery_videosInput = {
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUncheckedUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUncheckedUpdateManyWithoutProductsNestedInput
@@ -2283,6 +2346,7 @@ export type productsCreateManyDeleted_by_userInput = {
   deleted_at?: Date | string | null
   is_deleted?: boolean | null
   perks?: string | null
+  is_design_product?: boolean
 }
 
 export type productsUpdateWithoutDeleted_by_userInput = {
@@ -2300,6 +2364,7 @@ export type productsUpdateWithoutDeleted_by_userInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUpdateManyWithoutProductsNestedInput
@@ -2329,6 +2394,7 @@ export type productsUncheckedUpdateWithoutDeleted_by_userInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUncheckedUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUncheckedUpdateManyWithoutProductsNestedInput
@@ -2357,6 +2423,7 @@ export type productsUncheckedUpdateManyWithoutDeleted_by_userInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type productsCreateManyThumbnail_imageInput = {
@@ -2376,6 +2443,7 @@ export type productsCreateManyThumbnail_imageInput = {
   is_deleted?: boolean | null
   deleted_by?: number | null
   perks?: string | null
+  is_design_product?: boolean
 }
 
 export type productsUpdateWithoutThumbnail_imageInput = {
@@ -2393,6 +2461,7 @@ export type productsUpdateWithoutThumbnail_imageInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUpdateManyWithoutProductsNestedInput
@@ -2422,6 +2491,7 @@ export type productsUncheckedUpdateWithoutThumbnail_imageInput = {
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
   product_required_fields?: Prisma.product_required_fieldsUncheckedUpdateManyWithoutProductsNestedInput
   product_categories?: Prisma.product_categoriesUncheckedUpdateManyWithoutProductsNestedInput
   product_gallery?: Prisma.product_galleryUncheckedUpdateManyWithoutProductsNestedInput
@@ -2450,6 +2520,7 @@ export type productsUncheckedUpdateManyWithoutThumbnail_imageInput = {
   is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   perks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_design_product?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -2573,6 +2644,7 @@ export type productsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   is_deleted?: boolean
   deleted_by?: boolean
   perks?: boolean
+  is_design_product?: boolean
   product_required_fields?: boolean | Prisma.products$product_required_fieldsArgs<ExtArgs>
   product_categories?: boolean | Prisma.products$product_categoriesArgs<ExtArgs>
   product_gallery?: boolean | Prisma.products$product_galleryArgs<ExtArgs>
@@ -2605,6 +2677,7 @@ export type productsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   is_deleted?: boolean
   deleted_by?: boolean
   perks?: boolean
+  is_design_product?: boolean
   thumbnail_image?: boolean | Prisma.products$thumbnail_imageArgs<ExtArgs>
   deleted_by_user?: boolean | Prisma.products$deleted_by_userArgs<ExtArgs>
 }, ExtArgs["result"]["products"]>
@@ -2627,6 +2700,7 @@ export type productsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   is_deleted?: boolean
   deleted_by?: boolean
   perks?: boolean
+  is_design_product?: boolean
   thumbnail_image?: boolean | Prisma.products$thumbnail_imageArgs<ExtArgs>
   deleted_by_user?: boolean | Prisma.products$deleted_by_userArgs<ExtArgs>
 }, ExtArgs["result"]["products"]>
@@ -2649,9 +2723,10 @@ export type productsSelectScalar = {
   is_deleted?: boolean
   deleted_by?: boolean
   perks?: boolean
+  is_design_product?: boolean
 }
 
-export type productsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "type" | "price" | "price_after_discount" | "serial" | "thumbnail_id" | "sample_url" | "is_archived" | "release_at" | "created_at" | "updated_at" | "deleted_at" | "is_deleted" | "deleted_by" | "perks", ExtArgs["result"]["products"]>
+export type productsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "type" | "price" | "price_after_discount" | "serial" | "thumbnail_id" | "sample_url" | "is_archived" | "release_at" | "created_at" | "updated_at" | "deleted_at" | "is_deleted" | "deleted_by" | "perks" | "is_design_product", ExtArgs["result"]["products"]>
 export type productsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product_required_fields?: boolean | Prisma.products$product_required_fieldsArgs<ExtArgs>
   product_categories?: boolean | Prisma.products$product_categoriesArgs<ExtArgs>
@@ -2708,6 +2783,7 @@ export type $productsPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     is_deleted: boolean | null
     deleted_by: number | null
     perks: string | null
+    is_design_product: boolean
   }, ExtArgs["result"]["products"]>
   composites: {}
 }
@@ -3159,6 +3235,7 @@ export interface productsFieldRefs {
   readonly is_deleted: Prisma.FieldRef<"products", 'Boolean'>
   readonly deleted_by: Prisma.FieldRef<"products", 'Int'>
   readonly perks: Prisma.FieldRef<"products", 'String'>
+  readonly is_design_product: Prisma.FieldRef<"products", 'Boolean'>
 }
     
 

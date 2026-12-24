@@ -28,16 +28,19 @@ export type AggregateGeneral_settings = {
 
 export type General_settingsAvgAggregateOutputType = {
   id: number | null
+  cover_change_fee: runtime.Decimal | null
 }
 
 export type General_settingsSumAggregateOutputType = {
   id: number | null
+  cover_change_fee: runtime.Decimal | null
 }
 
 export type General_settingsMinAggregateOutputType = {
   id: number | null
   whatsapp_receiving_number: string | null
   whatsapp_sending_number: string | null
+  cover_change_fee: runtime.Decimal | null
   updated_at: Date | null
 }
 
@@ -45,6 +48,7 @@ export type General_settingsMaxAggregateOutputType = {
   id: number | null
   whatsapp_receiving_number: string | null
   whatsapp_sending_number: string | null
+  cover_change_fee: runtime.Decimal | null
   updated_at: Date | null
 }
 
@@ -52,6 +56,7 @@ export type General_settingsCountAggregateOutputType = {
   id: number
   whatsapp_receiving_number: number
   whatsapp_sending_number: number
+  cover_change_fee: number
   updated_at: number
   _all: number
 }
@@ -59,16 +64,19 @@ export type General_settingsCountAggregateOutputType = {
 
 export type General_settingsAvgAggregateInputType = {
   id?: true
+  cover_change_fee?: true
 }
 
 export type General_settingsSumAggregateInputType = {
   id?: true
+  cover_change_fee?: true
 }
 
 export type General_settingsMinAggregateInputType = {
   id?: true
   whatsapp_receiving_number?: true
   whatsapp_sending_number?: true
+  cover_change_fee?: true
   updated_at?: true
 }
 
@@ -76,6 +84,7 @@ export type General_settingsMaxAggregateInputType = {
   id?: true
   whatsapp_receiving_number?: true
   whatsapp_sending_number?: true
+  cover_change_fee?: true
   updated_at?: true
 }
 
@@ -83,6 +92,7 @@ export type General_settingsCountAggregateInputType = {
   id?: true
   whatsapp_receiving_number?: true
   whatsapp_sending_number?: true
+  cover_change_fee?: true
   updated_at?: true
   _all?: true
 }
@@ -177,6 +187,7 @@ export type General_settingsGroupByOutputType = {
   id: number
   whatsapp_receiving_number: string | null
   whatsapp_sending_number: string | null
+  cover_change_fee: runtime.Decimal
   updated_at: Date | null
   _count: General_settingsCountAggregateOutputType | null
   _avg: General_settingsAvgAggregateOutputType | null
@@ -207,6 +218,7 @@ export type general_settingsWhereInput = {
   id?: Prisma.IntFilter<"general_settings"> | number
   whatsapp_receiving_number?: Prisma.StringNullableFilter<"general_settings"> | string | null
   whatsapp_sending_number?: Prisma.StringNullableFilter<"general_settings"> | string | null
+  cover_change_fee?: Prisma.DecimalFilter<"general_settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   updated_at?: Prisma.DateTimeNullableFilter<"general_settings"> | Date | string | null
 }
 
@@ -214,6 +226,7 @@ export type general_settingsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   whatsapp_receiving_number?: Prisma.SortOrderInput | Prisma.SortOrder
   whatsapp_sending_number?: Prisma.SortOrderInput | Prisma.SortOrder
+  cover_change_fee?: Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
 }
 
@@ -224,6 +237,7 @@ export type general_settingsWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.general_settingsWhereInput | Prisma.general_settingsWhereInput[]
   whatsapp_receiving_number?: Prisma.StringNullableFilter<"general_settings"> | string | null
   whatsapp_sending_number?: Prisma.StringNullableFilter<"general_settings"> | string | null
+  cover_change_fee?: Prisma.DecimalFilter<"general_settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   updated_at?: Prisma.DateTimeNullableFilter<"general_settings"> | Date | string | null
 }, "id">
 
@@ -231,6 +245,7 @@ export type general_settingsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   whatsapp_receiving_number?: Prisma.SortOrderInput | Prisma.SortOrder
   whatsapp_sending_number?: Prisma.SortOrderInput | Prisma.SortOrder
+  cover_change_fee?: Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.general_settingsCountOrderByAggregateInput
   _avg?: Prisma.general_settingsAvgOrderByAggregateInput
@@ -246,6 +261,7 @@ export type general_settingsScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"general_settings"> | number
   whatsapp_receiving_number?: Prisma.StringNullableWithAggregatesFilter<"general_settings"> | string | null
   whatsapp_sending_number?: Prisma.StringNullableWithAggregatesFilter<"general_settings"> | string | null
+  cover_change_fee?: Prisma.DecimalWithAggregatesFilter<"general_settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"general_settings"> | Date | string | null
 }
 
@@ -253,6 +269,7 @@ export type general_settingsCreateInput = {
   id?: number
   whatsapp_receiving_number?: string | null
   whatsapp_sending_number?: string | null
+  cover_change_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   updated_at?: Date | string | null
 }
 
@@ -260,6 +277,7 @@ export type general_settingsUncheckedCreateInput = {
   id?: number
   whatsapp_receiving_number?: string | null
   whatsapp_sending_number?: string | null
+  cover_change_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   updated_at?: Date | string | null
 }
 
@@ -267,6 +285,7 @@ export type general_settingsUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   whatsapp_receiving_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsapp_sending_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cover_change_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -274,6 +293,7 @@ export type general_settingsUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   whatsapp_receiving_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsapp_sending_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cover_change_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -281,6 +301,7 @@ export type general_settingsCreateManyInput = {
   id?: number
   whatsapp_receiving_number?: string | null
   whatsapp_sending_number?: string | null
+  cover_change_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   updated_at?: Date | string | null
 }
 
@@ -288,6 +309,7 @@ export type general_settingsUpdateManyMutationInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   whatsapp_receiving_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsapp_sending_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cover_change_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -295,6 +317,7 @@ export type general_settingsUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   whatsapp_receiving_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   whatsapp_sending_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cover_change_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
@@ -302,17 +325,20 @@ export type general_settingsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   whatsapp_receiving_number?: Prisma.SortOrder
   whatsapp_sending_number?: Prisma.SortOrder
+  cover_change_fee?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
 
 export type general_settingsAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  cover_change_fee?: Prisma.SortOrder
 }
 
 export type general_settingsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   whatsapp_receiving_number?: Prisma.SortOrder
   whatsapp_sending_number?: Prisma.SortOrder
+  cover_change_fee?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
 
@@ -320,11 +346,13 @@ export type general_settingsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   whatsapp_receiving_number?: Prisma.SortOrder
   whatsapp_sending_number?: Prisma.SortOrder
+  cover_change_fee?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
 
 export type general_settingsSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  cover_change_fee?: Prisma.SortOrder
 }
 
 
@@ -333,6 +361,7 @@ export type general_settingsSelect<ExtArgs extends runtime.Types.Extensions.Inte
   id?: boolean
   whatsapp_receiving_number?: boolean
   whatsapp_sending_number?: boolean
+  cover_change_fee?: boolean
   updated_at?: boolean
 }, ExtArgs["result"]["general_settings"]>
 
@@ -340,6 +369,7 @@ export type general_settingsSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   id?: boolean
   whatsapp_receiving_number?: boolean
   whatsapp_sending_number?: boolean
+  cover_change_fee?: boolean
   updated_at?: boolean
 }, ExtArgs["result"]["general_settings"]>
 
@@ -347,6 +377,7 @@ export type general_settingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   id?: boolean
   whatsapp_receiving_number?: boolean
   whatsapp_sending_number?: boolean
+  cover_change_fee?: boolean
   updated_at?: boolean
 }, ExtArgs["result"]["general_settings"]>
 
@@ -354,10 +385,11 @@ export type general_settingsSelectScalar = {
   id?: boolean
   whatsapp_receiving_number?: boolean
   whatsapp_sending_number?: boolean
+  cover_change_fee?: boolean
   updated_at?: boolean
 }
 
-export type general_settingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "whatsapp_receiving_number" | "whatsapp_sending_number" | "updated_at", ExtArgs["result"]["general_settings"]>
+export type general_settingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "whatsapp_receiving_number" | "whatsapp_sending_number" | "cover_change_fee" | "updated_at", ExtArgs["result"]["general_settings"]>
 
 export type $general_settingsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "general_settings"
@@ -366,6 +398,7 @@ export type $general_settingsPayload<ExtArgs extends runtime.Types.Extensions.In
     id: number
     whatsapp_receiving_number: string | null
     whatsapp_sending_number: string | null
+    cover_change_fee: runtime.Decimal
     updated_at: Date | null
   }, ExtArgs["result"]["general_settings"]>
   composites: {}
@@ -793,6 +826,7 @@ export interface general_settingsFieldRefs {
   readonly id: Prisma.FieldRef<"general_settings", 'Int'>
   readonly whatsapp_receiving_number: Prisma.FieldRef<"general_settings", 'String'>
   readonly whatsapp_sending_number: Prisma.FieldRef<"general_settings", 'String'>
+  readonly cover_change_fee: Prisma.FieldRef<"general_settings", 'Decimal'>
   readonly updated_at: Prisma.FieldRef<"general_settings", 'DateTime'>
 }
     

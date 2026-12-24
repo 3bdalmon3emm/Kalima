@@ -238,6 +238,11 @@ export type purchase_items = Prisma.purchase_itemsModel
  */
 export type purchase_item_required_fields = Prisma.purchase_item_required_fieldsModel
 /**
+ * Model purchase_refunds
+ * 
+ */
+export type purchase_refunds = Prisma.purchase_refundsModel
+/**
  * Model payment_methods
  * 
  */

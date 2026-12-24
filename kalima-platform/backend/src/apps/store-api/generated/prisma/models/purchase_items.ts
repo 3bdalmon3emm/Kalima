@@ -32,6 +32,10 @@ export type Purchase_itemsAvgAggregateOutputType = {
   product_id: number | null
   price_at_purchase: runtime.Decimal | null
   discount: runtime.Decimal | null
+  design_item_id: number | null
+  cover_fee: runtime.Decimal | null
+  design_number: number | null
+  final_design_by: number | null
   final_price: runtime.Decimal | null
   quantity: number | null
   coupon_id: number | null
@@ -43,6 +47,10 @@ export type Purchase_itemsSumAggregateOutputType = {
   product_id: number | null
   price_at_purchase: runtime.Decimal | null
   discount: runtime.Decimal | null
+  design_item_id: number | null
+  cover_fee: runtime.Decimal | null
+  design_number: number | null
+  final_design_by: number | null
   final_price: runtime.Decimal | null
   quantity: number | null
   coupon_id: number | null
@@ -55,6 +63,16 @@ export type Purchase_itemsMinAggregateOutputType = {
   price_at_purchase: runtime.Decimal | null
   discount: runtime.Decimal | null
   required_fields_filled: boolean | null
+  cover_mode: string | null
+  design_item_id: number | null
+  cover_fee: runtime.Decimal | null
+  is_design: boolean | null
+  design_number: number | null
+  final_design_key: string | null
+  final_design_name: string | null
+  final_design_mime: string | null
+  final_design_by: number | null
+  final_design_at: Date | null
   final_price: runtime.Decimal | null
   quantity: number | null
   coupon_id: number | null
@@ -71,6 +89,16 @@ export type Purchase_itemsMaxAggregateOutputType = {
   price_at_purchase: runtime.Decimal | null
   discount: runtime.Decimal | null
   required_fields_filled: boolean | null
+  cover_mode: string | null
+  design_item_id: number | null
+  cover_fee: runtime.Decimal | null
+  is_design: boolean | null
+  design_number: number | null
+  final_design_key: string | null
+  final_design_name: string | null
+  final_design_mime: string | null
+  final_design_by: number | null
+  final_design_at: Date | null
   final_price: runtime.Decimal | null
   quantity: number | null
   coupon_id: number | null
@@ -87,6 +115,16 @@ export type Purchase_itemsCountAggregateOutputType = {
   price_at_purchase: number
   discount: number
   required_fields_filled: number
+  cover_mode: number
+  design_item_id: number
+  cover_fee: number
+  is_design: number
+  design_number: number
+  final_design_key: number
+  final_design_name: number
+  final_design_mime: number
+  final_design_by: number
+  final_design_at: number
   final_price: number
   quantity: number
   coupon_id: number
@@ -104,6 +142,10 @@ export type Purchase_itemsAvgAggregateInputType = {
   product_id?: true
   price_at_purchase?: true
   discount?: true
+  design_item_id?: true
+  cover_fee?: true
+  design_number?: true
+  final_design_by?: true
   final_price?: true
   quantity?: true
   coupon_id?: true
@@ -115,6 +157,10 @@ export type Purchase_itemsSumAggregateInputType = {
   product_id?: true
   price_at_purchase?: true
   discount?: true
+  design_item_id?: true
+  cover_fee?: true
+  design_number?: true
+  final_design_by?: true
   final_price?: true
   quantity?: true
   coupon_id?: true
@@ -127,6 +173,16 @@ export type Purchase_itemsMinAggregateInputType = {
   price_at_purchase?: true
   discount?: true
   required_fields_filled?: true
+  cover_mode?: true
+  design_item_id?: true
+  cover_fee?: true
+  is_design?: true
+  design_number?: true
+  final_design_key?: true
+  final_design_name?: true
+  final_design_mime?: true
+  final_design_by?: true
+  final_design_at?: true
   final_price?: true
   quantity?: true
   coupon_id?: true
@@ -143,6 +199,16 @@ export type Purchase_itemsMaxAggregateInputType = {
   price_at_purchase?: true
   discount?: true
   required_fields_filled?: true
+  cover_mode?: true
+  design_item_id?: true
+  cover_fee?: true
+  is_design?: true
+  design_number?: true
+  final_design_key?: true
+  final_design_name?: true
+  final_design_mime?: true
+  final_design_by?: true
+  final_design_at?: true
   final_price?: true
   quantity?: true
   coupon_id?: true
@@ -159,6 +225,16 @@ export type Purchase_itemsCountAggregateInputType = {
   price_at_purchase?: true
   discount?: true
   required_fields_filled?: true
+  cover_mode?: true
+  design_item_id?: true
+  cover_fee?: true
+  is_design?: true
+  design_number?: true
+  final_design_key?: true
+  final_design_name?: true
+  final_design_mime?: true
+  final_design_by?: true
+  final_design_at?: true
   final_price?: true
   quantity?: true
   coupon_id?: true
@@ -262,6 +338,16 @@ export type Purchase_itemsGroupByOutputType = {
   price_at_purchase: runtime.Decimal
   discount: runtime.Decimal
   required_fields_filled: boolean
+  cover_mode: string | null
+  design_item_id: number | null
+  cover_fee: runtime.Decimal
+  is_design: boolean
+  design_number: number | null
+  final_design_key: string | null
+  final_design_name: string | null
+  final_design_mime: string | null
+  final_design_by: number | null
+  final_design_at: Date | null
   final_price: runtime.Decimal
   quantity: number
   coupon_id: number | null
@@ -301,6 +387,16 @@ export type purchase_itemsWhereInput = {
   price_at_purchase?: Prisma.DecimalFilter<"purchase_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"purchase_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFilter<"purchase_items"> | boolean
+  cover_mode?: Prisma.StringNullableFilter<"purchase_items"> | string | null
+  design_item_id?: Prisma.IntNullableFilter<"purchase_items"> | number | null
+  cover_fee?: Prisma.DecimalFilter<"purchase_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFilter<"purchase_items"> | boolean
+  design_number?: Prisma.IntNullableFilter<"purchase_items"> | number | null
+  final_design_key?: Prisma.StringNullableFilter<"purchase_items"> | string | null
+  final_design_name?: Prisma.StringNullableFilter<"purchase_items"> | string | null
+  final_design_mime?: Prisma.StringNullableFilter<"purchase_items"> | string | null
+  final_design_by?: Prisma.IntNullableFilter<"purchase_items"> | number | null
+  final_design_at?: Prisma.DateTimeNullableFilter<"purchase_items"> | Date | string | null
   final_price?: Prisma.DecimalFilter<"purchase_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFilter<"purchase_items"> | number
   coupon_id?: Prisma.IntNullableFilter<"purchase_items"> | number | null
@@ -321,6 +417,16 @@ export type purchase_itemsOrderByWithRelationInput = {
   price_at_purchase?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   required_fields_filled?: Prisma.SortOrder
+  cover_mode?: Prisma.SortOrderInput | Prisma.SortOrder
+  design_item_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  cover_fee?: Prisma.SortOrder
+  is_design?: Prisma.SortOrder
+  design_number?: Prisma.SortOrderInput | Prisma.SortOrder
+  final_design_key?: Prisma.SortOrderInput | Prisma.SortOrder
+  final_design_name?: Prisma.SortOrderInput | Prisma.SortOrder
+  final_design_mime?: Prisma.SortOrderInput | Prisma.SortOrder
+  final_design_by?: Prisma.SortOrderInput | Prisma.SortOrder
+  final_design_at?: Prisma.SortOrderInput | Prisma.SortOrder
   final_price?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   coupon_id?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -344,6 +450,16 @@ export type purchase_itemsWhereUniqueInput = Prisma.AtLeast<{
   price_at_purchase?: Prisma.DecimalFilter<"purchase_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"purchase_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFilter<"purchase_items"> | boolean
+  cover_mode?: Prisma.StringNullableFilter<"purchase_items"> | string | null
+  design_item_id?: Prisma.IntNullableFilter<"purchase_items"> | number | null
+  cover_fee?: Prisma.DecimalFilter<"purchase_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFilter<"purchase_items"> | boolean
+  design_number?: Prisma.IntNullableFilter<"purchase_items"> | number | null
+  final_design_key?: Prisma.StringNullableFilter<"purchase_items"> | string | null
+  final_design_name?: Prisma.StringNullableFilter<"purchase_items"> | string | null
+  final_design_mime?: Prisma.StringNullableFilter<"purchase_items"> | string | null
+  final_design_by?: Prisma.IntNullableFilter<"purchase_items"> | number | null
+  final_design_at?: Prisma.DateTimeNullableFilter<"purchase_items"> | Date | string | null
   final_price?: Prisma.DecimalFilter<"purchase_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFilter<"purchase_items"> | number
   coupon_id?: Prisma.IntNullableFilter<"purchase_items"> | number | null
@@ -364,6 +480,16 @@ export type purchase_itemsOrderByWithAggregationInput = {
   price_at_purchase?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   required_fields_filled?: Prisma.SortOrder
+  cover_mode?: Prisma.SortOrderInput | Prisma.SortOrder
+  design_item_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  cover_fee?: Prisma.SortOrder
+  is_design?: Prisma.SortOrder
+  design_number?: Prisma.SortOrderInput | Prisma.SortOrder
+  final_design_key?: Prisma.SortOrderInput | Prisma.SortOrder
+  final_design_name?: Prisma.SortOrderInput | Prisma.SortOrder
+  final_design_mime?: Prisma.SortOrderInput | Prisma.SortOrder
+  final_design_by?: Prisma.SortOrderInput | Prisma.SortOrder
+  final_design_at?: Prisma.SortOrderInput | Prisma.SortOrder
   final_price?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   coupon_id?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -388,6 +514,16 @@ export type purchase_itemsScalarWhereWithAggregatesInput = {
   price_at_purchase?: Prisma.DecimalWithAggregatesFilter<"purchase_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalWithAggregatesFilter<"purchase_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolWithAggregatesFilter<"purchase_items"> | boolean
+  cover_mode?: Prisma.StringNullableWithAggregatesFilter<"purchase_items"> | string | null
+  design_item_id?: Prisma.IntNullableWithAggregatesFilter<"purchase_items"> | number | null
+  cover_fee?: Prisma.DecimalWithAggregatesFilter<"purchase_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolWithAggregatesFilter<"purchase_items"> | boolean
+  design_number?: Prisma.IntNullableWithAggregatesFilter<"purchase_items"> | number | null
+  final_design_key?: Prisma.StringNullableWithAggregatesFilter<"purchase_items"> | string | null
+  final_design_name?: Prisma.StringNullableWithAggregatesFilter<"purchase_items"> | string | null
+  final_design_mime?: Prisma.StringNullableWithAggregatesFilter<"purchase_items"> | string | null
+  final_design_by?: Prisma.IntNullableWithAggregatesFilter<"purchase_items"> | number | null
+  final_design_at?: Prisma.DateTimeNullableWithAggregatesFilter<"purchase_items"> | Date | string | null
   final_price?: Prisma.DecimalWithAggregatesFilter<"purchase_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntWithAggregatesFilter<"purchase_items"> | number
   coupon_id?: Prisma.IntNullableWithAggregatesFilter<"purchase_items"> | number | null
@@ -401,6 +537,16 @@ export type purchase_itemsCreateInput = {
   price_at_purchase?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: boolean
+  design_number?: number | null
+  final_design_key?: string | null
+  final_design_name?: string | null
+  final_design_mime?: string | null
+  final_design_by?: number | null
+  final_design_at?: Date | string | null
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   created_at?: Date | string | null
@@ -420,6 +566,16 @@ export type purchase_itemsUncheckedCreateInput = {
   price_at_purchase?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: boolean
+  design_number?: number | null
+  final_design_key?: string | null
+  final_design_name?: string | null
+  final_design_mime?: string | null
+  final_design_by?: number | null
+  final_design_at?: Date | string | null
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   coupon_id?: number | null
@@ -434,6 +590,16 @@ export type purchase_itemsUpdateInput = {
   price_at_purchase?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  design_number?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -453,6 +619,16 @@ export type purchase_itemsUncheckedUpdateInput = {
   price_at_purchase?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  design_number?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   coupon_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -470,6 +646,16 @@ export type purchase_itemsCreateManyInput = {
   price_at_purchase?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: boolean
+  design_number?: number | null
+  final_design_key?: string | null
+  final_design_name?: string | null
+  final_design_mime?: string | null
+  final_design_by?: number | null
+  final_design_at?: Date | string | null
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   coupon_id?: number | null
@@ -483,6 +669,16 @@ export type purchase_itemsUpdateManyMutationInput = {
   price_at_purchase?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  design_number?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -498,6 +694,16 @@ export type purchase_itemsUncheckedUpdateManyInput = {
   price_at_purchase?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  design_number?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   coupon_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -524,6 +730,16 @@ export type purchase_itemsCountOrderByAggregateInput = {
   price_at_purchase?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   required_fields_filled?: Prisma.SortOrder
+  cover_mode?: Prisma.SortOrder
+  design_item_id?: Prisma.SortOrder
+  cover_fee?: Prisma.SortOrder
+  is_design?: Prisma.SortOrder
+  design_number?: Prisma.SortOrder
+  final_design_key?: Prisma.SortOrder
+  final_design_name?: Prisma.SortOrder
+  final_design_mime?: Prisma.SortOrder
+  final_design_by?: Prisma.SortOrder
+  final_design_at?: Prisma.SortOrder
   final_price?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   coupon_id?: Prisma.SortOrder
@@ -539,6 +755,10 @@ export type purchase_itemsAvgOrderByAggregateInput = {
   product_id?: Prisma.SortOrder
   price_at_purchase?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  design_item_id?: Prisma.SortOrder
+  cover_fee?: Prisma.SortOrder
+  design_number?: Prisma.SortOrder
+  final_design_by?: Prisma.SortOrder
   final_price?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   coupon_id?: Prisma.SortOrder
@@ -551,6 +771,16 @@ export type purchase_itemsMaxOrderByAggregateInput = {
   price_at_purchase?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   required_fields_filled?: Prisma.SortOrder
+  cover_mode?: Prisma.SortOrder
+  design_item_id?: Prisma.SortOrder
+  cover_fee?: Prisma.SortOrder
+  is_design?: Prisma.SortOrder
+  design_number?: Prisma.SortOrder
+  final_design_key?: Prisma.SortOrder
+  final_design_name?: Prisma.SortOrder
+  final_design_mime?: Prisma.SortOrder
+  final_design_by?: Prisma.SortOrder
+  final_design_at?: Prisma.SortOrder
   final_price?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   coupon_id?: Prisma.SortOrder
@@ -567,6 +797,16 @@ export type purchase_itemsMinOrderByAggregateInput = {
   price_at_purchase?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   required_fields_filled?: Prisma.SortOrder
+  cover_mode?: Prisma.SortOrder
+  design_item_id?: Prisma.SortOrder
+  cover_fee?: Prisma.SortOrder
+  is_design?: Prisma.SortOrder
+  design_number?: Prisma.SortOrder
+  final_design_key?: Prisma.SortOrder
+  final_design_name?: Prisma.SortOrder
+  final_design_mime?: Prisma.SortOrder
+  final_design_by?: Prisma.SortOrder
+  final_design_at?: Prisma.SortOrder
   final_price?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   coupon_id?: Prisma.SortOrder
@@ -582,6 +822,10 @@ export type purchase_itemsSumOrderByAggregateInput = {
   product_id?: Prisma.SortOrder
   price_at_purchase?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  design_item_id?: Prisma.SortOrder
+  cover_fee?: Prisma.SortOrder
+  design_number?: Prisma.SortOrder
+  final_design_by?: Prisma.SortOrder
   final_price?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   coupon_id?: Prisma.SortOrder
@@ -736,6 +980,16 @@ export type purchase_itemsCreateWithoutCouponsInput = {
   price_at_purchase?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: boolean
+  design_number?: number | null
+  final_design_key?: string | null
+  final_design_name?: string | null
+  final_design_mime?: string | null
+  final_design_by?: number | null
+  final_design_at?: Date | string | null
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   created_at?: Date | string | null
@@ -754,6 +1008,16 @@ export type purchase_itemsUncheckedCreateWithoutCouponsInput = {
   price_at_purchase?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: boolean
+  design_number?: number | null
+  final_design_key?: string | null
+  final_design_name?: string | null
+  final_design_mime?: string | null
+  final_design_by?: number | null
+  final_design_at?: Date | string | null
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   created_at?: Date | string | null
@@ -799,6 +1063,16 @@ export type purchase_itemsScalarWhereInput = {
   price_at_purchase?: Prisma.DecimalFilter<"purchase_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"purchase_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFilter<"purchase_items"> | boolean
+  cover_mode?: Prisma.StringNullableFilter<"purchase_items"> | string | null
+  design_item_id?: Prisma.IntNullableFilter<"purchase_items"> | number | null
+  cover_fee?: Prisma.DecimalFilter<"purchase_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFilter<"purchase_items"> | boolean
+  design_number?: Prisma.IntNullableFilter<"purchase_items"> | number | null
+  final_design_key?: Prisma.StringNullableFilter<"purchase_items"> | string | null
+  final_design_name?: Prisma.StringNullableFilter<"purchase_items"> | string | null
+  final_design_mime?: Prisma.StringNullableFilter<"purchase_items"> | string | null
+  final_design_by?: Prisma.IntNullableFilter<"purchase_items"> | number | null
+  final_design_at?: Prisma.DateTimeNullableFilter<"purchase_items"> | Date | string | null
   final_price?: Prisma.DecimalFilter<"purchase_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFilter<"purchase_items"> | number
   coupon_id?: Prisma.IntNullableFilter<"purchase_items"> | number | null
@@ -812,6 +1086,16 @@ export type purchase_itemsCreateWithoutProductsInput = {
   price_at_purchase?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: boolean
+  design_number?: number | null
+  final_design_key?: string | null
+  final_design_name?: string | null
+  final_design_mime?: string | null
+  final_design_by?: number | null
+  final_design_at?: Date | string | null
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   created_at?: Date | string | null
@@ -829,6 +1113,16 @@ export type purchase_itemsUncheckedCreateWithoutProductsInput = {
   price_at_purchase?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: boolean
+  design_number?: number | null
+  final_design_key?: string | null
+  final_design_name?: string | null
+  final_design_mime?: string | null
+  final_design_by?: number | null
+  final_design_at?: Date | string | null
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   coupon_id?: number | null
@@ -869,6 +1163,16 @@ export type purchase_itemsCreateWithoutPurchasesInput = {
   price_at_purchase?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: boolean
+  design_number?: number | null
+  final_design_key?: string | null
+  final_design_name?: string | null
+  final_design_mime?: string | null
+  final_design_by?: number | null
+  final_design_at?: Date | string | null
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   created_at?: Date | string | null
@@ -886,6 +1190,16 @@ export type purchase_itemsUncheckedCreateWithoutPurchasesInput = {
   price_at_purchase?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: boolean
+  design_number?: number | null
+  final_design_key?: string | null
+  final_design_name?: string | null
+  final_design_mime?: string | null
+  final_design_by?: number | null
+  final_design_at?: Date | string | null
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   coupon_id?: number | null
@@ -926,6 +1240,16 @@ export type purchase_itemsCreateWithoutPurchase_item_required_fieldsInput = {
   price_at_purchase?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: boolean
+  design_number?: number | null
+  final_design_key?: string | null
+  final_design_name?: string | null
+  final_design_mime?: string | null
+  final_design_by?: number | null
+  final_design_at?: Date | string | null
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   created_at?: Date | string | null
@@ -944,6 +1268,16 @@ export type purchase_itemsUncheckedCreateWithoutPurchase_item_required_fieldsInp
   price_at_purchase?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: boolean
+  design_number?: number | null
+  final_design_key?: string | null
+  final_design_name?: string | null
+  final_design_mime?: string | null
+  final_design_by?: number | null
+  final_design_at?: Date | string | null
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   coupon_id?: number | null
@@ -973,6 +1307,16 @@ export type purchase_itemsUpdateWithoutPurchase_item_required_fieldsInput = {
   price_at_purchase?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  design_number?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -991,6 +1335,16 @@ export type purchase_itemsUncheckedUpdateWithoutPurchase_item_required_fieldsInp
   price_at_purchase?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  design_number?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   coupon_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1007,6 +1361,16 @@ export type purchase_itemsCreateManyCouponsInput = {
   price_at_purchase?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: boolean
+  design_number?: number | null
+  final_design_key?: string | null
+  final_design_name?: string | null
+  final_design_mime?: string | null
+  final_design_by?: number | null
+  final_design_at?: Date | string | null
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   created_at?: Date | string | null
@@ -1019,6 +1383,16 @@ export type purchase_itemsUpdateWithoutCouponsInput = {
   price_at_purchase?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  design_number?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1037,6 +1411,16 @@ export type purchase_itemsUncheckedUpdateWithoutCouponsInput = {
   price_at_purchase?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  design_number?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1053,6 +1437,16 @@ export type purchase_itemsUncheckedUpdateManyWithoutCouponsInput = {
   price_at_purchase?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  design_number?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1067,6 +1461,16 @@ export type purchase_itemsCreateManyProductsInput = {
   price_at_purchase?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: boolean
+  design_number?: number | null
+  final_design_key?: string | null
+  final_design_name?: string | null
+  final_design_mime?: string | null
+  final_design_by?: number | null
+  final_design_at?: Date | string | null
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   coupon_id?: number | null
@@ -1080,6 +1484,16 @@ export type purchase_itemsUpdateWithoutProductsInput = {
   price_at_purchase?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  design_number?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1097,6 +1511,16 @@ export type purchase_itemsUncheckedUpdateWithoutProductsInput = {
   price_at_purchase?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  design_number?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   coupon_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1113,6 +1537,16 @@ export type purchase_itemsUncheckedUpdateManyWithoutProductsInput = {
   price_at_purchase?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  design_number?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   coupon_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1128,6 +1562,16 @@ export type purchase_itemsCreateManyPurchasesInput = {
   price_at_purchase?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: boolean
+  design_number?: number | null
+  final_design_key?: string | null
+  final_design_name?: string | null
+  final_design_mime?: string | null
+  final_design_by?: number | null
+  final_design_at?: Date | string | null
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: number
   coupon_id?: number | null
@@ -1141,6 +1585,16 @@ export type purchase_itemsUpdateWithoutPurchasesInput = {
   price_at_purchase?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  design_number?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1158,6 +1612,16 @@ export type purchase_itemsUncheckedUpdateWithoutPurchasesInput = {
   price_at_purchase?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  design_number?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   coupon_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1174,6 +1638,16 @@ export type purchase_itemsUncheckedUpdateManyWithoutPurchasesInput = {
   price_at_purchase?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  design_number?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  final_design_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  final_design_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   coupon_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1221,6 +1695,16 @@ export type purchase_itemsSelect<ExtArgs extends runtime.Types.Extensions.Intern
   price_at_purchase?: boolean
   discount?: boolean
   required_fields_filled?: boolean
+  cover_mode?: boolean
+  design_item_id?: boolean
+  cover_fee?: boolean
+  is_design?: boolean
+  design_number?: boolean
+  final_design_key?: boolean
+  final_design_name?: boolean
+  final_design_mime?: boolean
+  final_design_by?: boolean
+  final_design_at?: boolean
   final_price?: boolean
   quantity?: boolean
   coupon_id?: boolean
@@ -1242,6 +1726,16 @@ export type purchase_itemsSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   price_at_purchase?: boolean
   discount?: boolean
   required_fields_filled?: boolean
+  cover_mode?: boolean
+  design_item_id?: boolean
+  cover_fee?: boolean
+  is_design?: boolean
+  design_number?: boolean
+  final_design_key?: boolean
+  final_design_name?: boolean
+  final_design_mime?: boolean
+  final_design_by?: boolean
+  final_design_at?: boolean
   final_price?: boolean
   quantity?: boolean
   coupon_id?: boolean
@@ -1261,6 +1755,16 @@ export type purchase_itemsSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   price_at_purchase?: boolean
   discount?: boolean
   required_fields_filled?: boolean
+  cover_mode?: boolean
+  design_item_id?: boolean
+  cover_fee?: boolean
+  is_design?: boolean
+  design_number?: boolean
+  final_design_key?: boolean
+  final_design_name?: boolean
+  final_design_mime?: boolean
+  final_design_by?: boolean
+  final_design_at?: boolean
   final_price?: boolean
   quantity?: boolean
   coupon_id?: boolean
@@ -1280,6 +1784,16 @@ export type purchase_itemsSelectScalar = {
   price_at_purchase?: boolean
   discount?: boolean
   required_fields_filled?: boolean
+  cover_mode?: boolean
+  design_item_id?: boolean
+  cover_fee?: boolean
+  is_design?: boolean
+  design_number?: boolean
+  final_design_key?: boolean
+  final_design_name?: boolean
+  final_design_mime?: boolean
+  final_design_by?: boolean
+  final_design_at?: boolean
   final_price?: boolean
   quantity?: boolean
   coupon_id?: boolean
@@ -1289,7 +1803,7 @@ export type purchase_itemsSelectScalar = {
   is_deleted?: boolean
 }
 
-export type purchase_itemsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "purchase_id" | "product_id" | "price_at_purchase" | "discount" | "required_fields_filled" | "final_price" | "quantity" | "coupon_id" | "created_at" | "updated_at" | "deleted_at" | "is_deleted", ExtArgs["result"]["purchase_items"]>
+export type purchase_itemsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "purchase_id" | "product_id" | "price_at_purchase" | "discount" | "required_fields_filled" | "cover_mode" | "design_item_id" | "cover_fee" | "is_design" | "design_number" | "final_design_key" | "final_design_name" | "final_design_mime" | "final_design_by" | "final_design_at" | "final_price" | "quantity" | "coupon_id" | "created_at" | "updated_at" | "deleted_at" | "is_deleted", ExtArgs["result"]["purchase_items"]>
 export type purchase_itemsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   purchases?: boolean | Prisma.purchasesDefaultArgs<ExtArgs>
   products?: boolean | Prisma.productsDefaultArgs<ExtArgs>
@@ -1323,6 +1837,16 @@ export type $purchase_itemsPayload<ExtArgs extends runtime.Types.Extensions.Inte
     price_at_purchase: runtime.Decimal
     discount: runtime.Decimal
     required_fields_filled: boolean
+    cover_mode: string | null
+    design_item_id: number | null
+    cover_fee: runtime.Decimal
+    is_design: boolean
+    design_number: number | null
+    final_design_key: string | null
+    final_design_name: string | null
+    final_design_mime: string | null
+    final_design_by: number | null
+    final_design_at: Date | null
     final_price: runtime.Decimal
     quantity: number
     coupon_id: number | null
@@ -1763,6 +2287,16 @@ export interface purchase_itemsFieldRefs {
   readonly price_at_purchase: Prisma.FieldRef<"purchase_items", 'Decimal'>
   readonly discount: Prisma.FieldRef<"purchase_items", 'Decimal'>
   readonly required_fields_filled: Prisma.FieldRef<"purchase_items", 'Boolean'>
+  readonly cover_mode: Prisma.FieldRef<"purchase_items", 'String'>
+  readonly design_item_id: Prisma.FieldRef<"purchase_items", 'Int'>
+  readonly cover_fee: Prisma.FieldRef<"purchase_items", 'Decimal'>
+  readonly is_design: Prisma.FieldRef<"purchase_items", 'Boolean'>
+  readonly design_number: Prisma.FieldRef<"purchase_items", 'Int'>
+  readonly final_design_key: Prisma.FieldRef<"purchase_items", 'String'>
+  readonly final_design_name: Prisma.FieldRef<"purchase_items", 'String'>
+  readonly final_design_mime: Prisma.FieldRef<"purchase_items", 'String'>
+  readonly final_design_by: Prisma.FieldRef<"purchase_items", 'Int'>
+  readonly final_design_at: Prisma.FieldRef<"purchase_items", 'DateTime'>
   readonly final_price: Prisma.FieldRef<"purchase_items", 'Decimal'>
   readonly quantity: Prisma.FieldRef<"purchase_items", 'Int'>
   readonly coupon_id: Prisma.FieldRef<"purchase_items", 'Int'>

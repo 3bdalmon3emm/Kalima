@@ -5445,6 +5445,7 @@ export class EBookletService {
               payment_method_id: price > 0 ? (input.payment_method_id ?? null) : null,
               payment_screenshot_id: paymentScreenshotId,
               status: price > 0 ? "pending" : "confirmed",
+              ...(price > 0 ? {} : { paid_at: new Date(), paid_amount: 0 }),
               subtotal: price,
               discount: 0,
               total: price,

@@ -39,6 +39,7 @@ export type Required_field_definitionsMinAggregateOutputType = {
   label: string | null
   field_type: $Enums.field_type_enum | null
   active: boolean | null
+  is_design: boolean | null
   created_at: Date | null
   updated_at: Date | null
   deleted_at: Date | null
@@ -50,6 +51,7 @@ export type Required_field_definitionsMaxAggregateOutputType = {
   label: string | null
   field_type: $Enums.field_type_enum | null
   active: boolean | null
+  is_design: boolean | null
   created_at: Date | null
   updated_at: Date | null
   deleted_at: Date | null
@@ -61,6 +63,7 @@ export type Required_field_definitionsCountAggregateOutputType = {
   label: number
   field_type: number
   active: number
+  is_design: number
   created_at: number
   updated_at: number
   deleted_at: number
@@ -82,6 +85,7 @@ export type Required_field_definitionsMinAggregateInputType = {
   label?: true
   field_type?: true
   active?: true
+  is_design?: true
   created_at?: true
   updated_at?: true
   deleted_at?: true
@@ -93,6 +97,7 @@ export type Required_field_definitionsMaxAggregateInputType = {
   label?: true
   field_type?: true
   active?: true
+  is_design?: true
   created_at?: true
   updated_at?: true
   deleted_at?: true
@@ -104,6 +109,7 @@ export type Required_field_definitionsCountAggregateInputType = {
   label?: true
   field_type?: true
   active?: true
+  is_design?: true
   created_at?: true
   updated_at?: true
   deleted_at?: true
@@ -202,6 +208,7 @@ export type Required_field_definitionsGroupByOutputType = {
   label: string
   field_type: $Enums.field_type_enum
   active: boolean | null
+  is_design: boolean
   created_at: Date | null
   updated_at: Date | null
   deleted_at: Date | null
@@ -236,6 +243,7 @@ export type required_field_definitionsWhereInput = {
   label?: Prisma.StringFilter<"required_field_definitions"> | string
   field_type?: Prisma.Enumfield_type_enumFilter<"required_field_definitions"> | $Enums.field_type_enum
   active?: Prisma.BoolNullableFilter<"required_field_definitions"> | boolean | null
+  is_design?: Prisma.BoolFilter<"required_field_definitions"> | boolean
   created_at?: Prisma.DateTimeNullableFilter<"required_field_definitions"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"required_field_definitions"> | Date | string | null
   deleted_at?: Prisma.DateTimeNullableFilter<"required_field_definitions"> | Date | string | null
@@ -252,6 +260,7 @@ export type required_field_definitionsOrderByWithRelationInput = {
   label?: Prisma.SortOrder
   field_type?: Prisma.SortOrder
   active?: Prisma.SortOrderInput | Prisma.SortOrder
+  is_design?: Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -271,6 +280,7 @@ export type required_field_definitionsWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.required_field_definitionsWhereInput | Prisma.required_field_definitionsWhereInput[]
   field_type?: Prisma.Enumfield_type_enumFilter<"required_field_definitions"> | $Enums.field_type_enum
   active?: Prisma.BoolNullableFilter<"required_field_definitions"> | boolean | null
+  is_design?: Prisma.BoolFilter<"required_field_definitions"> | boolean
   created_at?: Prisma.DateTimeNullableFilter<"required_field_definitions"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"required_field_definitions"> | Date | string | null
   deleted_at?: Prisma.DateTimeNullableFilter<"required_field_definitions"> | Date | string | null
@@ -287,6 +297,7 @@ export type required_field_definitionsOrderByWithAggregationInput = {
   label?: Prisma.SortOrder
   field_type?: Prisma.SortOrder
   active?: Prisma.SortOrderInput | Prisma.SortOrder
+  is_design?: Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -306,6 +317,7 @@ export type required_field_definitionsScalarWhereWithAggregatesInput = {
   label?: Prisma.StringWithAggregatesFilter<"required_field_definitions"> | string
   field_type?: Prisma.Enumfield_type_enumWithAggregatesFilter<"required_field_definitions"> | $Enums.field_type_enum
   active?: Prisma.BoolNullableWithAggregatesFilter<"required_field_definitions"> | boolean | null
+  is_design?: Prisma.BoolWithAggregatesFilter<"required_field_definitions"> | boolean
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"required_field_definitions"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"required_field_definitions"> | Date | string | null
   deleted_at?: Prisma.DateTimeNullableWithAggregatesFilter<"required_field_definitions"> | Date | string | null
@@ -316,6 +328,7 @@ export type required_field_definitionsCreateInput = {
   label: string
   field_type?: $Enums.field_type_enum
   active?: boolean | null
+  is_design?: boolean
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -332,6 +345,7 @@ export type required_field_definitionsUncheckedCreateInput = {
   label: string
   field_type?: $Enums.field_type_enum
   active?: boolean | null
+  is_design?: boolean
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -347,6 +361,7 @@ export type required_field_definitionsUpdateInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   field_type?: Prisma.Enumfield_type_enumFieldUpdateOperationsInput | $Enums.field_type_enum
   active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -363,6 +378,7 @@ export type required_field_definitionsUncheckedUpdateInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   field_type?: Prisma.Enumfield_type_enumFieldUpdateOperationsInput | $Enums.field_type_enum
   active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -379,6 +395,7 @@ export type required_field_definitionsCreateManyInput = {
   label: string
   field_type?: $Enums.field_type_enum
   active?: boolean | null
+  is_design?: boolean
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -389,6 +406,7 @@ export type required_field_definitionsUpdateManyMutationInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   field_type?: Prisma.Enumfield_type_enumFieldUpdateOperationsInput | $Enums.field_type_enum
   active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -400,6 +418,7 @@ export type required_field_definitionsUncheckedUpdateManyInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   field_type?: Prisma.Enumfield_type_enumFieldUpdateOperationsInput | $Enums.field_type_enum
   active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -416,6 +435,7 @@ export type required_field_definitionsCountOrderByAggregateInput = {
   label?: Prisma.SortOrder
   field_type?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  is_design?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrder
@@ -431,6 +451,7 @@ export type required_field_definitionsMaxOrderByAggregateInput = {
   label?: Prisma.SortOrder
   field_type?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  is_design?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrder
@@ -442,6 +463,7 @@ export type required_field_definitionsMinOrderByAggregateInput = {
   label?: Prisma.SortOrder
   field_type?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  is_design?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrder
@@ -530,6 +552,7 @@ export type required_field_definitionsCreateWithoutProduct_required_fieldsInput 
   label: string
   field_type?: $Enums.field_type_enum
   active?: boolean | null
+  is_design?: boolean
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -545,6 +568,7 @@ export type required_field_definitionsUncheckedCreateWithoutProduct_required_fie
   label: string
   field_type?: $Enums.field_type_enum
   active?: boolean | null
+  is_design?: boolean
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -575,6 +599,7 @@ export type required_field_definitionsUpdateWithoutProduct_required_fieldsInput 
   label?: Prisma.StringFieldUpdateOperationsInput | string
   field_type?: Prisma.Enumfield_type_enumFieldUpdateOperationsInput | $Enums.field_type_enum
   active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -590,6 +615,7 @@ export type required_field_definitionsUncheckedUpdateWithoutProduct_required_fie
   label?: Prisma.StringFieldUpdateOperationsInput | string
   field_type?: Prisma.Enumfield_type_enumFieldUpdateOperationsInput | $Enums.field_type_enum
   active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -604,6 +630,7 @@ export type required_field_definitionsCreateWithoutCart_item_required_fieldsInpu
   label: string
   field_type?: $Enums.field_type_enum
   active?: boolean | null
+  is_design?: boolean
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -619,6 +646,7 @@ export type required_field_definitionsUncheckedCreateWithoutCart_item_required_f
   label: string
   field_type?: $Enums.field_type_enum
   active?: boolean | null
+  is_design?: boolean
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -649,6 +677,7 @@ export type required_field_definitionsUpdateWithoutCart_item_required_fieldsInpu
   label?: Prisma.StringFieldUpdateOperationsInput | string
   field_type?: Prisma.Enumfield_type_enumFieldUpdateOperationsInput | $Enums.field_type_enum
   active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -664,6 +693,7 @@ export type required_field_definitionsUncheckedUpdateWithoutCart_item_required_f
   label?: Prisma.StringFieldUpdateOperationsInput | string
   field_type?: Prisma.Enumfield_type_enumFieldUpdateOperationsInput | $Enums.field_type_enum
   active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -678,6 +708,7 @@ export type required_field_definitionsCreateWithoutPurchase_item_required_fields
   label: string
   field_type?: $Enums.field_type_enum
   active?: boolean | null
+  is_design?: boolean
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -693,6 +724,7 @@ export type required_field_definitionsUncheckedCreateWithoutPurchase_item_requir
   label: string
   field_type?: $Enums.field_type_enum
   active?: boolean | null
+  is_design?: boolean
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -723,6 +755,7 @@ export type required_field_definitionsUpdateWithoutPurchase_item_required_fields
   label?: Prisma.StringFieldUpdateOperationsInput | string
   field_type?: Prisma.Enumfield_type_enumFieldUpdateOperationsInput | $Enums.field_type_enum
   active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -738,6 +771,7 @@ export type required_field_definitionsUncheckedUpdateWithoutPurchase_item_requir
   label?: Prisma.StringFieldUpdateOperationsInput | string
   field_type?: Prisma.Enumfield_type_enumFieldUpdateOperationsInput | $Enums.field_type_enum
   active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -752,6 +786,7 @@ export type required_field_definitionsCreateWithoutE_booklet_template_required_f
   label: string
   field_type?: $Enums.field_type_enum
   active?: boolean | null
+  is_design?: boolean
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -767,6 +802,7 @@ export type required_field_definitionsUncheckedCreateWithoutE_booklet_template_r
   label: string
   field_type?: $Enums.field_type_enum
   active?: boolean | null
+  is_design?: boolean
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -797,6 +833,7 @@ export type required_field_definitionsUpdateWithoutE_booklet_template_required_f
   label?: Prisma.StringFieldUpdateOperationsInput | string
   field_type?: Prisma.Enumfield_type_enumFieldUpdateOperationsInput | $Enums.field_type_enum
   active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -812,6 +849,7 @@ export type required_field_definitionsUncheckedUpdateWithoutE_booklet_template_r
   label?: Prisma.StringFieldUpdateOperationsInput | string
   field_type?: Prisma.Enumfield_type_enumFieldUpdateOperationsInput | $Enums.field_type_enum
   active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -826,6 +864,7 @@ export type required_field_definitionsCreateWithoutE_booklet_purchase_required_f
   label: string
   field_type?: $Enums.field_type_enum
   active?: boolean | null
+  is_design?: boolean
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -841,6 +880,7 @@ export type required_field_definitionsUncheckedCreateWithoutE_booklet_purchase_r
   label: string
   field_type?: $Enums.field_type_enum
   active?: boolean | null
+  is_design?: boolean
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -871,6 +911,7 @@ export type required_field_definitionsUpdateWithoutE_booklet_purchase_required_f
   label?: Prisma.StringFieldUpdateOperationsInput | string
   field_type?: Prisma.Enumfield_type_enumFieldUpdateOperationsInput | $Enums.field_type_enum
   active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -886,6 +927,7 @@ export type required_field_definitionsUncheckedUpdateWithoutE_booklet_purchase_r
   label?: Prisma.StringFieldUpdateOperationsInput | string
   field_type?: Prisma.Enumfield_type_enumFieldUpdateOperationsInput | $Enums.field_type_enum
   active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  is_design?: Prisma.BoolFieldUpdateOperationsInput | boolean
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -968,6 +1010,7 @@ export type required_field_definitionsSelect<ExtArgs extends runtime.Types.Exten
   label?: boolean
   field_type?: boolean
   active?: boolean
+  is_design?: boolean
   created_at?: boolean
   updated_at?: boolean
   deleted_at?: boolean
@@ -985,6 +1028,7 @@ export type required_field_definitionsSelectCreateManyAndReturn<ExtArgs extends 
   label?: boolean
   field_type?: boolean
   active?: boolean
+  is_design?: boolean
   created_at?: boolean
   updated_at?: boolean
   deleted_at?: boolean
@@ -996,6 +1040,7 @@ export type required_field_definitionsSelectUpdateManyAndReturn<ExtArgs extends 
   label?: boolean
   field_type?: boolean
   active?: boolean
+  is_design?: boolean
   created_at?: boolean
   updated_at?: boolean
   deleted_at?: boolean
@@ -1007,13 +1052,14 @@ export type required_field_definitionsSelectScalar = {
   label?: boolean
   field_type?: boolean
   active?: boolean
+  is_design?: boolean
   created_at?: boolean
   updated_at?: boolean
   deleted_at?: boolean
   is_deleted?: boolean
 }
 
-export type required_field_definitionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "label" | "field_type" | "active" | "created_at" | "updated_at" | "deleted_at" | "is_deleted", ExtArgs["result"]["required_field_definitions"]>
+export type required_field_definitionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "label" | "field_type" | "active" | "is_design" | "created_at" | "updated_at" | "deleted_at" | "is_deleted", ExtArgs["result"]["required_field_definitions"]>
 export type required_field_definitionsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product_required_fields?: boolean | Prisma.required_field_definitions$product_required_fieldsArgs<ExtArgs>
   purchase_item_required_fields?: boolean | Prisma.required_field_definitions$purchase_item_required_fieldsArgs<ExtArgs>
@@ -1039,6 +1085,7 @@ export type $required_field_definitionsPayload<ExtArgs extends runtime.Types.Ext
     label: string
     field_type: $Enums.field_type_enum
     active: boolean | null
+    is_design: boolean
     created_at: Date | null
     updated_at: Date | null
     deleted_at: Date | null
@@ -1475,6 +1522,7 @@ export interface required_field_definitionsFieldRefs {
   readonly label: Prisma.FieldRef<"required_field_definitions", 'String'>
   readonly field_type: Prisma.FieldRef<"required_field_definitions", 'field_type_enum'>
   readonly active: Prisma.FieldRef<"required_field_definitions", 'Boolean'>
+  readonly is_design: Prisma.FieldRef<"required_field_definitions", 'Boolean'>
   readonly created_at: Prisma.FieldRef<"required_field_definitions", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"required_field_definitions", 'DateTime'>
   readonly deleted_at: Prisma.FieldRef<"required_field_definitions", 'DateTime'>

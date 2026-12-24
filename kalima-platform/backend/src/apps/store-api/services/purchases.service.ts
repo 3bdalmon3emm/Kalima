@@ -15,12 +15,15 @@ import {
   notification_key_enum,
   NOTIFICATION_CATEGORY,
 } from "./notification.service";
+import { designStatusOf } from "../utils/orderDesigns";
+import { netPaid } from "./order-revenue.service";
 import { getEmailService } from "../emails/email.service";
 import type { Server as SocketIOServer } from "socket.io";
 
 /** Standard include shape for purchase queries */
 const PURCHASE_INCLUDE = {
   purchase_items: {
+    orderBy: { id: "asc" },
     include: {
       purchase_item_required_fields: {
         include: { required_field_definitions: true },
@@ -34,10 +37,15 @@ const PURCHASE_INCLUDE = {
           price: true,
           price_after_discount: true,
           thumbnail_image: { select: { id: true, url: true } },
+          product_required_fields: {
+            where: { active: true, required_field_definitions: { is_design: true, field_type: "image" } },
+            select: { field_definition_id: true, is_required: true },
+          },
         },
       },
     },
   },
+  purchase_refunds: { orderBy: { id: "asc" } },
   users: {
     select: {
       id: true,
@@ -68,6 +76,22 @@ const PURCHASE_INCLUDE = {
     },
   },
 } as const;
+
+type PurchaseRow = Prisma.purchasesGetPayload<{ include: typeof PURCHASE_INCLUDE }>;
+
+/** What the customer may see of an order: the same steps as before "paid"
+ * existed, and none of the staff's refund records. */
+function forCustomer(purchase: PurchaseRow) {
+  const { paid_at, paid_by, paid_amount, purchase_refunds, ...rest } = purchase;
+  return {
+    ...rest,
+    status: rest.status === "paid" ? "pending" : rest.status,
+    purchase_items: rest.purchase_items.map(({ final_design_key, final_design_by, ...item }) => ({
+      ...item,
+      has_final_design: !!final_design_key,
+    })),
+  };
+}
 
 export class PurchasesService {
   constructor(private db: PrismaClient = prisma) {}
@@ -166,6 +190,7 @@ export class PurchasesService {
           : (input.payment_screenshot_id ?? null),
         subtotal: input.subtotal,
         discount: input.discount,
+        cover_fees: input.cover_fees ?? 0,
         total: input.total,
         notes: input.notes,
         number_transferred_from: isFreeOrder
@@ -178,6 +203,7 @@ export class PurchasesService {
       },
     });
 
+    let designCount = 0;
     const purchaseItemsData = input.items.map((item) => ({
       purchase_id: created.id,
       product_id: item.product_id,
@@ -186,11 +212,30 @@ export class PurchasesService {
       quantity: item.quantity,
       final_price: item.final_price,
       coupon_id: item.coupon_id || null,
+      is_design: item.is_design ?? false,
+      design_number: item.is_design ? ++designCount : null,
+      cover_mode: item.cover_mode ?? null,
+      cover_fee: item.cover_fee ?? 0,
     }));
 
     const createdItems = await client.purchase_items.createManyAndReturn({
       data: purchaseItemsData,
     });
+
+    // Point each cover at the new line of the design it uses.
+    const newIdOf = new Map(input.items.map((item, i) => [item.cart_item_id, createdItems[i]?.id]));
+    for (let i = 0; i < input.items.length; i++) {
+      const { cover_mode, design_cart_item_id } = input.items[i];
+      if (cover_mode !== "order_design") continue;
+      const design_item_id = newIdOf.get(design_cart_item_id ?? undefined);
+      if (!design_item_id) throw new BadRequestError("This design is not in your cart");
+      await client.purchase_items.update({ where: { id: createdItems[i].id }, data: { design_item_id } });
+      createdItems[i].design_item_id = design_item_id;
+    }
+    const design_status = designStatusOf(createdItems);
+    if (design_status) {
+      await client.purchases.update({ where: { id: created.id }, data: { design_status } });
+    }
 
     const requiredFieldsData: Array<{
       purchase_item_id: number;
@@ -231,6 +276,7 @@ export class PurchasesService {
   /** Admin paginated list with search and filters */
   async getAll(filters: {
     status?: string;
+    designStatus?: string;
     search?: string;
     startDate?: string;
     endDate?: string;
@@ -257,6 +303,10 @@ export class PurchasesService {
 
     if (filters.status) {
       where.status = filters.status;
+    }
+
+    if (filters.designStatus) {
+      where.design_status = filters.designStatus;
     }
 
     if (filters.flag && (Object.values(user_flag_enum) as string[]).includes(filters.flag)) {
@@ -328,7 +378,8 @@ export class PurchasesService {
     const where: Prisma.purchasesWhereInput = { user_id: userId };
     const status = filters?.status && filters.status !== "all" ? filters.status : null;
     if (status) {
-      where.status = status;
+      // "Paid" is a staff step: the customer still sees the order as pending.
+      where.status = status === "pending" ? { in: ["pending", "paid"] } : status;
       where.deleted_at = null;
       where.is_deleted = false;
     }
@@ -345,7 +396,7 @@ export class PurchasesService {
     ]);
 
     return {
-      purchases,
+      purchases: purchases.map(forCustomer),
       total,
       page,
       pages: Math.ceil(total / limit),
@@ -360,7 +411,22 @@ export class PurchasesService {
       include: PURCHASE_INCLUDE,
     });
     if (!purchase) throw new NotFoundError("Purchase not found");
-    return purchase;
+    // Names of the staff behind the payment, the refunds and the designs.
+    const staffIds = [
+      purchase.paid_by,
+      ...purchase.purchase_refunds.map((r) => r.created_by),
+      ...purchase.purchase_items.map((i) => i.final_design_by),
+    ].filter((x): x is number => x !== null);
+    const staff = staffIds.length
+      ? await this.db.users.findMany({ where: { id: { in: [...new Set(staffIds)] } }, select: { id: true, name: true } })
+      : [];
+    const personOf = (userId: number | null) => staff.find((u) => u.id === userId) ?? null;
+    return {
+      ...purchase,
+      paid_by_user: personOf(purchase.paid_by),
+      purchase_refunds: purchase.purchase_refunds.map((r) => ({ ...r, created_by_user: personOf(r.created_by) })),
+      purchase_items: purchase.purchase_items.map((i) => ({ ...i, final_design_by_user: personOf(i.final_design_by) })),
+    };
   }
 
   /** Aggregated count of confirmed purchases per admin and per month with pagination */
@@ -569,6 +635,8 @@ export class PurchasesService {
         id: true,
         purchase_serial: true,
         total: true,
+        paid_amount: true,
+        purchase_refunds: { select: { amount: true } },
         confirmed_at: true,
         created_at: true,
         users: {
@@ -657,6 +725,8 @@ export class PurchasesService {
 
     for (const purchase of allConfirmedPurchases) {
       const isEBookletPurchase = Boolean(purchase.e_booklet_student_purchase_link);
+      // What was really kept, after refunds.
+      totalRevenue += netPaid(purchase);
 
       for (const item of purchase.purchase_items) {
         const prod = item.products;
@@ -675,7 +745,6 @@ export class PurchasesService {
         const finalPrice = Number(item.final_price || 0);
 
         totalProductsSold += quantity;
-        totalRevenue += finalPrice;
         // Store products only. E-booklets are counted separately from the
         // delivery audit log below, not from purchase line items.
         if (itemType === "normal") {
@@ -851,7 +920,30 @@ export class PurchasesService {
       .join("");
   }
 
-  /** pending → received */
+  /** The payment fields, for an order that reaches a later step without them. */
+  #paidNow(purchase: { paid_at: Date | null; total: unknown }, adminId: number) {
+    return purchase.paid_at
+      ? {}
+      : { paid_at: new Date(), paid_by: adminId, paid_amount: Number(purchase.total) };
+  }
+
+  /** pending → paid. The customer is not told: they still see "pending". */
+  async markPaid(purchaseId: number, adminId: number) {
+    const purchase = await this.db.purchases.findUnique({ where: { id: purchaseId } });
+    if (!purchase || purchase.deleted_at) throw new NotFoundError("Purchase not found");
+    if (purchase.status !== "pending") {
+      throw new BadRequestError(`Purchase is already ${purchase.status}`);
+    }
+    // The status is part of the condition, so a double click counts once.
+    const { count } = await this.db.purchases.updateMany({
+      where: { id: purchaseId, status: "pending" },
+      data: { status: "paid", ...this.#paidNow(purchase, adminId), updated_at: new Date() },
+    });
+    if (count === 0) throw new BadRequestError("Purchase is already paid");
+    return this.getById(purchaseId);
+  }
+
+  /** paid → received (a free order goes straight from pending) */
   async receive(purchaseId: number, adminId: number, io?: SocketIOServer | null) {
     const purchase = await this.db.purchases.findUnique({
       where: { id: purchaseId },
@@ -861,13 +953,16 @@ export class PurchasesService {
       },
     });
     if (!purchase) throw new NotFoundError("Purchase not found");
-    if (purchase.status !== "pending") {
+    if (purchase.status === "pending" && Number(purchase.total) > 0) {
+      throw new BadRequestError("Mark the order as paid first");
+    }
+    if (!["pending", "paid"].includes(purchase.status)) {
       throw new BadRequestError(`Purchase is already ${purchase.status}`);
     }
 
     const updated = await this.db.purchases.update({
       where: { id: purchaseId },
-      data: { status: "received", received_by: adminId, received_at: new Date(), updated_at: new Date() },
+      data: { status: "received", ...this.#paidNow(purchase, adminId), received_by: adminId, received_at: new Date(), updated_at: new Date() },
       include: PURCHASE_INCLUDE,
     });
 
@@ -910,7 +1005,7 @@ export class PurchasesService {
 
     const updated = await this.db.purchases.update({
       where: { id: purchaseId },
-      data: { status: "confirmed", confirmed_by: adminId, confirmed_at: new Date(), updated_at: new Date() },
+      data: { status: "confirmed", ...this.#paidNow(purchase, adminId), confirmed_by: adminId, confirmed_at: new Date(), updated_at: new Date() },
       include: PURCHASE_INCLUDE,
     });
 
@@ -975,7 +1070,7 @@ export class PurchasesService {
     return updated;
   }
 
-  /** received | confirmed | delivered → returned */
+  /** paid | received | confirmed | delivered → returned */
   async returnPurchase(purchaseId: number, adminId: number, io?: SocketIOServer | null) {
     const purchase = await this.db.purchases.findUnique({
       where: { id: purchaseId },
@@ -985,9 +1080,9 @@ export class PurchasesService {
       },
     });
     if (!purchase) throw new NotFoundError("Purchase not found");
-    if (!["confirmed", "received", "delivered"].includes(purchase.status)) {
+    if (!["paid", "confirmed", "received", "delivered"].includes(purchase.status)) {
       throw new BadRequestError(
-        purchase.status === "returned" ? "Purchase is already returned" : "Only received, confirmed, or delivered purchases can be returned",
+        purchase.status === "returned" ? "Purchase is already returned" : "Only paid, received, confirmed, or delivered purchases can be returned",
       );
     }
 
@@ -1156,78 +1251,6 @@ export class PurchasesService {
       pages: Math.max(Math.ceil(total / filters.limit), 1),
       limit: filters.limit,
     };
-  }
-
-  /** Remove a single item; recalculate totals. Cannot remove last item. */
-  async deleteItem(
-    purchaseId: number,
-    itemId: number,
-    adminId?: number,
-    io?: SocketIOServer | null,
-  ) {
-    const purchase = await this.db.purchases.findUnique({
-      where: { id: purchaseId },
-      include: {
-        purchase_items: { include: { products: { select: { title: true } } } },
-        users: { select: { id: true, name: true, email: true } },
-      },
-    });
-    if (!purchase) throw new NotFoundError("Purchase not found");
-
-    const activeItems = purchase.purchase_items.filter((i) => !i.is_deleted);
-    const item = activeItems.find((i) => i.id === itemId);
-    if (!item) throw new NotFoundError("Item not found in this purchase");
-
-    if (activeItems.length === 1) {
-      throw new BadRequestError("Cannot remove the last item. Delete the entire purchase instead.");
-    }
-
-    const remaining = activeItems.filter((i) => i.id !== itemId);
-    const newSubtotal = remaining.reduce(
-      (sum, i) => sum + Number(i.price_at_purchase) * i.quantity,
-      0,
-    );
-    const newTotal = Math.max(0, newSubtotal - Number(purchase.discount));
-    const priceDiff = Number(purchase.total) - newTotal;
-
-    const updated = await this.db.$transaction(async (tx) => {
-      await tx.purchase_items.update({
-        where: { id: itemId },
-        data: { deleted_at: new Date(), is_deleted: true },
-      });
-
-      if (priceDiff > 0) {
-        await tx.user_analytics.update({
-          where: { user_id: purchase.user_id },
-          data: { total_spent: { decrement: priceDiff } },
-        });
-      }
-
-      return tx.purchases.update({
-        where: { id: purchaseId },
-        data: { subtotal: newSubtotal, total: newTotal, has_admin_edits: true, updated_at: new Date() },
-        include: PURCHASE_INCLUDE,
-      });
-    });
-
-    const customer = purchase.users;
-    notificationService
-      .sendToUser(io ?? null, customer.id, NOTIFICATION_CATEGORY.ORDER_ITEM_DELETED,
-        notification_key_enum.ORDER_ITEM_DELETED,
-        { entityType: "purchase", entityId: purchaseId, createdBy: adminId })
-      .catch((err) => console.error("[Purchases] Failed to send item delete notification:", err));
-
-    if (customer.email) {
-      getEmailService()
-        .sendOrderItemDeletedEmail(customer.email, {
-          name: customer.name,
-          purchaseSerial: purchase.purchase_serial ?? "N/A",
-          itemName: item.products?.title ?? "Product",
-        })
-        .catch((err) => console.error("[Purchases] Failed to send item delete email:", err));
-    }
-
-    return updated;
   }
 }
 

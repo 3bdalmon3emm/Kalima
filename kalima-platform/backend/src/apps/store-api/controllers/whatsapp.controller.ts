@@ -5,6 +5,7 @@ import { generalSettingsService } from "../services/general-settings.service";
 import { whatsappService } from "../services/whatsapp.service";
 import {
   UpdateReceivingNumberDto,
+  UpdateCoverChangeFeeDto,
   SendWhatsappMessageDto,
 } from "../dtos/whatsapp.dto";
 import { ValidationError } from "../../../libs/errors";
@@ -50,7 +51,23 @@ export const whatsappController = {
         data: {
           whatsapp_sending_number: settings.whatsapp_sending_number,
           whatsapp_receiving_number: settings.whatsapp_receiving_number,
+          cover_change_fee: Number(settings.cover_change_fee),
         },
+      });
+    } catch (err) { next(err); }
+  },
+
+  /** PUT /admin/general-settings/cover_change_fee */
+  async updateCoverChangeFee(
+    req: Request, res: Response, next: NextFunction
+  ): Promise<void> {
+    try {
+      const dto = await validateDto(UpdateCoverChangeFeeDto, req.body);
+      const settings = await generalSettingsService.updateCoverChangeFee(dto.cover_change_fee);
+      res.json({
+        success: true,
+        message: "Cover change fee updated",
+        data: { cover_change_fee: Number(settings.cover_change_fee) },
       });
     } catch (err) { next(err); }
   },

@@ -35,6 +35,8 @@ export type Cart_itemsAvgAggregateOutputType = {
   price_at_add: runtime.Decimal | null
   final_price: runtime.Decimal | null
   discount: runtime.Decimal | null
+  design_item_id: number | null
+  cover_fee: runtime.Decimal | null
 }
 
 export type Cart_itemsSumAggregateOutputType = {
@@ -46,6 +48,8 @@ export type Cart_itemsSumAggregateOutputType = {
   price_at_add: runtime.Decimal | null
   final_price: runtime.Decimal | null
   discount: runtime.Decimal | null
+  design_item_id: number | null
+  cover_fee: runtime.Decimal | null
 }
 
 export type Cart_itemsMinAggregateOutputType = {
@@ -58,6 +62,9 @@ export type Cart_itemsMinAggregateOutputType = {
   final_price: runtime.Decimal | null
   discount: runtime.Decimal | null
   required_fields_filled: boolean | null
+  cover_mode: string | null
+  design_item_id: number | null
+  cover_fee: runtime.Decimal | null
   created_at: Date | null
   updated_at: Date | null
   deleted_at: Date | null
@@ -74,6 +81,9 @@ export type Cart_itemsMaxAggregateOutputType = {
   final_price: runtime.Decimal | null
   discount: runtime.Decimal | null
   required_fields_filled: boolean | null
+  cover_mode: string | null
+  design_item_id: number | null
+  cover_fee: runtime.Decimal | null
   created_at: Date | null
   updated_at: Date | null
   deleted_at: Date | null
@@ -90,6 +100,9 @@ export type Cart_itemsCountAggregateOutputType = {
   final_price: number
   discount: number
   required_fields_filled: number
+  cover_mode: number
+  design_item_id: number
+  cover_fee: number
   created_at: number
   updated_at: number
   deleted_at: number
@@ -107,6 +120,8 @@ export type Cart_itemsAvgAggregateInputType = {
   price_at_add?: true
   final_price?: true
   discount?: true
+  design_item_id?: true
+  cover_fee?: true
 }
 
 export type Cart_itemsSumAggregateInputType = {
@@ -118,6 +133,8 @@ export type Cart_itemsSumAggregateInputType = {
   price_at_add?: true
   final_price?: true
   discount?: true
+  design_item_id?: true
+  cover_fee?: true
 }
 
 export type Cart_itemsMinAggregateInputType = {
@@ -130,6 +147,9 @@ export type Cart_itemsMinAggregateInputType = {
   final_price?: true
   discount?: true
   required_fields_filled?: true
+  cover_mode?: true
+  design_item_id?: true
+  cover_fee?: true
   created_at?: true
   updated_at?: true
   deleted_at?: true
@@ -146,6 +166,9 @@ export type Cart_itemsMaxAggregateInputType = {
   final_price?: true
   discount?: true
   required_fields_filled?: true
+  cover_mode?: true
+  design_item_id?: true
+  cover_fee?: true
   created_at?: true
   updated_at?: true
   deleted_at?: true
@@ -162,6 +185,9 @@ export type Cart_itemsCountAggregateInputType = {
   final_price?: true
   discount?: true
   required_fields_filled?: true
+  cover_mode?: true
+  design_item_id?: true
+  cover_fee?: true
   created_at?: true
   updated_at?: true
   deleted_at?: true
@@ -265,6 +291,9 @@ export type Cart_itemsGroupByOutputType = {
   final_price: runtime.Decimal
   discount: runtime.Decimal
   required_fields_filled: boolean
+  cover_mode: string | null
+  design_item_id: number | null
+  cover_fee: runtime.Decimal
   created_at: Date | null
   updated_at: Date | null
   deleted_at: Date | null
@@ -304,6 +333,9 @@ export type cart_itemsWhereInput = {
   final_price?: Prisma.DecimalFilter<"cart_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"cart_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFilter<"cart_items"> | boolean
+  cover_mode?: Prisma.StringNullableFilter<"cart_items"> | string | null
+  design_item_id?: Prisma.IntNullableFilter<"cart_items"> | number | null
+  cover_fee?: Prisma.DecimalFilter<"cart_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeNullableFilter<"cart_items"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"cart_items"> | Date | string | null
   deleted_at?: Prisma.DateTimeNullableFilter<"cart_items"> | Date | string | null
@@ -324,6 +356,9 @@ export type cart_itemsOrderByWithRelationInput = {
   final_price?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   required_fields_filled?: Prisma.SortOrder
+  cover_mode?: Prisma.SortOrderInput | Prisma.SortOrder
+  design_item_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  cover_fee?: Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -347,6 +382,9 @@ export type cart_itemsWhereUniqueInput = Prisma.AtLeast<{
   final_price?: Prisma.DecimalFilter<"cart_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"cart_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFilter<"cart_items"> | boolean
+  cover_mode?: Prisma.StringNullableFilter<"cart_items"> | string | null
+  design_item_id?: Prisma.IntNullableFilter<"cart_items"> | number | null
+  cover_fee?: Prisma.DecimalFilter<"cart_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeNullableFilter<"cart_items"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"cart_items"> | Date | string | null
   deleted_at?: Prisma.DateTimeNullableFilter<"cart_items"> | Date | string | null
@@ -367,6 +405,9 @@ export type cart_itemsOrderByWithAggregationInput = {
   final_price?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   required_fields_filled?: Prisma.SortOrder
+  cover_mode?: Prisma.SortOrderInput | Prisma.SortOrder
+  design_item_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  cover_fee?: Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -391,6 +432,9 @@ export type cart_itemsScalarWhereWithAggregatesInput = {
   final_price?: Prisma.DecimalWithAggregatesFilter<"cart_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalWithAggregatesFilter<"cart_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolWithAggregatesFilter<"cart_items"> | boolean
+  cover_mode?: Prisma.StringNullableWithAggregatesFilter<"cart_items"> | string | null
+  design_item_id?: Prisma.IntNullableWithAggregatesFilter<"cart_items"> | number | null
+  cover_fee?: Prisma.DecimalWithAggregatesFilter<"cart_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"cart_items"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"cart_items"> | Date | string | null
   deleted_at?: Prisma.DateTimeNullableWithAggregatesFilter<"cart_items"> | Date | string | null
@@ -403,6 +447,9 @@ export type cart_itemsCreateInput = {
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -423,6 +470,9 @@ export type cart_itemsUncheckedCreateInput = {
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -436,6 +486,9 @@ export type cart_itemsUpdateInput = {
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -456,6 +509,9 @@ export type cart_itemsUncheckedUpdateInput = {
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -473,6 +529,9 @@ export type cart_itemsCreateManyInput = {
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -485,6 +544,9 @@ export type cart_itemsUpdateManyMutationInput = {
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -501,6 +563,9 @@ export type cart_itemsUncheckedUpdateManyInput = {
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -527,6 +592,9 @@ export type cart_itemsCountOrderByAggregateInput = {
   final_price?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   required_fields_filled?: Prisma.SortOrder
+  cover_mode?: Prisma.SortOrder
+  design_item_id?: Prisma.SortOrder
+  cover_fee?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrder
@@ -542,6 +610,8 @@ export type cart_itemsAvgOrderByAggregateInput = {
   price_at_add?: Prisma.SortOrder
   final_price?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  design_item_id?: Prisma.SortOrder
+  cover_fee?: Prisma.SortOrder
 }
 
 export type cart_itemsMaxOrderByAggregateInput = {
@@ -554,6 +624,9 @@ export type cart_itemsMaxOrderByAggregateInput = {
   final_price?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   required_fields_filled?: Prisma.SortOrder
+  cover_mode?: Prisma.SortOrder
+  design_item_id?: Prisma.SortOrder
+  cover_fee?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrder
@@ -570,6 +643,9 @@ export type cart_itemsMinOrderByAggregateInput = {
   final_price?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   required_fields_filled?: Prisma.SortOrder
+  cover_mode?: Prisma.SortOrder
+  design_item_id?: Prisma.SortOrder
+  cover_fee?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrder
@@ -585,6 +661,8 @@ export type cart_itemsSumOrderByAggregateInput = {
   price_at_add?: Prisma.SortOrder
   final_price?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  design_item_id?: Prisma.SortOrder
+  cover_fee?: Prisma.SortOrder
 }
 
 export type Cart_itemsScalarRelationFilter = {
@@ -738,6 +816,9 @@ export type cart_itemsCreateWithoutCouponsInput = {
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -756,6 +837,9 @@ export type cart_itemsUncheckedCreateWithoutCouponsInput = {
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -802,6 +886,9 @@ export type cart_itemsScalarWhereInput = {
   final_price?: Prisma.DecimalFilter<"cart_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"cart_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFilter<"cart_items"> | boolean
+  cover_mode?: Prisma.StringNullableFilter<"cart_items"> | string | null
+  design_item_id?: Prisma.IntNullableFilter<"cart_items"> | number | null
+  cover_fee?: Prisma.DecimalFilter<"cart_items"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeNullableFilter<"cart_items"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"cart_items"> | Date | string | null
   deleted_at?: Prisma.DateTimeNullableFilter<"cart_items"> | Date | string | null
@@ -814,6 +901,9 @@ export type cart_itemsCreateWithoutProductsInput = {
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -832,6 +922,9 @@ export type cart_itemsUncheckedCreateWithoutProductsInput = {
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -871,6 +964,9 @@ export type cart_itemsCreateWithoutCartsInput = {
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -889,6 +985,9 @@ export type cart_itemsUncheckedCreateWithoutCartsInput = {
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -928,6 +1027,9 @@ export type cart_itemsCreateWithoutCart_item_required_fieldsInput = {
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -947,6 +1049,9 @@ export type cart_itemsUncheckedCreateWithoutCart_item_required_fieldsInput = {
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -975,6 +1080,9 @@ export type cart_itemsUpdateWithoutCart_item_required_fieldsInput = {
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -994,6 +1102,9 @@ export type cart_itemsUncheckedUpdateWithoutCart_item_required_fieldsInput = {
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1009,6 +1120,9 @@ export type cart_itemsCreateManyCouponsInput = {
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -1021,6 +1135,9 @@ export type cart_itemsUpdateWithoutCouponsInput = {
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1039,6 +1156,9 @@ export type cart_itemsUncheckedUpdateWithoutCouponsInput = {
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1055,6 +1175,9 @@ export type cart_itemsUncheckedUpdateManyWithoutCouponsInput = {
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1070,6 +1193,9 @@ export type cart_itemsCreateManyProductsInput = {
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -1082,6 +1208,9 @@ export type cart_itemsUpdateWithoutProductsInput = {
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1100,6 +1229,9 @@ export type cart_itemsUncheckedUpdateWithoutProductsInput = {
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1116,6 +1248,9 @@ export type cart_itemsUncheckedUpdateManyWithoutProductsInput = {
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1131,6 +1266,9 @@ export type cart_itemsCreateManyCartsInput = {
   final_price?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: boolean
+  cover_mode?: string | null
+  design_item_id?: number | null
+  cover_fee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
   deleted_at?: Date | string | null
@@ -1143,6 +1281,9 @@ export type cart_itemsUpdateWithoutCartsInput = {
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1161,6 +1302,9 @@ export type cart_itemsUncheckedUpdateWithoutCartsInput = {
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1177,6 +1321,9 @@ export type cart_itemsUncheckedUpdateManyWithoutCartsInput = {
   final_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   required_fields_filled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  cover_mode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  design_item_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  cover_fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1224,6 +1371,9 @@ export type cart_itemsSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   final_price?: boolean
   discount?: boolean
   required_fields_filled?: boolean
+  cover_mode?: boolean
+  design_item_id?: boolean
+  cover_fee?: boolean
   created_at?: boolean
   updated_at?: boolean
   deleted_at?: boolean
@@ -1245,6 +1395,9 @@ export type cart_itemsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   final_price?: boolean
   discount?: boolean
   required_fields_filled?: boolean
+  cover_mode?: boolean
+  design_item_id?: boolean
+  cover_fee?: boolean
   created_at?: boolean
   updated_at?: boolean
   deleted_at?: boolean
@@ -1264,6 +1417,9 @@ export type cart_itemsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   final_price?: boolean
   discount?: boolean
   required_fields_filled?: boolean
+  cover_mode?: boolean
+  design_item_id?: boolean
+  cover_fee?: boolean
   created_at?: boolean
   updated_at?: boolean
   deleted_at?: boolean
@@ -1283,13 +1439,16 @@ export type cart_itemsSelectScalar = {
   final_price?: boolean
   discount?: boolean
   required_fields_filled?: boolean
+  cover_mode?: boolean
+  design_item_id?: boolean
+  cover_fee?: boolean
   created_at?: boolean
   updated_at?: boolean
   deleted_at?: boolean
   is_deleted?: boolean
 }
 
-export type cart_itemsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cart_id" | "product_id" | "coupon_id" | "quantity" | "price_at_add" | "final_price" | "discount" | "required_fields_filled" | "created_at" | "updated_at" | "deleted_at" | "is_deleted", ExtArgs["result"]["cart_items"]>
+export type cart_itemsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cart_id" | "product_id" | "coupon_id" | "quantity" | "price_at_add" | "final_price" | "discount" | "required_fields_filled" | "cover_mode" | "design_item_id" | "cover_fee" | "created_at" | "updated_at" | "deleted_at" | "is_deleted", ExtArgs["result"]["cart_items"]>
 export type cart_itemsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   carts?: boolean | Prisma.cartsDefaultArgs<ExtArgs>
   products?: boolean | Prisma.productsDefaultArgs<ExtArgs>
@@ -1326,6 +1485,9 @@ export type $cart_itemsPayload<ExtArgs extends runtime.Types.Extensions.Internal
     final_price: runtime.Decimal
     discount: runtime.Decimal
     required_fields_filled: boolean
+    cover_mode: string | null
+    design_item_id: number | null
+    cover_fee: runtime.Decimal
     created_at: Date | null
     updated_at: Date | null
     deleted_at: Date | null
@@ -1766,6 +1928,9 @@ export interface cart_itemsFieldRefs {
   readonly final_price: Prisma.FieldRef<"cart_items", 'Decimal'>
   readonly discount: Prisma.FieldRef<"cart_items", 'Decimal'>
   readonly required_fields_filled: Prisma.FieldRef<"cart_items", 'Boolean'>
+  readonly cover_mode: Prisma.FieldRef<"cart_items", 'String'>
+  readonly design_item_id: Prisma.FieldRef<"cart_items", 'Int'>
+  readonly cover_fee: Prisma.FieldRef<"cart_items", 'Decimal'>
   readonly created_at: Prisma.FieldRef<"cart_items", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"cart_items", 'DateTime'>
   readonly deleted_at: Prisma.FieldRef<"cart_items", 'DateTime'>

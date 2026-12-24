@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { cartController } from "../../controllers/cart.controller";
 import { authenticateToken } from "../../../../libs/auth/middleware";
-import { uploadSingleImage } from "../../middleware/upload.middleware";
+import { uploadSingleImage, uploadImageWithLimit } from "../../middleware/upload.middleware";
 import { requireConfirmed } from "../../middleware/requireConfirmed.middleware";
 import { requireRole } from "../../middleware/requireRole.middleware";
 import { role_enum } from "../../generated/prisma/enums";
@@ -44,6 +44,18 @@ router.patch(
   "/items/required-fields/image",
   uploadSingleImage("image"),
   cartController.updateCartItemRequiredFieldImage,
+);
+
+// The cover choice of a booklet. Print images are kept as sent, so bigger files.
+router.patch(
+  "/items/:itemId/cover",
+  uploadImageWithLimit("image", 25),
+  cartController.setItemCover,
+);
+router.patch(
+  "/fast-buy/items/:itemId/cover",
+  uploadImageWithLimit("image", 25),
+  cartController.setItemCover,
 );
 
 // ============================================

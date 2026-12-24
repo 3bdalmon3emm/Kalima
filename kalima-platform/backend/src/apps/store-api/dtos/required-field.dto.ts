@@ -1,4 +1,4 @@
-import { Type } from "class-transformer";
+import { Transform, Type } from "class-transformer";
 import {
   IsArray,
   IsBoolean,
@@ -34,6 +34,12 @@ export class CreateFieldDefinitionDto {
   @IsEnum(FieldType)
   @IsNotEmpty()
   field_type: FieldType;
+
+  /** A cover design (images only). */
+  @Transform(({ value }) => value === true || value === "true")
+  @IsBoolean()
+  @IsOptional()
+  is_design?: boolean;
 }
 
 export class UpdateFieldDefinitionDto {
@@ -50,6 +56,12 @@ export class UpdateFieldDefinitionDto {
   @IsBoolean()
   @IsOptional()
   active?: boolean;
+
+  /** A cover design (images only). */
+  @Transform(({ value }) => value === undefined ? undefined : value === true || value === "true")
+  @IsBoolean()
+  @IsOptional()
+  is_design?: boolean;
 }
 
 // ============================================

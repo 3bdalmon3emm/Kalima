@@ -3,6 +3,7 @@ import { Request, Response, NextFunction } from "express";
 import { validate } from "class-validator";
 import { plainToInstance } from "class-transformer";
 import { purchasesService } from "../services/purchases.service";
+import { purchaseChangesService, type CoverChange, type OrderChanges } from "../services/purchase-changes.service";
 import { AdminNoteDto, PurchaseFilterDto } from "../dtos/purchase.dto";
 import { ValidationError, BadRequestError } from "../../../libs/errors";
 
@@ -34,6 +35,39 @@ function parseIntParam(
   return parsed;
 }
 
+/** Changes arrive as JSON, or as a JSON "changes" field beside uploaded covers. */
+function parseChanges(body: any): OrderChanges {
+  let raw = body;
+  if (typeof body?.changes === "string") {
+    try {
+      raw = JSON.parse(body.changes);
+    } catch {
+      throw new BadRequestError("Invalid changes");
+    }
+  }
+  const isId = (x: unknown): x is number => Number.isInteger(x) && (x as number) > 0;
+  const remove_item_ids = raw?.remove_item_ids ?? [];
+  const covers = raw?.covers ?? [];
+  if (!Array.isArray(remove_item_ids) || !remove_item_ids.every(isId) || !Array.isArray(covers)) {
+    throw new BadRequestError("Invalid changes");
+  }
+  for (const c of covers as CoverChange[]) {
+    if (!isId(c?.item_id) || !["none", "own", "order_design"].includes(c.mode) || (c.mode === "order_design" && !isId(c.design_item_id))) {
+      throw new BadRequestError("Invalid changes");
+    }
+  }
+  const refund = raw?.refund_amount;
+  if (refund !== undefined && refund !== null && typeof refund !== "number") throw new BadRequestError("Invalid changes");
+  return {
+    remove_item_ids,
+    covers,
+    refund_amount: refund ?? undefined,
+    reason: typeof raw?.reason === "string" ? raw.reason : "",
+  };
+}
+
+const STAFF_ROLES = ["Admin", "SubAdmin", "Moderator"];
+
 // ---------------------------------------------------------------
 // Controller
 // ---------------------------------------------------------------
@@ -46,6 +80,7 @@ export const purchaseController = {
       const dto = await validateDto(PurchaseFilterDto, req.query);
       const result = await purchasesService.getAll({
         status: dto.status,
+        designStatus: dto.designStatus,
         search: dto.search,
         startDate: dto.startDate,
         endDate: dto.endDate,
@@ -187,7 +222,86 @@ export const purchaseController = {
 
   // ---- Status transitions (Admin / SubAdmin) ----
 
-  /** PATCH /:id/receive — pending → received */
+  /** PATCH /:id/pay — pending → paid */
+  async markPaid(req: Request, res: Response, next: NextFunction) {
+    try {
+      const id = parseIntParam(req.params.id, "purchase ID");
+      const purchase = await purchasesService.markPaid(id, (req.user as any).userId);
+      res.status(200).json({ success: true, message: "Purchase marked as paid", data: { purchase } });
+    } catch (err) {
+      next(err);
+    }
+  },
+
+  /** POST /:id/changes/preview — the new total and the suggested refund */
+  async previewChanges(req: Request, res: Response, next: NextFunction) {
+    try {
+      const id = parseIntParam(req.params.id, "purchase ID");
+      const summary = await purchaseChangesService.preview(id, parseChanges(req.body));
+      res.status(200).json({ success: true, data: summary });
+    } catch (err) {
+      next(err);
+    }
+  },
+
+  /** POST /:id/changes — cancel items or covers, with the refund */
+  async applyChanges(req: Request, res: Response, next: NextFunction) {
+    try {
+      const id = parseIntParam(req.params.id, "purchase ID");
+      const files = new Map<number, Express.Multer.File>();
+      for (const file of (req.files as Express.Multer.File[] | undefined) ?? []) {
+        const match = /^cover_(\d+)$/.exec(file.fieldname);
+        if (match) files.set(Number(match[1]), file);
+      }
+      const summary = await purchaseChangesService.apply(
+        id, parseChanges(req.body), files, (req.user as any).userId, req.app.get("io"),
+      );
+      const purchase = await purchasesService.getById(id);
+      res.status(200).json({ success: true, message: "Order updated", data: { purchase, summary } });
+    } catch (err) {
+      next(err);
+    }
+  },
+
+  /** POST /:id/items/:itemId/final-design */
+  async uploadFinalDesign(req: Request, res: Response, next: NextFunction) {
+    try {
+      const id = parseIntParam(req.params.id, "purchase ID");
+      const itemId = parseIntParam(req.params.itemId, "item ID");
+      if (!req.file) throw new BadRequestError("Choose the design file");
+      await purchaseChangesService.uploadFinalDesign(id, itemId, req.file, (req.user as any).userId);
+      res.status(200).json({ success: true, message: "Design uploaded", data: { purchase: await purchasesService.getById(id) } });
+    } catch (err) {
+      next(err);
+    }
+  },
+
+  /** DELETE /:id/items/:itemId/final-design */
+  async removeFinalDesign(req: Request, res: Response, next: NextFunction) {
+    try {
+      const id = parseIntParam(req.params.id, "purchase ID");
+      const itemId = parseIntParam(req.params.itemId, "item ID");
+      await purchaseChangesService.removeFinalDesign(id, itemId);
+      res.status(200).json({ success: true, message: "Design removed", data: { purchase: await purchasesService.getById(id) } });
+    } catch (err) {
+      next(err);
+    }
+  },
+
+  /** GET /:id/items/:itemId/final-design — staff, or the order's owner */
+  async downloadFinalDesign(req: Request, res: Response, next: NextFunction) {
+    try {
+      const id = parseIntParam(req.params.id, "purchase ID");
+      const itemId = parseIntParam(req.params.itemId, "item ID");
+      const user = req.user as any;
+      const isStaff = ((user.roles ?? []) as any[]).some((r) => STAFF_ROLES.includes(r?.role ?? r));
+      await purchaseChangesService.sendFinalDesign(id, itemId, { id: user.userId, isStaff }, req, res);
+    } catch (err) {
+      next(err);
+    }
+  },
+
+  /** PATCH /:id/receive — paid → received */
   async receive(req: Request, res: Response, next: NextFunction) {
     try {
       const id = parseIntParam(req.params.id, "purchase ID");
@@ -320,7 +434,9 @@ export const purchaseController = {
       const itemId = parseIntParam(req.params.itemId, "item ID");
       const adminId = (req.user as any).userId;
       const io = req.app.get("io");
-      const purchase = await purchasesService.deleteItem(purchaseId, itemId, adminId, io);
+      const body = parseChanges({ ...req.body, remove_item_ids: [itemId], covers: [] });
+      await purchaseChangesService.apply(purchaseId, body, new Map(), adminId, io);
+      const purchase = await purchasesService.getById(purchaseId);
       res.status(200).json({
         success: true,
         message: "Item removed from purchase",

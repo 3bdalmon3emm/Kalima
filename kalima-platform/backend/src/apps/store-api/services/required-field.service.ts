@@ -20,6 +20,11 @@ import {
 // REQUIRED FIELD SERVICE
 // ============================================
 
+/** Only an image can be a cover design. */
+function isDesignField(flag: boolean | undefined, fieldType: string): boolean {
+  return !!flag && fieldType === "image";
+}
+
 class RequiredFieldService {
   constructor(private db: PrismaClient = prisma) {}
 
@@ -47,6 +52,7 @@ class RequiredFieldService {
             deleted_at: null,
             active: true,
             field_type: dto.field_type as field_type_enum,
+            is_design: isDesignField(dto.is_design, dto.field_type),
             updated_at: new Date(),
           },
         });
@@ -61,6 +67,7 @@ class RequiredFieldService {
       data: {
         label: dto.label,
         field_type: dto.field_type as field_type_enum,
+        is_design: isDesignField(dto.is_design, dto.field_type),
       },
     });
 
@@ -155,6 +162,10 @@ class RequiredFieldService {
     if (dto.field_type !== undefined)
       data.field_type = dto.field_type as field_type_enum;
     if (dto.active !== undefined) data.active = dto.active;
+    data.is_design = isDesignField(
+      dto.is_design ?? definition.is_design,
+      dto.field_type ?? definition.field_type,
+    );
 
     const updated = await this.db.required_field_definitions.update({
       where: { id },

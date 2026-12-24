@@ -32,6 +32,9 @@ export type PurchasesAvgAggregateOutputType = {
   subtotal: runtime.Decimal | null
   discount: runtime.Decimal | null
   total: runtime.Decimal | null
+  cover_fees: runtime.Decimal | null
+  paid_by: number | null
+  paid_amount: runtime.Decimal | null
   payment_method_id: number | null
   payment_screenshot_id: number | null
   watermark_id: number | null
@@ -48,6 +51,9 @@ export type PurchasesSumAggregateOutputType = {
   subtotal: runtime.Decimal | null
   discount: runtime.Decimal | null
   total: runtime.Decimal | null
+  cover_fees: runtime.Decimal | null
+  paid_by: number | null
+  paid_amount: runtime.Decimal | null
   payment_method_id: number | null
   payment_screenshot_id: number | null
   watermark_id: number | null
@@ -65,6 +71,11 @@ export type PurchasesMinAggregateOutputType = {
   subtotal: runtime.Decimal | null
   discount: runtime.Decimal | null
   total: runtime.Decimal | null
+  cover_fees: runtime.Decimal | null
+  paid_at: Date | null
+  paid_by: number | null
+  paid_amount: runtime.Decimal | null
+  design_status: string | null
   payment_method_id: number | null
   payment_screenshot_id: number | null
   watermark_id: number | null
@@ -98,6 +109,11 @@ export type PurchasesMaxAggregateOutputType = {
   subtotal: runtime.Decimal | null
   discount: runtime.Decimal | null
   total: runtime.Decimal | null
+  cover_fees: runtime.Decimal | null
+  paid_at: Date | null
+  paid_by: number | null
+  paid_amount: runtime.Decimal | null
+  design_status: string | null
   payment_method_id: number | null
   payment_screenshot_id: number | null
   watermark_id: number | null
@@ -131,6 +147,11 @@ export type PurchasesCountAggregateOutputType = {
   subtotal: number
   discount: number
   total: number
+  cover_fees: number
+  paid_at: number
+  paid_by: number
+  paid_amount: number
+  design_status: number
   payment_method_id: number
   payment_screenshot_id: number
   watermark_id: number
@@ -165,6 +186,9 @@ export type PurchasesAvgAggregateInputType = {
   subtotal?: true
   discount?: true
   total?: true
+  cover_fees?: true
+  paid_by?: true
+  paid_amount?: true
   payment_method_id?: true
   payment_screenshot_id?: true
   watermark_id?: true
@@ -181,6 +205,9 @@ export type PurchasesSumAggregateInputType = {
   subtotal?: true
   discount?: true
   total?: true
+  cover_fees?: true
+  paid_by?: true
+  paid_amount?: true
   payment_method_id?: true
   payment_screenshot_id?: true
   watermark_id?: true
@@ -198,6 +225,11 @@ export type PurchasesMinAggregateInputType = {
   subtotal?: true
   discount?: true
   total?: true
+  cover_fees?: true
+  paid_at?: true
+  paid_by?: true
+  paid_amount?: true
+  design_status?: true
   payment_method_id?: true
   payment_screenshot_id?: true
   watermark_id?: true
@@ -231,6 +263,11 @@ export type PurchasesMaxAggregateInputType = {
   subtotal?: true
   discount?: true
   total?: true
+  cover_fees?: true
+  paid_at?: true
+  paid_by?: true
+  paid_amount?: true
+  design_status?: true
   payment_method_id?: true
   payment_screenshot_id?: true
   watermark_id?: true
@@ -264,6 +301,11 @@ export type PurchasesCountAggregateInputType = {
   subtotal?: true
   discount?: true
   total?: true
+  cover_fees?: true
+  paid_at?: true
+  paid_by?: true
+  paid_amount?: true
+  design_status?: true
   payment_method_id?: true
   payment_screenshot_id?: true
   watermark_id?: true
@@ -384,6 +426,11 @@ export type PurchasesGroupByOutputType = {
   subtotal: runtime.Decimal
   discount: runtime.Decimal
   total: runtime.Decimal
+  cover_fees: runtime.Decimal
+  paid_at: Date | null
+  paid_by: number | null
+  paid_amount: runtime.Decimal | null
+  design_status: string | null
   payment_method_id: number | null
   payment_screenshot_id: number | null
   watermark_id: number | null
@@ -440,6 +487,11 @@ export type purchasesWhereInput = {
   subtotal?: Prisma.DecimalFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.DateTimeNullableFilter<"purchases"> | Date | string | null
+  paid_by?: Prisma.IntNullableFilter<"purchases"> | number | null
+  paid_amount?: Prisma.DecimalNullableFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.StringNullableFilter<"purchases"> | string | null
   payment_method_id?: Prisma.IntNullableFilter<"purchases"> | number | null
   payment_screenshot_id?: Prisma.IntNullableFilter<"purchases"> | number | null
   watermark_id?: Prisma.IntNullableFilter<"purchases"> | number | null
@@ -464,6 +516,7 @@ export type purchasesWhereInput = {
   deleted_by?: Prisma.IntNullableFilter<"purchases"> | number | null
   delete_reason?: Prisma.StringNullableFilter<"purchases"> | string | null
   customer_flag?: Prisma.StringNullableFilter<"purchases"> | string | null
+  purchase_refunds?: Prisma.Purchase_refundsListRelationFilter
   purchase_items?: Prisma.Purchase_itemsListRelationFilter
   coupon_usages?: Prisma.Coupon_usagesListRelationFilter
   e_booklet_access_code_redemptions?: Prisma.E_booklet_access_code_redemptionsListRelationFilter
@@ -485,6 +538,11 @@ export type purchasesOrderByWithRelationInput = {
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  cover_fees?: Prisma.SortOrder
+  paid_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  paid_by?: Prisma.SortOrderInput | Prisma.SortOrder
+  paid_amount?: Prisma.SortOrderInput | Prisma.SortOrder
+  design_status?: Prisma.SortOrderInput | Prisma.SortOrder
   payment_method_id?: Prisma.SortOrderInput | Prisma.SortOrder
   payment_screenshot_id?: Prisma.SortOrderInput | Prisma.SortOrder
   watermark_id?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -509,6 +567,7 @@ export type purchasesOrderByWithRelationInput = {
   deleted_by?: Prisma.SortOrderInput | Prisma.SortOrder
   delete_reason?: Prisma.SortOrderInput | Prisma.SortOrder
   customer_flag?: Prisma.SortOrderInput | Prisma.SortOrder
+  purchase_refunds?: Prisma.purchase_refundsOrderByRelationAggregateInput
   purchase_items?: Prisma.purchase_itemsOrderByRelationAggregateInput
   coupon_usages?: Prisma.coupon_usagesOrderByRelationAggregateInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsOrderByRelationAggregateInput
@@ -533,6 +592,11 @@ export type purchasesWhereUniqueInput = Prisma.AtLeast<{
   subtotal?: Prisma.DecimalFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.DateTimeNullableFilter<"purchases"> | Date | string | null
+  paid_by?: Prisma.IntNullableFilter<"purchases"> | number | null
+  paid_amount?: Prisma.DecimalNullableFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.StringNullableFilter<"purchases"> | string | null
   payment_method_id?: Prisma.IntNullableFilter<"purchases"> | number | null
   payment_screenshot_id?: Prisma.IntNullableFilter<"purchases"> | number | null
   watermark_id?: Prisma.IntNullableFilter<"purchases"> | number | null
@@ -557,6 +621,7 @@ export type purchasesWhereUniqueInput = Prisma.AtLeast<{
   deleted_by?: Prisma.IntNullableFilter<"purchases"> | number | null
   delete_reason?: Prisma.StringNullableFilter<"purchases"> | string | null
   customer_flag?: Prisma.StringNullableFilter<"purchases"> | string | null
+  purchase_refunds?: Prisma.Purchase_refundsListRelationFilter
   purchase_items?: Prisma.Purchase_itemsListRelationFilter
   coupon_usages?: Prisma.Coupon_usagesListRelationFilter
   e_booklet_access_code_redemptions?: Prisma.E_booklet_access_code_redemptionsListRelationFilter
@@ -578,6 +643,11 @@ export type purchasesOrderByWithAggregationInput = {
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  cover_fees?: Prisma.SortOrder
+  paid_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  paid_by?: Prisma.SortOrderInput | Prisma.SortOrder
+  paid_amount?: Prisma.SortOrderInput | Prisma.SortOrder
+  design_status?: Prisma.SortOrderInput | Prisma.SortOrder
   payment_method_id?: Prisma.SortOrderInput | Prisma.SortOrder
   payment_screenshot_id?: Prisma.SortOrderInput | Prisma.SortOrder
   watermark_id?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -619,6 +689,11 @@ export type purchasesScalarWhereWithAggregatesInput = {
   subtotal?: Prisma.DecimalWithAggregatesFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalWithAggregatesFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalWithAggregatesFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalWithAggregatesFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.DateTimeNullableWithAggregatesFilter<"purchases"> | Date | string | null
+  paid_by?: Prisma.IntNullableWithAggregatesFilter<"purchases"> | number | null
+  paid_amount?: Prisma.DecimalNullableWithAggregatesFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.StringNullableWithAggregatesFilter<"purchases"> | string | null
   payment_method_id?: Prisma.IntNullableWithAggregatesFilter<"purchases"> | number | null
   payment_screenshot_id?: Prisma.IntNullableWithAggregatesFilter<"purchases"> | number | null
   watermark_id?: Prisma.IntNullableWithAggregatesFilter<"purchases"> | number | null
@@ -650,6 +725,11 @@ export type purchasesCreateInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   purchase_serial?: string | null
   number_transferred_from?: string | null
   payment_number?: string | null
@@ -668,6 +748,7 @@ export type purchasesCreateInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsCreateNestedManyWithoutPurchaseInput
@@ -689,6 +770,11 @@ export type purchasesUncheckedCreateInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
@@ -713,6 +799,7 @@ export type purchasesUncheckedCreateInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsUncheckedCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesUncheckedCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedCreateNestedManyWithoutPurchaseInput
@@ -725,6 +812,11 @@ export type purchasesUpdateInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number_transferred_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -743,6 +835,7 @@ export type purchasesUpdateInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUpdateManyWithoutPurchaseNestedInput
@@ -764,6 +857,11 @@ export type purchasesUncheckedUpdateInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -788,6 +886,7 @@ export type purchasesUncheckedUpdateInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUncheckedUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUncheckedUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedUpdateManyWithoutPurchaseNestedInput
@@ -802,6 +901,11 @@ export type purchasesCreateManyInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
@@ -833,6 +937,11 @@ export type purchasesUpdateManyMutationInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number_transferred_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -860,6 +969,11 @@ export type purchasesUncheckedUpdateManyInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -908,6 +1022,11 @@ export type purchasesCountOrderByAggregateInput = {
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  cover_fees?: Prisma.SortOrder
+  paid_at?: Prisma.SortOrder
+  paid_by?: Prisma.SortOrder
+  paid_amount?: Prisma.SortOrder
+  design_status?: Prisma.SortOrder
   payment_method_id?: Prisma.SortOrder
   payment_screenshot_id?: Prisma.SortOrder
   watermark_id?: Prisma.SortOrder
@@ -940,6 +1059,9 @@ export type purchasesAvgOrderByAggregateInput = {
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  cover_fees?: Prisma.SortOrder
+  paid_by?: Prisma.SortOrder
+  paid_amount?: Prisma.SortOrder
   payment_method_id?: Prisma.SortOrder
   payment_screenshot_id?: Prisma.SortOrder
   watermark_id?: Prisma.SortOrder
@@ -957,6 +1079,11 @@ export type purchasesMaxOrderByAggregateInput = {
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  cover_fees?: Prisma.SortOrder
+  paid_at?: Prisma.SortOrder
+  paid_by?: Prisma.SortOrder
+  paid_amount?: Prisma.SortOrder
+  design_status?: Prisma.SortOrder
   payment_method_id?: Prisma.SortOrder
   payment_screenshot_id?: Prisma.SortOrder
   watermark_id?: Prisma.SortOrder
@@ -990,6 +1117,11 @@ export type purchasesMinOrderByAggregateInput = {
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  cover_fees?: Prisma.SortOrder
+  paid_at?: Prisma.SortOrder
+  paid_by?: Prisma.SortOrder
+  paid_amount?: Prisma.SortOrder
+  design_status?: Prisma.SortOrder
   payment_method_id?: Prisma.SortOrder
   payment_screenshot_id?: Prisma.SortOrder
   watermark_id?: Prisma.SortOrder
@@ -1022,6 +1154,9 @@ export type purchasesSumOrderByAggregateInput = {
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  cover_fees?: Prisma.SortOrder
+  paid_by?: Prisma.SortOrder
+  paid_amount?: Prisma.SortOrder
   payment_method_id?: Prisma.SortOrder
   payment_screenshot_id?: Prisma.SortOrder
   watermark_id?: Prisma.SortOrder
@@ -1235,6 +1370,20 @@ export type purchasesUpdateOneRequiredWithoutPurchase_itemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.purchasesUpdateToOneWithWhereWithoutPurchase_itemsInput, Prisma.purchasesUpdateWithoutPurchase_itemsInput>, Prisma.purchasesUncheckedUpdateWithoutPurchase_itemsInput>
 }
 
+export type purchasesCreateNestedOneWithoutPurchase_refundsInput = {
+  create?: Prisma.XOR<Prisma.purchasesCreateWithoutPurchase_refundsInput, Prisma.purchasesUncheckedCreateWithoutPurchase_refundsInput>
+  connectOrCreate?: Prisma.purchasesCreateOrConnectWithoutPurchase_refundsInput
+  connect?: Prisma.purchasesWhereUniqueInput
+}
+
+export type purchasesUpdateOneRequiredWithoutPurchase_refundsNestedInput = {
+  create?: Prisma.XOR<Prisma.purchasesCreateWithoutPurchase_refundsInput, Prisma.purchasesUncheckedCreateWithoutPurchase_refundsInput>
+  connectOrCreate?: Prisma.purchasesCreateOrConnectWithoutPurchase_refundsInput
+  upsert?: Prisma.purchasesUpsertWithoutPurchase_refundsInput
+  connect?: Prisma.purchasesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.purchasesUpdateToOneWithWhereWithoutPurchase_refundsInput, Prisma.purchasesUpdateWithoutPurchase_refundsInput>, Prisma.purchasesUncheckedUpdateWithoutPurchase_refundsInput>
+}
+
 export type purchasesCreateNestedManyWithoutPayment_methodsInput = {
   create?: Prisma.XOR<Prisma.purchasesCreateWithoutPayment_methodsInput, Prisma.purchasesUncheckedCreateWithoutPayment_methodsInput> | Prisma.purchasesCreateWithoutPayment_methodsInput[] | Prisma.purchasesUncheckedCreateWithoutPayment_methodsInput[]
   connectOrCreate?: Prisma.purchasesCreateOrConnectWithoutPayment_methodsInput | Prisma.purchasesCreateOrConnectWithoutPayment_methodsInput[]
@@ -1412,6 +1561,11 @@ export type purchasesCreateWithoutUsersInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   purchase_serial?: string | null
   number_transferred_from?: string | null
   payment_number?: string | null
@@ -1430,6 +1584,7 @@ export type purchasesCreateWithoutUsersInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsCreateNestedManyWithoutPurchaseInput
@@ -1449,6 +1604,11 @@ export type purchasesUncheckedCreateWithoutUsersInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
@@ -1473,6 +1633,7 @@ export type purchasesUncheckedCreateWithoutUsersInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsUncheckedCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesUncheckedCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedCreateNestedManyWithoutPurchaseInput
@@ -1495,6 +1656,11 @@ export type purchasesCreateWithoutReceived_by_userInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   purchase_serial?: string | null
   number_transferred_from?: string | null
   payment_number?: string | null
@@ -1513,6 +1679,7 @@ export type purchasesCreateWithoutReceived_by_userInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsCreateNestedManyWithoutPurchaseInput
@@ -1533,6 +1700,11 @@ export type purchasesUncheckedCreateWithoutReceived_by_userInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
@@ -1556,6 +1728,7 @@ export type purchasesUncheckedCreateWithoutReceived_by_userInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsUncheckedCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesUncheckedCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedCreateNestedManyWithoutPurchaseInput
@@ -1578,6 +1751,11 @@ export type purchasesCreateWithoutConfirmed_by_userInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   purchase_serial?: string | null
   number_transferred_from?: string | null
   payment_number?: string | null
@@ -1596,6 +1774,7 @@ export type purchasesCreateWithoutConfirmed_by_userInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsCreateNestedManyWithoutPurchaseInput
@@ -1616,6 +1795,11 @@ export type purchasesUncheckedCreateWithoutConfirmed_by_userInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
@@ -1639,6 +1823,7 @@ export type purchasesUncheckedCreateWithoutConfirmed_by_userInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsUncheckedCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesUncheckedCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedCreateNestedManyWithoutPurchaseInput
@@ -1661,6 +1846,11 @@ export type purchasesCreateWithoutReturned_by_userInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   purchase_serial?: string | null
   number_transferred_from?: string | null
   payment_number?: string | null
@@ -1679,6 +1869,7 @@ export type purchasesCreateWithoutReturned_by_userInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsCreateNestedManyWithoutPurchaseInput
@@ -1699,6 +1890,11 @@ export type purchasesUncheckedCreateWithoutReturned_by_userInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
@@ -1722,6 +1918,7 @@ export type purchasesUncheckedCreateWithoutReturned_by_userInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsUncheckedCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesUncheckedCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedCreateNestedManyWithoutPurchaseInput
@@ -1765,6 +1962,11 @@ export type purchasesScalarWhereInput = {
   subtotal?: Prisma.DecimalFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.DateTimeNullableFilter<"purchases"> | Date | string | null
+  paid_by?: Prisma.IntNullableFilter<"purchases"> | number | null
+  paid_amount?: Prisma.DecimalNullableFilter<"purchases"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.StringNullableFilter<"purchases"> | string | null
   payment_method_id?: Prisma.IntNullableFilter<"purchases"> | number | null
   payment_screenshot_id?: Prisma.IntNullableFilter<"purchases"> | number | null
   watermark_id?: Prisma.IntNullableFilter<"purchases"> | number | null
@@ -1844,6 +2046,11 @@ export type purchasesCreateWithoutCoupon_usagesInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   purchase_serial?: string | null
   number_transferred_from?: string | null
   payment_number?: string | null
@@ -1862,6 +2069,7 @@ export type purchasesCreateWithoutCoupon_usagesInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsCreateNestedManyWithoutPurchaseInput
   teacher_wallet_ledger?: Prisma.teacher_wallet_ledgerCreateNestedManyWithoutPurchaseInput
@@ -1882,6 +2090,11 @@ export type purchasesUncheckedCreateWithoutCoupon_usagesInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
@@ -1906,6 +2119,7 @@ export type purchasesUncheckedCreateWithoutCoupon_usagesInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsUncheckedCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedCreateNestedManyWithoutPurchaseInput
   teacher_wallet_ledger?: Prisma.teacher_wallet_ledgerUncheckedCreateNestedManyWithoutPurchaseInput
@@ -1933,6 +2147,11 @@ export type purchasesUpdateWithoutCoupon_usagesInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number_transferred_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1951,6 +2170,7 @@ export type purchasesUpdateWithoutCoupon_usagesInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUpdateManyWithoutPurchaseNestedInput
   teacher_wallet_ledger?: Prisma.teacher_wallet_ledgerUpdateManyWithoutPurchaseNestedInput
@@ -1971,6 +2191,11 @@ export type purchasesUncheckedUpdateWithoutCoupon_usagesInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1995,6 +2220,7 @@ export type purchasesUncheckedUpdateWithoutCoupon_usagesInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUncheckedUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedUpdateManyWithoutPurchaseNestedInput
   teacher_wallet_ledger?: Prisma.teacher_wallet_ledgerUncheckedUpdateManyWithoutPurchaseNestedInput
@@ -2006,6 +2232,11 @@ export type purchasesCreateWithoutPurchase_itemsInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   purchase_serial?: string | null
   number_transferred_from?: string | null
   payment_number?: string | null
@@ -2024,6 +2255,7 @@ export type purchasesCreateWithoutPurchase_itemsInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsCreateNestedManyWithoutPurchaseInput
   teacher_wallet_ledger?: Prisma.teacher_wallet_ledgerCreateNestedManyWithoutPurchaseInput
@@ -2044,6 +2276,11 @@ export type purchasesUncheckedCreateWithoutPurchase_itemsInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
@@ -2068,6 +2305,7 @@ export type purchasesUncheckedCreateWithoutPurchase_itemsInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesUncheckedCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedCreateNestedManyWithoutPurchaseInput
   teacher_wallet_ledger?: Prisma.teacher_wallet_ledgerUncheckedCreateNestedManyWithoutPurchaseInput
@@ -2095,6 +2333,11 @@ export type purchasesUpdateWithoutPurchase_itemsInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number_transferred_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2113,6 +2356,7 @@ export type purchasesUpdateWithoutPurchase_itemsInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUpdateManyWithoutPurchaseNestedInput
   teacher_wallet_ledger?: Prisma.teacher_wallet_ledgerUpdateManyWithoutPurchaseNestedInput
@@ -2133,6 +2377,11 @@ export type purchasesUncheckedUpdateWithoutPurchase_itemsInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2157,17 +2406,23 @@ export type purchasesUncheckedUpdateWithoutPurchase_itemsInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUncheckedUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedUpdateManyWithoutPurchaseNestedInput
   teacher_wallet_ledger?: Prisma.teacher_wallet_ledgerUncheckedUpdateManyWithoutPurchaseNestedInput
   e_booklet_student_purchase_link?: Prisma.e_booklet_student_purchase_linksUncheckedUpdateOneWithoutPurchaseNestedInput
 }
 
-export type purchasesCreateWithoutPayment_methodsInput = {
+export type purchasesCreateWithoutPurchase_refundsInput = {
   status?: string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   purchase_serial?: string | null
   number_transferred_from?: string | null
   payment_number?: string | null
@@ -2194,18 +2449,25 @@ export type purchasesCreateWithoutPayment_methodsInput = {
   received_by_user?: Prisma.usersCreateNestedOneWithoutPurchases_receivedInput
   confirmed_by_user?: Prisma.usersCreateNestedOneWithoutPurchases_confirmedInput
   returned_by_user?: Prisma.usersCreateNestedOneWithoutPurchases_returnedInput
+  payment_methods?: Prisma.payment_methodsCreateNestedOneWithoutPurchasesInput
   payment_screenshot?: Prisma.imagesCreateNestedOneWithoutPurchase_payment_screenshotInput
   watermark?: Prisma.imagesCreateNestedOneWithoutPurchase_watermarkInput
   e_booklet_student_purchase_link?: Prisma.e_booklet_student_purchase_linksCreateNestedOneWithoutPurchaseInput
 }
 
-export type purchasesUncheckedCreateWithoutPayment_methodsInput = {
+export type purchasesUncheckedCreateWithoutPurchase_refundsInput = {
   id?: number
   user_id: number
   status?: string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
+  payment_method_id?: number | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
   purchase_serial?: string | null
@@ -2229,6 +2491,192 @@ export type purchasesUncheckedCreateWithoutPayment_methodsInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_items?: Prisma.purchase_itemsUncheckedCreateNestedManyWithoutPurchasesInput
+  coupon_usages?: Prisma.coupon_usagesUncheckedCreateNestedManyWithoutPurchasesInput
+  e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedCreateNestedManyWithoutPurchaseInput
+  teacher_wallet_ledger?: Prisma.teacher_wallet_ledgerUncheckedCreateNestedManyWithoutPurchaseInput
+  e_booklet_student_purchase_link?: Prisma.e_booklet_student_purchase_linksUncheckedCreateNestedOneWithoutPurchaseInput
+}
+
+export type purchasesCreateOrConnectWithoutPurchase_refundsInput = {
+  where: Prisma.purchasesWhereUniqueInput
+  create: Prisma.XOR<Prisma.purchasesCreateWithoutPurchase_refundsInput, Prisma.purchasesUncheckedCreateWithoutPurchase_refundsInput>
+}
+
+export type purchasesUpsertWithoutPurchase_refundsInput = {
+  update: Prisma.XOR<Prisma.purchasesUpdateWithoutPurchase_refundsInput, Prisma.purchasesUncheckedUpdateWithoutPurchase_refundsInput>
+  create: Prisma.XOR<Prisma.purchasesCreateWithoutPurchase_refundsInput, Prisma.purchasesUncheckedCreateWithoutPurchase_refundsInput>
+  where?: Prisma.purchasesWhereInput
+}
+
+export type purchasesUpdateToOneWithWhereWithoutPurchase_refundsInput = {
+  where?: Prisma.purchasesWhereInput
+  data: Prisma.XOR<Prisma.purchasesUpdateWithoutPurchase_refundsInput, Prisma.purchasesUncheckedUpdateWithoutPurchase_refundsInput>
+}
+
+export type purchasesUpdateWithoutPurchase_refundsInput = {
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  number_transferred_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payment_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  admin_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  admin_note_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  has_admin_edits?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  received_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  confirmed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  delivered_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  returned_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_items?: Prisma.purchase_itemsUpdateManyWithoutPurchasesNestedInput
+  coupon_usages?: Prisma.coupon_usagesUpdateManyWithoutPurchasesNestedInput
+  e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUpdateManyWithoutPurchaseNestedInput
+  teacher_wallet_ledger?: Prisma.teacher_wallet_ledgerUpdateManyWithoutPurchaseNestedInput
+  users?: Prisma.usersUpdateOneRequiredWithoutPurchasesNestedInput
+  received_by_user?: Prisma.usersUpdateOneWithoutPurchases_receivedNestedInput
+  confirmed_by_user?: Prisma.usersUpdateOneWithoutPurchases_confirmedNestedInput
+  returned_by_user?: Prisma.usersUpdateOneWithoutPurchases_returnedNestedInput
+  payment_methods?: Prisma.payment_methodsUpdateOneWithoutPurchasesNestedInput
+  payment_screenshot?: Prisma.imagesUpdateOneWithoutPurchase_payment_screenshotNestedInput
+  watermark?: Prisma.imagesUpdateOneWithoutPurchase_watermarkNestedInput
+  e_booklet_student_purchase_link?: Prisma.e_booklet_student_purchase_linksUpdateOneWithoutPurchaseNestedInput
+}
+
+export type purchasesUncheckedUpdateWithoutPurchase_refundsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  user_id?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  number_transferred_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payment_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  admin_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  admin_note_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  has_admin_edits?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  received_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  received_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  confirmed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  confirmed_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  delivered_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  returned_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  returned_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_deleted?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_items?: Prisma.purchase_itemsUncheckedUpdateManyWithoutPurchasesNestedInput
+  coupon_usages?: Prisma.coupon_usagesUncheckedUpdateManyWithoutPurchasesNestedInput
+  e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedUpdateManyWithoutPurchaseNestedInput
+  teacher_wallet_ledger?: Prisma.teacher_wallet_ledgerUncheckedUpdateManyWithoutPurchaseNestedInput
+  e_booklet_student_purchase_link?: Prisma.e_booklet_student_purchase_linksUncheckedUpdateOneWithoutPurchaseNestedInput
+}
+
+export type purchasesCreateWithoutPayment_methodsInput = {
+  status?: string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
+  purchase_serial?: string | null
+  number_transferred_from?: string | null
+  payment_number?: string | null
+  notes?: string | null
+  admin_notes?: string | null
+  admin_note_by?: number | null
+  has_admin_edits?: boolean | null
+  received_at?: Date | string | null
+  confirmed_at?: Date | string | null
+  delivered_at?: Date | string | null
+  returned_at?: Date | string | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  deleted_at?: Date | string | null
+  is_deleted?: boolean | null
+  deleted_by?: number | null
+  delete_reason?: string | null
+  customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsCreateNestedManyWithoutPurchasesInput
+  purchase_items?: Prisma.purchase_itemsCreateNestedManyWithoutPurchasesInput
+  coupon_usages?: Prisma.coupon_usagesCreateNestedManyWithoutPurchasesInput
+  e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsCreateNestedManyWithoutPurchaseInput
+  teacher_wallet_ledger?: Prisma.teacher_wallet_ledgerCreateNestedManyWithoutPurchaseInput
+  users: Prisma.usersCreateNestedOneWithoutPurchasesInput
+  received_by_user?: Prisma.usersCreateNestedOneWithoutPurchases_receivedInput
+  confirmed_by_user?: Prisma.usersCreateNestedOneWithoutPurchases_confirmedInput
+  returned_by_user?: Prisma.usersCreateNestedOneWithoutPurchases_returnedInput
+  payment_screenshot?: Prisma.imagesCreateNestedOneWithoutPurchase_payment_screenshotInput
+  watermark?: Prisma.imagesCreateNestedOneWithoutPurchase_watermarkInput
+  e_booklet_student_purchase_link?: Prisma.e_booklet_student_purchase_linksCreateNestedOneWithoutPurchaseInput
+}
+
+export type purchasesUncheckedCreateWithoutPayment_methodsInput = {
+  id?: number
+  user_id: number
+  status?: string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
+  payment_screenshot_id?: number | null
+  watermark_id?: number | null
+  purchase_serial?: string | null
+  number_transferred_from?: string | null
+  payment_number?: string | null
+  notes?: string | null
+  admin_notes?: string | null
+  admin_note_by?: number | null
+  has_admin_edits?: boolean | null
+  received_at?: Date | string | null
+  received_by?: number | null
+  confirmed_at?: Date | string | null
+  confirmed_by?: number | null
+  delivered_at?: Date | string | null
+  returned_at?: Date | string | null
+  returned_by?: number | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  deleted_at?: Date | string | null
+  is_deleted?: boolean | null
+  deleted_by?: number | null
+  delete_reason?: string | null
+  customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsUncheckedCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesUncheckedCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedCreateNestedManyWithoutPurchaseInput
@@ -2267,6 +2715,11 @@ export type purchasesCreateWithoutWatermarkInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   purchase_serial?: string | null
   number_transferred_from?: string | null
   payment_number?: string | null
@@ -2285,6 +2738,7 @@ export type purchasesCreateWithoutWatermarkInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsCreateNestedManyWithoutPurchaseInput
@@ -2305,6 +2759,11 @@ export type purchasesUncheckedCreateWithoutWatermarkInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   purchase_serial?: string | null
@@ -2328,6 +2787,7 @@ export type purchasesUncheckedCreateWithoutWatermarkInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsUncheckedCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesUncheckedCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedCreateNestedManyWithoutPurchaseInput
@@ -2350,6 +2810,11 @@ export type purchasesCreateWithoutPayment_screenshotInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   purchase_serial?: string | null
   number_transferred_from?: string | null
   payment_number?: string | null
@@ -2368,6 +2833,7 @@ export type purchasesCreateWithoutPayment_screenshotInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsCreateNestedManyWithoutPurchaseInput
@@ -2388,6 +2854,11 @@ export type purchasesUncheckedCreateWithoutPayment_screenshotInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   watermark_id?: number | null
   purchase_serial?: string | null
@@ -2411,6 +2882,7 @@ export type purchasesUncheckedCreateWithoutPayment_screenshotInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsUncheckedCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesUncheckedCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedCreateNestedManyWithoutPurchaseInput
@@ -2465,6 +2937,11 @@ export type purchasesCreateWithoutTeacher_wallet_ledgerInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   purchase_serial?: string | null
   number_transferred_from?: string | null
   payment_number?: string | null
@@ -2483,6 +2960,7 @@ export type purchasesCreateWithoutTeacher_wallet_ledgerInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsCreateNestedManyWithoutPurchaseInput
@@ -2503,6 +2981,11 @@ export type purchasesUncheckedCreateWithoutTeacher_wallet_ledgerInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
@@ -2527,6 +3010,7 @@ export type purchasesUncheckedCreateWithoutTeacher_wallet_ledgerInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsUncheckedCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesUncheckedCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedCreateNestedManyWithoutPurchaseInput
@@ -2554,6 +3038,11 @@ export type purchasesUpdateWithoutTeacher_wallet_ledgerInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number_transferred_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2572,6 +3061,7 @@ export type purchasesUpdateWithoutTeacher_wallet_ledgerInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUpdateManyWithoutPurchaseNestedInput
@@ -2592,6 +3082,11 @@ export type purchasesUncheckedUpdateWithoutTeacher_wallet_ledgerInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2616,6 +3111,7 @@ export type purchasesUncheckedUpdateWithoutTeacher_wallet_ledgerInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUncheckedUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUncheckedUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedUpdateManyWithoutPurchaseNestedInput
@@ -2627,6 +3123,11 @@ export type purchasesCreateWithoutE_booklet_access_code_redemptionsInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   purchase_serial?: string | null
   number_transferred_from?: string | null
   payment_number?: string | null
@@ -2645,6 +3146,7 @@ export type purchasesCreateWithoutE_booklet_access_code_redemptionsInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesCreateNestedManyWithoutPurchasesInput
   teacher_wallet_ledger?: Prisma.teacher_wallet_ledgerCreateNestedManyWithoutPurchaseInput
@@ -2665,6 +3167,11 @@ export type purchasesUncheckedCreateWithoutE_booklet_access_code_redemptionsInpu
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
@@ -2689,6 +3196,7 @@ export type purchasesUncheckedCreateWithoutE_booklet_access_code_redemptionsInpu
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsUncheckedCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesUncheckedCreateNestedManyWithoutPurchasesInput
   teacher_wallet_ledger?: Prisma.teacher_wallet_ledgerUncheckedCreateNestedManyWithoutPurchaseInput
@@ -2716,6 +3224,11 @@ export type purchasesUpdateWithoutE_booklet_access_code_redemptionsInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number_transferred_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2734,6 +3247,7 @@ export type purchasesUpdateWithoutE_booklet_access_code_redemptionsInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUpdateManyWithoutPurchasesNestedInput
   teacher_wallet_ledger?: Prisma.teacher_wallet_ledgerUpdateManyWithoutPurchaseNestedInput
@@ -2754,6 +3268,11 @@ export type purchasesUncheckedUpdateWithoutE_booklet_access_code_redemptionsInpu
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2778,6 +3297,7 @@ export type purchasesUncheckedUpdateWithoutE_booklet_access_code_redemptionsInpu
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUncheckedUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUncheckedUpdateManyWithoutPurchasesNestedInput
   teacher_wallet_ledger?: Prisma.teacher_wallet_ledgerUncheckedUpdateManyWithoutPurchaseNestedInput
@@ -2789,6 +3309,11 @@ export type purchasesCreateWithoutE_booklet_student_purchase_linkInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   purchase_serial?: string | null
   number_transferred_from?: string | null
   payment_number?: string | null
@@ -2807,6 +3332,7 @@ export type purchasesCreateWithoutE_booklet_student_purchase_linkInput = {
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsCreateNestedManyWithoutPurchaseInput
@@ -2827,6 +3353,11 @@ export type purchasesUncheckedCreateWithoutE_booklet_student_purchase_linkInput 
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
@@ -2851,6 +3382,7 @@ export type purchasesUncheckedCreateWithoutE_booklet_student_purchase_linkInput 
   deleted_by?: number | null
   delete_reason?: string | null
   customer_flag?: string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedCreateNestedManyWithoutPurchasesInput
   purchase_items?: Prisma.purchase_itemsUncheckedCreateNestedManyWithoutPurchasesInput
   coupon_usages?: Prisma.coupon_usagesUncheckedCreateNestedManyWithoutPurchasesInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedCreateNestedManyWithoutPurchaseInput
@@ -2878,6 +3410,11 @@ export type purchasesUpdateWithoutE_booklet_student_purchase_linkInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number_transferred_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2896,6 +3433,7 @@ export type purchasesUpdateWithoutE_booklet_student_purchase_linkInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUpdateManyWithoutPurchaseNestedInput
@@ -2916,6 +3454,11 @@ export type purchasesUncheckedUpdateWithoutE_booklet_student_purchase_linkInput 
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2940,6 +3483,7 @@ export type purchasesUncheckedUpdateWithoutE_booklet_student_purchase_linkInput 
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUncheckedUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUncheckedUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedUpdateManyWithoutPurchaseNestedInput
@@ -2952,6 +3496,11 @@ export type purchasesCreateManyUsersInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
@@ -2985,6 +3534,11 @@ export type purchasesCreateManyReceived_by_userInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
@@ -3017,6 +3571,11 @@ export type purchasesCreateManyConfirmed_by_userInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
@@ -3049,6 +3608,11 @@ export type purchasesCreateManyReturned_by_userInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
@@ -3079,6 +3643,11 @@ export type purchasesUpdateWithoutUsersInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number_transferred_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3097,6 +3666,7 @@ export type purchasesUpdateWithoutUsersInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUpdateManyWithoutPurchaseNestedInput
@@ -3116,6 +3686,11 @@ export type purchasesUncheckedUpdateWithoutUsersInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3140,6 +3715,7 @@ export type purchasesUncheckedUpdateWithoutUsersInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUncheckedUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUncheckedUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedUpdateManyWithoutPurchaseNestedInput
@@ -3153,6 +3729,11 @@ export type purchasesUncheckedUpdateManyWithoutUsersInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3184,6 +3765,11 @@ export type purchasesUpdateWithoutReceived_by_userInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number_transferred_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3202,6 +3788,7 @@ export type purchasesUpdateWithoutReceived_by_userInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUpdateManyWithoutPurchaseNestedInput
@@ -3222,6 +3809,11 @@ export type purchasesUncheckedUpdateWithoutReceived_by_userInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3245,6 +3837,7 @@ export type purchasesUncheckedUpdateWithoutReceived_by_userInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUncheckedUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUncheckedUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedUpdateManyWithoutPurchaseNestedInput
@@ -3259,6 +3852,11 @@ export type purchasesUncheckedUpdateManyWithoutReceived_by_userInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3289,6 +3887,11 @@ export type purchasesUpdateWithoutConfirmed_by_userInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number_transferred_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3307,6 +3910,7 @@ export type purchasesUpdateWithoutConfirmed_by_userInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUpdateManyWithoutPurchaseNestedInput
@@ -3327,6 +3931,11 @@ export type purchasesUncheckedUpdateWithoutConfirmed_by_userInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3350,6 +3959,7 @@ export type purchasesUncheckedUpdateWithoutConfirmed_by_userInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUncheckedUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUncheckedUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedUpdateManyWithoutPurchaseNestedInput
@@ -3364,6 +3974,11 @@ export type purchasesUncheckedUpdateManyWithoutConfirmed_by_userInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3394,6 +4009,11 @@ export type purchasesUpdateWithoutReturned_by_userInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number_transferred_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3412,6 +4032,7 @@ export type purchasesUpdateWithoutReturned_by_userInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUpdateManyWithoutPurchaseNestedInput
@@ -3432,6 +4053,11 @@ export type purchasesUncheckedUpdateWithoutReturned_by_userInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3455,6 +4081,7 @@ export type purchasesUncheckedUpdateWithoutReturned_by_userInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUncheckedUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUncheckedUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedUpdateManyWithoutPurchaseNestedInput
@@ -3469,6 +4096,11 @@ export type purchasesUncheckedUpdateManyWithoutReturned_by_userInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -3501,6 +4133,11 @@ export type purchasesCreateManyPayment_methodsInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_screenshot_id?: number | null
   watermark_id?: number | null
   purchase_serial?: string | null
@@ -3531,6 +4168,11 @@ export type purchasesUpdateWithoutPayment_methodsInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number_transferred_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3549,6 +4191,7 @@ export type purchasesUpdateWithoutPayment_methodsInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUpdateManyWithoutPurchaseNestedInput
@@ -3569,6 +4212,11 @@ export type purchasesUncheckedUpdateWithoutPayment_methodsInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3592,6 +4240,7 @@ export type purchasesUncheckedUpdateWithoutPayment_methodsInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUncheckedUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUncheckedUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedUpdateManyWithoutPurchaseNestedInput
@@ -3606,6 +4255,11 @@ export type purchasesUncheckedUpdateManyWithoutPayment_methodsInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3638,6 +4292,11 @@ export type purchasesCreateManyWatermarkInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   payment_screenshot_id?: number | null
   purchase_serial?: string | null
@@ -3670,6 +4329,11 @@ export type purchasesCreateManyPayment_screenshotInput = {
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Date | string | null
+  paid_by?: number | null
+  paid_amount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: string | null
   payment_method_id?: number | null
   watermark_id?: number | null
   purchase_serial?: string | null
@@ -3700,6 +4364,11 @@ export type purchasesUpdateWithoutWatermarkInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number_transferred_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3718,6 +4387,7 @@ export type purchasesUpdateWithoutWatermarkInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUpdateManyWithoutPurchaseNestedInput
@@ -3738,6 +4408,11 @@ export type purchasesUncheckedUpdateWithoutWatermarkInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3761,6 +4436,7 @@ export type purchasesUncheckedUpdateWithoutWatermarkInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUncheckedUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUncheckedUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedUpdateManyWithoutPurchaseNestedInput
@@ -3775,6 +4451,11 @@ export type purchasesUncheckedUpdateManyWithoutWatermarkInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   payment_screenshot_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3805,6 +4486,11 @@ export type purchasesUpdateWithoutPayment_screenshotInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number_transferred_from?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3823,6 +4509,7 @@ export type purchasesUpdateWithoutPayment_screenshotInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUpdateManyWithoutPurchaseNestedInput
@@ -3843,6 +4530,11 @@ export type purchasesUncheckedUpdateWithoutPayment_screenshotInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3866,6 +4558,7 @@ export type purchasesUncheckedUpdateWithoutPayment_screenshotInput = {
   deleted_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   delete_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchase_refunds?: Prisma.purchase_refundsUncheckedUpdateManyWithoutPurchasesNestedInput
   purchase_items?: Prisma.purchase_itemsUncheckedUpdateManyWithoutPurchasesNestedInput
   coupon_usages?: Prisma.coupon_usagesUncheckedUpdateManyWithoutPurchasesNestedInput
   e_booklet_access_code_redemptions?: Prisma.e_booklet_access_code_redemptionsUncheckedUpdateManyWithoutPurchaseNestedInput
@@ -3880,6 +4573,11 @@ export type purchasesUncheckedUpdateManyWithoutPayment_screenshotInput = {
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paid_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paid_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paid_amount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  design_status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   payment_method_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   watermark_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   purchase_serial?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3911,6 +4609,7 @@ export type purchasesUncheckedUpdateManyWithoutPayment_screenshotInput = {
  */
 
 export type PurchasesCountOutputType = {
+  purchase_refunds: number
   purchase_items: number
   coupon_usages: number
   e_booklet_access_code_redemptions: number
@@ -3918,6 +4617,7 @@ export type PurchasesCountOutputType = {
 }
 
 export type PurchasesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  purchase_refunds?: boolean | PurchasesCountOutputTypeCountPurchase_refundsArgs
   purchase_items?: boolean | PurchasesCountOutputTypeCountPurchase_itemsArgs
   coupon_usages?: boolean | PurchasesCountOutputTypeCountCoupon_usagesArgs
   e_booklet_access_code_redemptions?: boolean | PurchasesCountOutputTypeCountE_booklet_access_code_redemptionsArgs
@@ -3932,6 +4632,13 @@ export type PurchasesCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ex
    * Select specific fields to fetch from the PurchasesCountOutputType
    */
   select?: Prisma.PurchasesCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * PurchasesCountOutputType without action
+ */
+export type PurchasesCountOutputTypeCountPurchase_refundsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.purchase_refundsWhereInput
 }
 
 /**
@@ -3970,6 +4677,11 @@ export type purchasesSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   subtotal?: boolean
   discount?: boolean
   total?: boolean
+  cover_fees?: boolean
+  paid_at?: boolean
+  paid_by?: boolean
+  paid_amount?: boolean
+  design_status?: boolean
   payment_method_id?: boolean
   payment_screenshot_id?: boolean
   watermark_id?: boolean
@@ -3994,6 +4706,7 @@ export type purchasesSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   deleted_by?: boolean
   delete_reason?: boolean
   customer_flag?: boolean
+  purchase_refunds?: boolean | Prisma.purchases$purchase_refundsArgs<ExtArgs>
   purchase_items?: boolean | Prisma.purchases$purchase_itemsArgs<ExtArgs>
   coupon_usages?: boolean | Prisma.purchases$coupon_usagesArgs<ExtArgs>
   e_booklet_access_code_redemptions?: boolean | Prisma.purchases$e_booklet_access_code_redemptionsArgs<ExtArgs>
@@ -4016,6 +4729,11 @@ export type purchasesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   subtotal?: boolean
   discount?: boolean
   total?: boolean
+  cover_fees?: boolean
+  paid_at?: boolean
+  paid_by?: boolean
+  paid_amount?: boolean
+  design_status?: boolean
   payment_method_id?: boolean
   payment_screenshot_id?: boolean
   watermark_id?: boolean
@@ -4056,6 +4774,11 @@ export type purchasesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   subtotal?: boolean
   discount?: boolean
   total?: boolean
+  cover_fees?: boolean
+  paid_at?: boolean
+  paid_by?: boolean
+  paid_amount?: boolean
+  design_status?: boolean
   payment_method_id?: boolean
   payment_screenshot_id?: boolean
   watermark_id?: boolean
@@ -4096,6 +4819,11 @@ export type purchasesSelectScalar = {
   subtotal?: boolean
   discount?: boolean
   total?: boolean
+  cover_fees?: boolean
+  paid_at?: boolean
+  paid_by?: boolean
+  paid_amount?: boolean
+  design_status?: boolean
   payment_method_id?: boolean
   payment_screenshot_id?: boolean
   watermark_id?: boolean
@@ -4122,8 +4850,9 @@ export type purchasesSelectScalar = {
   customer_flag?: boolean
 }
 
-export type purchasesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "status" | "subtotal" | "discount" | "total" | "payment_method_id" | "payment_screenshot_id" | "watermark_id" | "purchase_serial" | "number_transferred_from" | "payment_number" | "notes" | "admin_notes" | "admin_note_by" | "has_admin_edits" | "received_at" | "received_by" | "confirmed_at" | "confirmed_by" | "delivered_at" | "returned_at" | "returned_by" | "created_at" | "updated_at" | "deleted_at" | "is_deleted" | "deleted_by" | "delete_reason" | "customer_flag", ExtArgs["result"]["purchases"]>
+export type purchasesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "status" | "subtotal" | "discount" | "total" | "cover_fees" | "paid_at" | "paid_by" | "paid_amount" | "design_status" | "payment_method_id" | "payment_screenshot_id" | "watermark_id" | "purchase_serial" | "number_transferred_from" | "payment_number" | "notes" | "admin_notes" | "admin_note_by" | "has_admin_edits" | "received_at" | "received_by" | "confirmed_at" | "confirmed_by" | "delivered_at" | "returned_at" | "returned_by" | "created_at" | "updated_at" | "deleted_at" | "is_deleted" | "deleted_by" | "delete_reason" | "customer_flag", ExtArgs["result"]["purchases"]>
 export type purchasesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  purchase_refunds?: boolean | Prisma.purchases$purchase_refundsArgs<ExtArgs>
   purchase_items?: boolean | Prisma.purchases$purchase_itemsArgs<ExtArgs>
   coupon_usages?: boolean | Prisma.purchases$coupon_usagesArgs<ExtArgs>
   e_booklet_access_code_redemptions?: boolean | Prisma.purchases$e_booklet_access_code_redemptionsArgs<ExtArgs>
@@ -4160,6 +4889,7 @@ export type purchasesIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type $purchasesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "purchases"
   objects: {
+    purchase_refunds: Prisma.$purchase_refundsPayload<ExtArgs>[]
     purchase_items: Prisma.$purchase_itemsPayload<ExtArgs>[]
     coupon_usages: Prisma.$coupon_usagesPayload<ExtArgs>[]
     e_booklet_access_code_redemptions: Prisma.$e_booklet_access_code_redemptionsPayload<ExtArgs>[]
@@ -4180,6 +4910,11 @@ export type $purchasesPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     subtotal: runtime.Decimal
     discount: runtime.Decimal
     total: runtime.Decimal
+    cover_fees: runtime.Decimal
+    paid_at: Date | null
+    paid_by: number | null
+    paid_amount: runtime.Decimal | null
+    design_status: string | null
     payment_method_id: number | null
     payment_screenshot_id: number | null
     watermark_id: number | null
@@ -4598,6 +5333,7 @@ readonly fields: purchasesFieldRefs;
  */
 export interface Prisma__purchasesClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  purchase_refunds<T extends Prisma.purchases$purchase_refundsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.purchases$purchase_refundsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$purchase_refundsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   purchase_items<T extends Prisma.purchases$purchase_itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.purchases$purchase_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$purchase_itemsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   coupon_usages<T extends Prisma.purchases$coupon_usagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.purchases$coupon_usagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$coupon_usagesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   e_booklet_access_code_redemptions<T extends Prisma.purchases$e_booklet_access_code_redemptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.purchases$e_booklet_access_code_redemptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$e_booklet_access_code_redemptionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4645,6 +5381,11 @@ export interface purchasesFieldRefs {
   readonly subtotal: Prisma.FieldRef<"purchases", 'Decimal'>
   readonly discount: Prisma.FieldRef<"purchases", 'Decimal'>
   readonly total: Prisma.FieldRef<"purchases", 'Decimal'>
+  readonly cover_fees: Prisma.FieldRef<"purchases", 'Decimal'>
+  readonly paid_at: Prisma.FieldRef<"purchases", 'DateTime'>
+  readonly paid_by: Prisma.FieldRef<"purchases", 'Int'>
+  readonly paid_amount: Prisma.FieldRef<"purchases", 'Decimal'>
+  readonly design_status: Prisma.FieldRef<"purchases", 'String'>
   readonly payment_method_id: Prisma.FieldRef<"purchases", 'Int'>
   readonly payment_screenshot_id: Prisma.FieldRef<"purchases", 'Int'>
   readonly watermark_id: Prisma.FieldRef<"purchases", 'Int'>
@@ -5071,6 +5812,30 @@ export type purchasesDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many purchases to delete.
    */
   limit?: number
+}
+
+/**
+ * purchases.purchase_refunds
+ */
+export type purchases$purchase_refundsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the purchase_refunds
+   */
+  select?: Prisma.purchase_refundsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the purchase_refunds
+   */
+  omit?: Prisma.purchase_refundsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.purchase_refundsInclude<ExtArgs> | null
+  where?: Prisma.purchase_refundsWhereInput
+  orderBy?: Prisma.purchase_refundsOrderByWithRelationInput | Prisma.purchase_refundsOrderByWithRelationInput[]
+  cursor?: Prisma.purchase_refundsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Purchase_refundsScalarFieldEnum | Prisma.Purchase_refundsScalarFieldEnum[]
 }
 
 /**

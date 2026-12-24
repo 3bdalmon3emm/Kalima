@@ -424,6 +424,7 @@ export const ModelName = {
   purchases: 'purchases',
   purchase_items: 'purchase_items',
   purchase_item_required_fields: 'purchase_item_required_fields',
+  purchase_refunds: 'purchase_refunds',
   payment_methods: 'payment_methods',
   sample_sections: 'sample_sections',
   images: 'images',
@@ -504,7 +505,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "auth_identities" | "user_analytics" | "user_roles" | "users" | "user_appreciation_pages" | "user_appreciation_comments" | "account_review_settings" | "refresh_tokens" | "assistants" | "government" | "lecturers" | "levels" | "stages" | "level_promotions" | "parent_children" | "parents" | "sites" | "social_media" | "students" | "subjects" | "teachers" | "teaches_at" | "zones" | "email_verification_tokens" | "password_reset_tokens" | "categories" | "product_categories" | "coupons" | "coupon_usages" | "product_required_fields" | "products" | "product_reviews" | "samples" | "required_field_definitions" | "carts" | "cart_items" | "cart_item_required_fields" | "purchases" | "purchase_items" | "purchase_item_required_fields" | "payment_methods" | "sample_sections" | "images" | "e_booklet_templates" | "e_booklet_template_versions" | "e_booklet_hotspots" | "e_booklet_hotspot_presets" | "e_booklet_hotspot_preset_usages" | "e_booklet_purchases" | "e_booklet_template_payment_methods" | "e_booklet_template_required_fields" | "e_booklet_purchase_required_fields" | "e_booklet_terms" | "e_booklet_global_settings" | "e_booklet_instances" | "e_booklet_milestones" | "e_booklet_milestone_achievements" | "e_booklet_teacher_terms_acceptances" | "teacher_wallets" | "teacher_wallet_ledger" | "teacher_wallet_credit_lots" | "teacher_wallet_spend_allocations" | "e_booklet_access_codes" | "e_booklet_access_code_print_templates" | "e_booklet_access_code_print_presets" | "e_booklet_access_code_print_batches" | "e_booklet_access_code_print_batch_codes" | "e_booklet_access_code_redemptions" | "e_booklet_access" | "e_booklet_invites" | "e_booklet_devices" | "e_booklet_device_allowances" | "e_booklet_student_purchase_links" | "e_booklet_invite_redemptions" | "e_booklet_file_assets" | "e_booklet_page_previews" | "e_booklet_audit_logs" | "e_booklet_analytics_events" | "product_gallery" | "product_gallery_videos" | "general_settings" | "notifications" | "qb_media" | "qb_folders" | "qb_folder_levels" | "qb_categories" | "qb_questions" | "qb_question_options" | "qb_matching_items" | "ex_folders" | "ex_exams" | "ex_sections" | "ex_exam_questions" | "ex_draw_rules" | "ex_links" | "ex_attempts" | "ex_attempt_answers" | "ex_answer_files" | "ex_cancelled_questions" | "ex_appeals" | "ex_celebration_sounds" | "ex_teacher_assignments" | "ex_student_overrides" | "teacher_assistants" | "impersonation_logs"
+    modelProps: "auth_identities" | "user_analytics" | "user_roles" | "users" | "user_appreciation_pages" | "user_appreciation_comments" | "account_review_settings" | "refresh_tokens" | "assistants" | "government" | "lecturers" | "levels" | "stages" | "level_promotions" | "parent_children" | "parents" | "sites" | "social_media" | "students" | "subjects" | "teachers" | "teaches_at" | "zones" | "email_verification_tokens" | "password_reset_tokens" | "categories" | "product_categories" | "coupons" | "coupon_usages" | "product_required_fields" | "products" | "product_reviews" | "samples" | "required_field_definitions" | "carts" | "cart_items" | "cart_item_required_fields" | "purchases" | "purchase_items" | "purchase_item_required_fields" | "purchase_refunds" | "payment_methods" | "sample_sections" | "images" | "e_booklet_templates" | "e_booklet_template_versions" | "e_booklet_hotspots" | "e_booklet_hotspot_presets" | "e_booklet_hotspot_preset_usages" | "e_booklet_purchases" | "e_booklet_template_payment_methods" | "e_booklet_template_required_fields" | "e_booklet_purchase_required_fields" | "e_booklet_terms" | "e_booklet_global_settings" | "e_booklet_instances" | "e_booklet_milestones" | "e_booklet_milestone_achievements" | "e_booklet_teacher_terms_acceptances" | "teacher_wallets" | "teacher_wallet_ledger" | "teacher_wallet_credit_lots" | "teacher_wallet_spend_allocations" | "e_booklet_access_codes" | "e_booklet_access_code_print_templates" | "e_booklet_access_code_print_presets" | "e_booklet_access_code_print_batches" | "e_booklet_access_code_print_batch_codes" | "e_booklet_access_code_redemptions" | "e_booklet_access" | "e_booklet_invites" | "e_booklet_devices" | "e_booklet_device_allowances" | "e_booklet_student_purchase_links" | "e_booklet_invite_redemptions" | "e_booklet_file_assets" | "e_booklet_page_previews" | "e_booklet_audit_logs" | "e_booklet_analytics_events" | "product_gallery" | "product_gallery_videos" | "general_settings" | "notifications" | "qb_media" | "qb_folders" | "qb_folder_levels" | "qb_categories" | "qb_questions" | "qb_question_options" | "qb_matching_items" | "ex_folders" | "ex_exams" | "ex_sections" | "ex_exam_questions" | "ex_draw_rules" | "ex_links" | "ex_attempts" | "ex_attempt_answers" | "ex_answer_files" | "ex_cancelled_questions" | "ex_appeals" | "ex_celebration_sounds" | "ex_teacher_assignments" | "ex_student_overrides" | "teacher_assistants" | "impersonation_logs"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3465,6 +3466,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.purchase_item_required_fieldsCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.Purchase_item_required_fieldsCountAggregateOutputType> | number
+        }
+      }
+    }
+    purchase_refunds: {
+      payload: Prisma.$purchase_refundsPayload<ExtArgs>
+      fields: Prisma.purchase_refundsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.purchase_refundsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$purchase_refundsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.purchase_refundsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$purchase_refundsPayload>
+        }
+        findFirst: {
+          args: Prisma.purchase_refundsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$purchase_refundsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.purchase_refundsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$purchase_refundsPayload>
+        }
+        findMany: {
+          args: Prisma.purchase_refundsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$purchase_refundsPayload>[]
+        }
+        create: {
+          args: Prisma.purchase_refundsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$purchase_refundsPayload>
+        }
+        createMany: {
+          args: Prisma.purchase_refundsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.purchase_refundsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$purchase_refundsPayload>[]
+        }
+        delete: {
+          args: Prisma.purchase_refundsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$purchase_refundsPayload>
+        }
+        update: {
+          args: Prisma.purchase_refundsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$purchase_refundsPayload>
+        }
+        deleteMany: {
+          args: Prisma.purchase_refundsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.purchase_refundsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.purchase_refundsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$purchase_refundsPayload>[]
+        }
+        upsert: {
+          args: Prisma.purchase_refundsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$purchase_refundsPayload>
+        }
+        aggregate: {
+          args: Prisma.Purchase_refundsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePurchase_refunds>
+        }
+        groupBy: {
+          args: Prisma.purchase_refundsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Purchase_refundsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.purchase_refundsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Purchase_refundsCountAggregateOutputType> | number
         }
       }
     }
@@ -8697,7 +8772,8 @@ export const ProductsScalarFieldEnum = {
   deleted_at: 'deleted_at',
   is_deleted: 'is_deleted',
   deleted_by: 'deleted_by',
-  perks: 'perks'
+  perks: 'perks',
+  is_design_product: 'is_design_product'
 } as const
 
 export type ProductsScalarFieldEnum = (typeof ProductsScalarFieldEnum)[keyof typeof ProductsScalarFieldEnum]
@@ -8741,6 +8817,7 @@ export const Required_field_definitionsScalarFieldEnum = {
   label: 'label',
   field_type: 'field_type',
   active: 'active',
+  is_design: 'is_design',
   created_at: 'created_at',
   updated_at: 'updated_at',
   deleted_at: 'deleted_at',
@@ -8756,6 +8833,7 @@ export const CartsScalarFieldEnum = {
   status: 'status',
   subtotal: 'subtotal',
   discount: 'discount',
+  cover_fees: 'cover_fees',
   total: 'total',
   created_at: 'created_at',
   updated_at: 'updated_at',
@@ -8776,6 +8854,9 @@ export const Cart_itemsScalarFieldEnum = {
   final_price: 'final_price',
   discount: 'discount',
   required_fields_filled: 'required_fields_filled',
+  cover_mode: 'cover_mode',
+  design_item_id: 'design_item_id',
+  cover_fee: 'cover_fee',
   created_at: 'created_at',
   updated_at: 'updated_at',
   deleted_at: 'deleted_at',
@@ -8804,6 +8885,11 @@ export const PurchasesScalarFieldEnum = {
   subtotal: 'subtotal',
   discount: 'discount',
   total: 'total',
+  cover_fees: 'cover_fees',
+  paid_at: 'paid_at',
+  paid_by: 'paid_by',
+  paid_amount: 'paid_amount',
+  design_status: 'design_status',
   payment_method_id: 'payment_method_id',
   payment_screenshot_id: 'payment_screenshot_id',
   watermark_id: 'watermark_id',
@@ -8840,6 +8926,16 @@ export const Purchase_itemsScalarFieldEnum = {
   price_at_purchase: 'price_at_purchase',
   discount: 'discount',
   required_fields_filled: 'required_fields_filled',
+  cover_mode: 'cover_mode',
+  design_item_id: 'design_item_id',
+  cover_fee: 'cover_fee',
+  is_design: 'is_design',
+  design_number: 'design_number',
+  final_design_key: 'final_design_key',
+  final_design_name: 'final_design_name',
+  final_design_mime: 'final_design_mime',
+  final_design_by: 'final_design_by',
+  final_design_at: 'final_design_at',
   final_price: 'final_price',
   quantity: 'quantity',
   coupon_id: 'coupon_id',
@@ -8862,6 +8958,20 @@ export const Purchase_item_required_fieldsScalarFieldEnum = {
 } as const
 
 export type Purchase_item_required_fieldsScalarFieldEnum = (typeof Purchase_item_required_fieldsScalarFieldEnum)[keyof typeof Purchase_item_required_fieldsScalarFieldEnum]
+
+
+export const Purchase_refundsScalarFieldEnum = {
+  id: 'id',
+  purchase_id: 'purchase_id',
+  amount: 'amount',
+  suggested_amount: 'suggested_amount',
+  reason: 'reason',
+  changes: 'changes',
+  created_by: 'created_by',
+  created_at: 'created_at'
+} as const
+
+export type Purchase_refundsScalarFieldEnum = (typeof Purchase_refundsScalarFieldEnum)[keyof typeof Purchase_refundsScalarFieldEnum]
 
 
 export const Payment_methodsScalarFieldEnum = {
@@ -9571,6 +9681,7 @@ export const General_settingsScalarFieldEnum = {
   id: 'id',
   whatsapp_receiving_number: 'whatsapp_receiving_number',
   whatsapp_sending_number: 'whatsapp_sending_number',
+  cover_change_fee: 'cover_change_fee',
   updated_at: 'updated_at'
 } as const
 
@@ -10240,6 +10351,20 @@ export type ListEnumfield_type_enumFieldRefInput<$PrismaModel> = FieldRefInputTy
 
 
 /**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
  * Reference to a field of type 'image_mime_type_enum'
  */
 export type Enumimage_mime_type_enumFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'image_mime_type_enum'>
@@ -10264,20 +10389,6 @@ export type Enume_booklet_template_status_enumFieldRefInput<$PrismaModel> = Fiel
  * Reference to a field of type 'e_booklet_template_status_enum[]'
  */
 export type ListEnume_booklet_template_status_enumFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'e_booklet_template_status_enum[]'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -10793,6 +10904,7 @@ export type GlobalOmitConfig = {
   purchases?: Prisma.purchasesOmit
   purchase_items?: Prisma.purchase_itemsOmit
   purchase_item_required_fields?: Prisma.purchase_item_required_fieldsOmit
+  purchase_refunds?: Prisma.purchase_refundsOmit
   payment_methods?: Prisma.payment_methodsOmit
   sample_sections?: Prisma.sample_sectionsOmit
   images?: Prisma.imagesOmit

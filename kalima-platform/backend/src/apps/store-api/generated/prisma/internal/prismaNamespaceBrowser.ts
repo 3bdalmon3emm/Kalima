@@ -91,6 +91,7 @@ export const ModelName = {
   purchases: 'purchases',
   purchase_items: 'purchase_items',
   purchase_item_required_fields: 'purchase_item_required_fields',
+  purchase_refunds: 'purchase_refunds',
   payment_methods: 'payment_methods',
   sample_sections: 'sample_sections',
   images: 'images',
@@ -554,7 +555,8 @@ export const ProductsScalarFieldEnum = {
   deleted_at: 'deleted_at',
   is_deleted: 'is_deleted',
   deleted_by: 'deleted_by',
-  perks: 'perks'
+  perks: 'perks',
+  is_design_product: 'is_design_product'
 } as const
 
 export type ProductsScalarFieldEnum = (typeof ProductsScalarFieldEnum)[keyof typeof ProductsScalarFieldEnum]
@@ -598,6 +600,7 @@ export const Required_field_definitionsScalarFieldEnum = {
   label: 'label',
   field_type: 'field_type',
   active: 'active',
+  is_design: 'is_design',
   created_at: 'created_at',
   updated_at: 'updated_at',
   deleted_at: 'deleted_at',
@@ -613,6 +616,7 @@ export const CartsScalarFieldEnum = {
   status: 'status',
   subtotal: 'subtotal',
   discount: 'discount',
+  cover_fees: 'cover_fees',
   total: 'total',
   created_at: 'created_at',
   updated_at: 'updated_at',
@@ -633,6 +637,9 @@ export const Cart_itemsScalarFieldEnum = {
   final_price: 'final_price',
   discount: 'discount',
   required_fields_filled: 'required_fields_filled',
+  cover_mode: 'cover_mode',
+  design_item_id: 'design_item_id',
+  cover_fee: 'cover_fee',
   created_at: 'created_at',
   updated_at: 'updated_at',
   deleted_at: 'deleted_at',
@@ -661,6 +668,11 @@ export const PurchasesScalarFieldEnum = {
   subtotal: 'subtotal',
   discount: 'discount',
   total: 'total',
+  cover_fees: 'cover_fees',
+  paid_at: 'paid_at',
+  paid_by: 'paid_by',
+  paid_amount: 'paid_amount',
+  design_status: 'design_status',
   payment_method_id: 'payment_method_id',
   payment_screenshot_id: 'payment_screenshot_id',
   watermark_id: 'watermark_id',
@@ -697,6 +709,16 @@ export const Purchase_itemsScalarFieldEnum = {
   price_at_purchase: 'price_at_purchase',
   discount: 'discount',
   required_fields_filled: 'required_fields_filled',
+  cover_mode: 'cover_mode',
+  design_item_id: 'design_item_id',
+  cover_fee: 'cover_fee',
+  is_design: 'is_design',
+  design_number: 'design_number',
+  final_design_key: 'final_design_key',
+  final_design_name: 'final_design_name',
+  final_design_mime: 'final_design_mime',
+  final_design_by: 'final_design_by',
+  final_design_at: 'final_design_at',
   final_price: 'final_price',
   quantity: 'quantity',
   coupon_id: 'coupon_id',
@@ -719,6 +741,20 @@ export const Purchase_item_required_fieldsScalarFieldEnum = {
 } as const
 
 export type Purchase_item_required_fieldsScalarFieldEnum = (typeof Purchase_item_required_fieldsScalarFieldEnum)[keyof typeof Purchase_item_required_fieldsScalarFieldEnum]
+
+
+export const Purchase_refundsScalarFieldEnum = {
+  id: 'id',
+  purchase_id: 'purchase_id',
+  amount: 'amount',
+  suggested_amount: 'suggested_amount',
+  reason: 'reason',
+  changes: 'changes',
+  created_by: 'created_by',
+  created_at: 'created_at'
+} as const
+
+export type Purchase_refundsScalarFieldEnum = (typeof Purchase_refundsScalarFieldEnum)[keyof typeof Purchase_refundsScalarFieldEnum]
 
 
 export const Payment_methodsScalarFieldEnum = {
@@ -1428,6 +1464,7 @@ export const General_settingsScalarFieldEnum = {
   id: 'id',
   whatsapp_receiving_number: 'whatsapp_receiving_number',
   whatsapp_sending_number: 'whatsapp_sending_number',
+  cover_change_fee: 'cover_change_fee',
   updated_at: 'updated_at'
 } as const
 

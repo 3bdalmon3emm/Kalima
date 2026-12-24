@@ -22,6 +22,7 @@ import {
 } from "./cartCache.service";
 import { validatePaymentForCheckout } from "./checkout-validation.service";
 import { couponService } from "./coupon.service";
+import { generalSettingsService } from "./general-settings.service";
 import type { Prisma, purchases } from "../generated/prisma/client";
 import type { CreatePurchaseDto } from "../dtos/purchase.dto";
 
@@ -32,6 +33,7 @@ type CartItemWithRelations = Prisma.cart_itemsGetPayload<{
 const cartWithItemsQueryInclude = {
   cart_items: {
     where: { deleted_at: null },
+    orderBy: { id: "asc" },
     select: {
       id: true,
       cart_id: true,
@@ -42,12 +44,16 @@ const cartWithItemsQueryInclude = {
       final_price: true,
       discount: true,
       required_fields_filled: true,
+      cover_mode: true,
+      design_item_id: true,
+      cover_fee: true,
       created_at: true,
       updated_at: true,
       products: {
         select: {
           id: true,
           title: true,
+          is_design_product: true,
           description: true,
           price: true,
           price_after_discount: true,
@@ -94,7 +100,27 @@ type CalcCartItem = {
   discount?: number | Prisma.Decimal | null;
   coupon_id?: number | null;
   required_fields?: { field_definition_id: number; value: string }[];
+  cover_fee?: number | Prisma.Decimal | null;
 };
+
+/** How a booklet's cover is changed; null keeps the original cover. */
+type CoverMode = "own" | "order_design" | null;
+type CartStatus = "active" | "fastbuy";
+
+/** Most copies of one design that can be added in a single request. */
+const MAX_DESIGNS_PER_ADD = 20;
+
+function cacheKeyFor(user_id: number, cartStatus: CartStatus) {
+  return (cartStatus === "fastbuy" ? `fastbuy:${user_id}` : user_id) as any;
+}
+
+/** A product field that asks for a booklet cover (not on design products). */
+function isCoverField(
+  def: { is_design?: boolean | null; field_type?: string | null } | null | undefined,
+  isDesignProduct: boolean,
+): boolean {
+  return !isDesignProduct && !!def?.is_design && def.field_type === "image";
+}
 
 class CartService {
   // ============================================
@@ -198,8 +224,8 @@ class CartService {
       },
     });
 
-    await invalidateCartCache(user_id);
     await this.#recalculateAndSaveCart(cart.id);
+    await invalidateCartCache(cacheKeyFor(user_id, cartStatus));
     return { success: true };
   }
   constructor(private db: PrismaClient = prisma) {}
@@ -294,7 +320,7 @@ class CartService {
             field_definition_id: true,
             is_required: true,
             required_field_definitions: {
-              select: { label: true, field_type: true },
+              select: { label: true, field_type: true, is_design: true },
             },
           },
         })
@@ -333,6 +359,16 @@ class CartService {
       }
     }
 
+    // The designs in this cart, numbered in the order they were added.
+    const design_items = cart.cart_items
+      .filter((i) => i.products?.is_design_product)
+      .map((i, index) => ({
+        cart_item_id: i.id,
+        number: index + 1,
+        title: i.products.title,
+      }));
+    const designNumber = new Map(design_items.map((d) => [d.cart_item_id, d.number]));
+
     // Merge into each cart item
     const enrichedItems = cart.cart_items.map((item) => {
       const defs = fieldsByProduct.get(item.product_id) ?? [];
@@ -342,7 +378,7 @@ class CartService {
         filledMap.set(f.field_definition_id, f.value);
       }
 
-      const cart_item_required_fields = defs.map((def) => {
+      const allFields = defs.map((def) => {
         let val = filledMap.get(def.field_definition_id) ?? null;
         if (typeof val === "string" && val.trim() === "") {
           val = null;
@@ -366,16 +402,58 @@ class CartService {
         };
       });
 
-      // Recalculate required_fields_filled dynamically
-      const required_fields_filled = cart_item_required_fields.every((f) => {
-        if (!f.is_required) return true;
-        return f.value !== null;
-      });
+      // The cover fields are a choice of their own, not ordinary fields.
+      const isDesignProduct = !!item.products?.is_design_product;
+      const isCover = (f: (typeof allFields)[number]) =>
+        isCoverField(f.required_field_definitions, isDesignProduct);
+      const cart_item_required_fields = allFields.filter((f) => !isCover(f));
+      const coverFields = allFields.filter(isCover);
 
-      return { ...item, cart_item_required_fields, required_fields_filled };
+      let cover: null | {
+        mode: CoverMode;
+        design_item_id: number | null;
+        fee: number;
+        is_required: boolean;
+        needs_choice: boolean;
+        fields: typeof coverFields;
+      } = null;
+      if (coverFields.length > 0) {
+        const usesDesign =
+          item.cover_mode === "order_design" &&
+          item.design_item_id !== null &&
+          designNumber.has(item.design_item_id);
+        const hasOwn = coverFields.some((f) => f.value !== null);
+        const mode: CoverMode = usesDesign ? "order_design" : hasOwn ? "own" : null;
+        cover = {
+          mode,
+          design_item_id: usesDesign ? item.design_item_id : null,
+          fee: Number(item.cover_fee || 0),
+          is_required: coverFields.some((f) => f.is_required),
+          needs_choice:
+            mode !== "order_design" &&
+            coverFields.some((f) => f.is_required && f.value === null),
+          fields: coverFields,
+        };
+      }
+
+      // Recalculate required_fields_filled dynamically
+      const required_fields_filled =
+        !cover?.needs_choice &&
+        cart_item_required_fields.every((f) => {
+          if (!f.is_required) return true;
+          return f.value !== null;
+        });
+
+      return {
+        ...item,
+        cart_item_required_fields,
+        required_fields_filled,
+        cover,
+        design_number: designNumber.get(item.id) ?? null,
+      };
     });
 
-    return { ...cart, cart_items: enrichedItems };
+    return { ...cart, cart_items: enrichedItems, design_items };
   }
 
   // ============================================
@@ -406,6 +484,7 @@ class CartService {
         price: true,
         price_after_discount: true,
         release_at: true,
+        is_design_product: true,
       },
     });
     if (!product) throw new NotFoundError("Product not found");
@@ -424,15 +503,37 @@ class CartService {
       Number(product.price_after_discount),
     );
 
+    // Every design is a line of its own ("design 1", "design 2"), so each one
+    // can be filled in, used on booklets, delivered and cancelled separately.
+    if (product.is_design_product && dto.quantity > MAX_DESIGNS_PER_ADD) {
+      throw new BadRequestError(
+        `At most ${MAX_DESIGNS_PER_ADD} designs can be added at once`,
+      );
+    }
+    if (product.is_design_product && dto.quantity > 1) {
+      await this.db.cart_items.createMany({
+        data: Array.from({ length: dto.quantity - 1 }, () => ({
+          cart_id: cart!.id,
+          product_id: dto.product_id,
+          quantity: 1,
+          price_at_add,
+          final_price: price_at_add,
+        })),
+      });
+    }
+    const addQuantity = product.is_design_product ? 1 : dto.quantity;
+
     // Use findFirst + conditional upsert to reduce roundtrips
-    const existing = await this.db.cart_items.findFirst({
-      where: {
-        cart_id: cart.id,
-        product_id: dto.product_id,
-        deleted_at: null,
-      },
-      select: { id: true, quantity: true },
-    });
+    const existing = product.is_design_product
+      ? null
+      : await this.db.cart_items.findFirst({
+          where: {
+            cart_id: cart.id,
+            product_id: dto.product_id,
+            deleted_at: null,
+          },
+          select: { id: true, quantity: true },
+        });
 
     const cartItem = existing
       ? await this.db.cart_items.update({
@@ -443,9 +544,9 @@ class CartService {
           data: {
             cart_id: cart.id,
             product_id: dto.product_id,
-            quantity: dto.quantity,
+            quantity: addQuantity,
             price_at_add: price_at_add,
-            final_price: Number(price_at_add) * dto.quantity,
+            final_price: Number(price_at_add) * addQuantity,
           },
         });
 
@@ -597,6 +698,7 @@ class CartService {
           id: true,
           price: true,
           price_after_discount: true,
+          is_design_product: true,
         },
       }),
       cartItem.coupon_id
@@ -612,6 +714,9 @@ class CartService {
 
     if (!product) {
       throw new NotFoundError("Product not found");
+    }
+    if (product.is_design_product && dto.quantity !== 1) {
+      throw new BadRequestError("Add another design to the cart instead of raising its quantity");
     }
     if (cartItem.coupon_id && !coupon) {
       throw new NotFoundError("Coupon not found");
@@ -672,6 +777,7 @@ class CartService {
           total: 0,
           subtotal: 0,
           discount: 0,
+          cover_fees: 0,
           status: cartStatus,
         },
       }),
@@ -683,8 +789,10 @@ class CartService {
     return {
       ...cart,
       cart_items: [],
+      design_items: [],
       subtotal: 0,
       discount: 0,
+      cover_fees: 0,
       total: 0,
     } as unknown as CartWithItems;
   }
@@ -714,7 +822,7 @@ class CartService {
         is_deleted: false,
         purchases: {
           user_id: userId,
-          status: { in: ["pending", "received", "confirmed", "delivered"] },
+          status: { in: ["pending", "paid", "received", "confirmed", "delivered"] },
           is_deleted: false,
         },
       },
@@ -759,85 +867,28 @@ class CartService {
 
     const subtotal = this.#calculateSubtotal(cart.cart_items);
     const discount = this.#calculateDiscount(cart.cart_items);
-    const total = this.#calculateTotal(subtotal, discount);
+    const total = this.#calculateTotal(subtotal, discount, this.#calculateCoverFees(cart.cart_items));
     const commonRequiredFields =
       total > 0 ? ["numberTransferredFrom", "paymentScreenShot"] : [];
 
-    const productIds = cart.cart_items.map((i) => i.product_id);
-    const cartItemIds = cart.cart_items.map((i) => i.id);
-
-    const [allProductRequiredFields, allFilledFields] = await Promise.all([
-      this.db.product_required_fields?.findMany
-        ? this.db.product_required_fields.findMany({
-            where: {
-              product_id: { in: productIds },
-              is_required: true,
-              active: true,
-            },
-            include: { required_field_definitions: true },
-          })
-        : Promise.resolve([]),
-      this.db.cart_item_required_fields?.findMany
-        ? this.db.cart_item_required_fields.findMany({
-            where: { cart_item_id: { in: cartItemIds } },
-            select: { cart_item_id: true, field_definition_id: true },
-          })
-        : Promise.resolve([]),
-    ]);
-
-    const requiredByProduct = new Map<
-      number,
-      Array<{
-        field_definition_id: number;
-        required_field_definitions: {
-          id: number;
-          label: string;
-          field_type: string;
-        } | null;
-      }>
-    >();
-    for (const rf of allProductRequiredFields || []) {
-      const list = requiredByProduct.get(rf.product_id) ?? [];
-      list.push(rf);
-      requiredByProduct.set(rf.product_id, list);
-    }
-
-    const filledByCartItem = new Map<number, Set<number>>();
-    for (const f of allFilledFields || []) {
-      const set = filledByCartItem.get(f.cart_item_id) ?? new Set<number>();
-      set.add(f.field_definition_id);
-      filledByCartItem.set(f.cart_item_id, set);
-    }
-
-    const itemsMissingFields: Array<{
-      cart_item_id: number;
-      product_id: number;
-      product_name: string;
-      missing_fields: Array<{ id: number; label: string; field_type: string }>;
-    }> = [];
-
-    for (const item of cart.cart_items) {
-      const requiredFields = requiredByProduct.get(item.product_id) ?? [];
-      if (requiredFields.length === 0) continue;
-
-      const filledSet = filledByCartItem.get(item.id) ?? new Set();
-      const missing = requiredFields.filter(
-        (rf) => !filledSet.has(rf.field_definition_id),
-      );
-      if (missing.length > 0) {
-        itemsMissingFields.push({
-          cart_item_id: item.id,
-          product_id: item.product_id,
-          product_name:
-            (item.products as any)?.title ?? (item.products as any)?.name ?? "",
-          missing_fields: missing.map((m) => ({
-            id: m.required_field_definitions?.id ?? 0,
-            label: m.required_field_definitions?.label ?? "",
-            field_type: m.required_field_definitions?.field_type ?? "text",
+    // The cart already carries every field with its value and the cover choice.
+    const itemsMissingFields = cart.cart_items
+      .map((item: any) => ({
+        cart_item_id: item.id,
+        product_id: item.product_id,
+        product_name: item.products?.title ?? "",
+        missing_fields: [
+          ...(item.cart_item_required_fields ?? []),
+          ...(item.cover?.needs_choice ? item.cover.fields : []),
+        ]
+          .filter((f: any) => f.is_required && f.value === null)
+          .map((f: any) => ({
+            id: f.field_definition_id,
+            label: f.required_field_definitions?.label ?? "",
+            field_type: f.required_field_definitions?.field_type ?? "text",
           })),
-        });
-      }
-    }
+      }))
+      .filter((item: any) => item.missing_fields.length > 0);
 
     return {
       hasBooks,
@@ -879,7 +930,8 @@ class CartService {
     // 3. Calculate totals (subtotal, discount, total, item count)
     const subtotal = this.#calculateSubtotal(cart.cart_items);
     const discount = this.#calculateDiscount(cart.cart_items);
-    const total = this.#calculateTotal(subtotal, discount);
+    const coverFees = this.#calculateCoverFees(cart.cart_items);
+    const total = this.#calculateTotal(subtotal, discount, coverFees);
     const itemCount = this.#calculateItemCount(cart.cart_items);
     const isFreeOrder = total <= 0;
 
@@ -915,7 +967,14 @@ class CartService {
     for (const item of cart.cart_items) {
       const unitPrice = Number(item.price_at_add);
       const itemDiscount = Number(item.discount || 0);
-      const required_fields = (item.cart_item_required_fields || [])
+      const cover = (item as any).cover as
+        | { mode: CoverMode; design_item_id: number | null; fields: typeof item.cart_item_required_fields }
+        | null
+        | undefined;
+      const required_fields = [
+        ...(item.cart_item_required_fields || []),
+        ...(cover?.mode === "own" ? cover.fields : []),
+      ]
         .filter(
           (rf) =>
             rf.value !== null && rf.value !== undefined && rf.value !== "",
@@ -933,6 +992,11 @@ class CartService {
         final_price: Number(item.final_price || 0),
         coupon_id: (item as any).coupon_id || null, // handle missing strict type temporarily
         required_fields,
+        cart_item_id: item.id,
+        is_design: !!item.products?.is_design_product,
+        cover_mode: cover?.mode ?? null,
+        design_cart_item_id: cover?.design_item_id ?? null,
+        cover_fee: Number(item.cover_fee || 0),
       });
     }
 
@@ -943,6 +1007,7 @@ class CartService {
       items: flattenedItems,
       subtotal,
       discount,
+      cover_fees: coverFees,
       total,
       notes: dto.notes,
       number_transferred_from: isFreeOrder
@@ -998,6 +1063,7 @@ class CartService {
           status: "checked_out",
           subtotal,
           discount,
+          cover_fees: coverFees,
           total,
         },
       });
@@ -1079,8 +1145,12 @@ class CartService {
     return cartItems.reduce((sum, item) => sum + Number(item.discount || 0), 0);
   }
 
-  #calculateTotal(subtotal: number, discount: number): number {
-    return Math.max(0, subtotal - discount);
+  #calculateCoverFees(cartItems: CalcCartItem[]): number {
+    return cartItems.reduce((sum, item) => sum + Number(item.cover_fee || 0), 0);
+  }
+
+  #calculateTotal(subtotal: number, discount: number, coverFees: number): number {
+    return Math.max(0, subtotal - discount) + coverFees;
   }
 
   #calculateItemCount(cartItems: CalcCartItem[]): number {
@@ -1149,14 +1219,200 @@ class CartService {
       );
     }
 
+    await this.#refreshCovers(updatedCartItems);
+
     const subtotal = this.#calculateSubtotal(updatedCartItems);
     const discount = this.#calculateDiscount(updatedCartItems);
-    const total = this.#calculateTotal(subtotal, discount);
+    const cover_fees = this.#calculateCoverFees(updatedCartItems);
+    const total = this.#calculateTotal(subtotal, discount, cover_fees);
 
     await this.db.carts.update({
       where: { id: cart_id },
-      data: { subtotal, discount, total },
+      data: { subtotal, discount, cover_fees, total },
     });
+  }
+
+  /**
+   * Settles each line's cover: a booklet with the customer's own image pays the
+   * change fee once, one that uses a design of this cart pays nothing, and one
+   * whose design left the cart goes back to "no choice". Updates the rows and
+   * the passed items.
+   */
+  async #refreshCovers(
+    items: Array<{
+      id: number;
+      product_id: number;
+      cover_mode: string | null;
+      design_item_id: number | null;
+      cover_fee: Prisma.Decimal | number;
+    }>,
+  ): Promise<void> {
+    if (items.length === 0) return;
+    const [products, ownImages, settings] = await Promise.all([
+      this.db.products.findMany({
+        where: { id: { in: [...new Set(items.map((i) => i.product_id))] } },
+        select: {
+          id: true,
+          is_design_product: true,
+          product_required_fields: {
+            where: {
+              active: true,
+              required_field_definitions: { is_design: true, field_type: "image" },
+            },
+            select: { field_definition_id: true },
+          },
+        },
+      }),
+      this.db.cart_item_required_fields.findMany({
+        where: {
+          cart_item_id: { in: items.map((i) => i.id) },
+          required_field_definitions: { is_design: true, field_type: "image" },
+        },
+        select: { cart_item_id: true, field_definition_id: true, value: true },
+      }),
+      generalSettingsService.getSettings(),
+    ]);
+    const productOf = new Map(products.map((p) => [p.id, p]));
+    const designIds = new Set(
+      items.filter((i) => productOf.get(i.product_id)?.is_design_product).map((i) => i.id),
+    );
+    const fee = Number(settings.cover_change_fee || 0);
+
+    for (const item of items) {
+      const product = productOf.get(item.product_id);
+      const coverFieldIds = new Set(
+        product?.is_design_product
+          ? []
+          : (product?.product_required_fields ?? []).map((f) => f.field_definition_id),
+      );
+      const usesDesign =
+        coverFieldIds.size > 0 &&
+        item.cover_mode === "order_design" &&
+        item.design_item_id !== null &&
+        designIds.has(item.design_item_id);
+      const hasOwn = ownImages.some(
+        (f) =>
+          f.cart_item_id === item.id &&
+          coverFieldIds.has(f.field_definition_id) &&
+          f.value.trim() !== "",
+      );
+      const next = {
+        cover_mode: usesDesign ? "order_design" : hasOwn ? "own" : null,
+        design_item_id: usesDesign ? item.design_item_id : null,
+        cover_fee: !usesDesign && hasOwn ? fee : 0,
+      };
+      if (
+        next.cover_mode !== item.cover_mode ||
+        next.design_item_id !== item.design_item_id ||
+        next.cover_fee !== Number(item.cover_fee || 0)
+      ) {
+        await this.db.cart_items.update({ where: { id: item.id }, data: next });
+        Object.assign(item, next);
+      }
+    }
+  }
+
+  // ============================================
+  // COVER CHOICE OF A BOOKLET
+  // ============================================
+  /**
+   * "own" stores the customer's image, "order_design" links a design of the
+   * same cart, "none" goes back to the original cover. Returns the fresh cart.
+   */
+  async setCartItemCover(
+    user_id: number,
+    dto: { cart_item_id: number; mode: "own" | "order_design" | "none"; design_item_id?: number; field_definition_id?: number },
+    file?: Express.Multer.File,
+    cartStatus: CartStatus = "active",
+  ) {
+    const [item, cart] = await Promise.all([
+      this.db.cart_items.findUnique({
+        where: { id: dto.cart_item_id },
+        include: {
+          carts: { select: { user_id: true, status: true } },
+          products: {
+            select: {
+              is_design_product: true,
+              product_required_fields: {
+                where: { active: true },
+                select: {
+                  field_definition_id: true,
+                  required_field_definitions: { select: { is_design: true, field_type: true } },
+                },
+              },
+            },
+          },
+        },
+      }),
+      this.db.carts.findFirst({ where: { user_id, status: cartStatus }, select: { id: true } }),
+    ]);
+    if (!item || item.deleted_at || !cart || item.cart_id !== cart.id) {
+      throw new NotFoundError("Cart item not found in user's cart");
+    }
+    const coverFieldIds = item.products.product_required_fields
+      .filter((f) => isCoverField(f.required_field_definitions, item.products.is_design_product))
+      .map((f) => f.field_definition_id);
+    if (coverFieldIds.length === 0) {
+      throw new BadRequestError("This product has no cover to change");
+    }
+
+    if (dto.mode === "own") {
+      if (!file) throw new BadRequestError("Image file is required");
+      const fieldId = dto.field_definition_id ?? coverFieldIds[0];
+      if (!coverFieldIds.includes(fieldId)) {
+        throw new BadRequestError("This product has no cover to change");
+      }
+      // Kept exactly as sent: this image goes to print.
+      const image = await imageService.uploadImage(file);
+      const key = { cart_item_id: item.id, field_definition_id: fieldId };
+      // Not an upsert: some databases were created without the unique key.
+      const updated = await this.db.cart_item_required_fields.updateMany({
+        where: key,
+        data: { value: String(image.id), updated_at: new Date() },
+      });
+      if (updated.count === 0) {
+        await this.db.cart_item_required_fields.create({
+          data: { ...key, value: String(image.id) },
+        });
+      }
+      await this.db.cart_items.update({
+        where: { id: item.id },
+        data: { cover_mode: "own", design_item_id: null },
+      });
+    } else {
+      let design_item_id: number | null = null;
+      if (dto.mode === "order_design") {
+        const design = dto.design_item_id
+          ? await this.db.cart_items.findFirst({
+              where: {
+                id: dto.design_item_id,
+                cart_id: cart.id,
+                deleted_at: null,
+                products: { is_design_product: true },
+              },
+              select: { id: true },
+            })
+          : null;
+        if (!design) throw new BadRequestError("This design is not in your cart");
+        design_item_id = design.id;
+      }
+      await this.db.$transaction([
+        this.db.cart_item_required_fields.deleteMany({
+          where: { cart_item_id: item.id, field_definition_id: { in: coverFieldIds } },
+        }),
+        this.db.cart_items.update({
+          where: { id: item.id },
+          data: {
+            cover_mode: dto.mode === "order_design" ? "order_design" : null,
+            design_item_id,
+          },
+        }),
+      ]);
+    }
+
+    await this.#recalculateAndSaveCart(cart.id);
+    await invalidateCartCache(cacheKeyFor(user_id, cartStatus));
+    return this.getActiveCartByUser(user_id, cartStatus);
   }
 
   // ============================================
@@ -1180,6 +1436,7 @@ class CartService {
     const product = await this.db.products.findUnique({
       where: { id: cartItem.product_id },
       select: {
+        is_design_product: true,
         product_required_fields: {
           select: { id: true, field_definition_id: true, is_required: true },
         },
@@ -1193,14 +1450,19 @@ class CartService {
     );
     const defs = await this.db.required_field_definitions.findMany({
       where: { id: { in: defIds } },
-      select: { id: true, field_type: true },
+      select: { id: true, field_type: true, is_design: true },
     });
     const defMap = new Map<number, FieldType>();
     for (const d of defs) defMap.set(d.id, d.field_type as FieldType);
+    const coverDefIds = new Set(
+      defs.filter((d) => isCoverField(d, product.is_design_product)).map((d) => d.id),
+    );
 
     // Build field values
     const operations: Promise<unknown>[] = [];
     for (const f of dto.required_fields) {
+      // The cover is chosen through setCartItemCover only.
+      if (coverDefIds.has(f.required_field_definition_id)) continue;
       const is_required = product.product_required_fields.find(
         (x) => x.field_definition_id === f.required_field_definition_id,
       )?.is_required;
@@ -1276,7 +1538,7 @@ class CartService {
       data: { required_fields_filled: isFilled },
     });
 
-    await invalidateCartCache(user_id);
+    await invalidateCartCache(cacheKeyFor(user_id, cartStatus));
     return { success: true };
   }
 
@@ -1292,7 +1554,10 @@ class CartService {
     if (!file) throw new BadRequestError("Image file is required");
 
     const [cartItem, cart] = await Promise.all([
-      this.db.cart_items.findUnique({ where: { id: dto.cart_item_id } }),
+      this.db.cart_items.findUnique({
+        where: { id: dto.cart_item_id },
+        include: { products: { select: { is_design_product: true } } },
+      }),
       this.getActiveCartByUser(user_id, cartStatus),
     ]);
     if (!cartItem) throw new NotFoundError("Cart item not found");
@@ -1301,10 +1566,19 @@ class CartService {
 
     const def = await this.db.required_field_definitions.findUnique({
       where: { id: dto.required_field_definition_id },
-      select: { id: true, field_type: true },
+      select: { id: true, field_type: true, is_design: true },
     });
 
     if (!def) throw new NotFoundError("Required field definition not found");
+    if (isCoverField(def, cartItem.products.is_design_product)) {
+      await this.setCartItemCover(
+        user_id,
+        { cart_item_id: dto.cart_item_id, mode: "own", field_definition_id: def.id },
+        file,
+        cartStatus,
+      );
+      return { success: true };
+    }
     if (def.field_type !== "image") {
       throw new BadRequestError(`Field ${def.id} is not an image type.`);
     }
@@ -1359,7 +1633,7 @@ class CartService {
       data: { required_fields_filled: isFilled },
     });
 
-    await invalidateCartCache(user_id);
+    await invalidateCartCache(cacheKeyFor(user_id, cartStatus));
     return { success: true };
   }
 
@@ -1372,6 +1646,7 @@ class CartService {
       status: purchase.status,
       subtotal: purchase.subtotal,
       discount: purchase.discount,
+      cover_fees: purchase.cover_fees,
       total: purchase.total,
       payment_method_id: purchase.payment_method_id,
       purchase_serial: purchase.purchase_serial,
@@ -1380,6 +1655,8 @@ class CartService {
           created_at: item.created_at,
           price_at_purchase: item.price_at_purchase,
           discount: item.discount,
+          cover_fee: item.cover_fee,
+          design_number: item.design_number,
           products: item.products
             ? {
                 id: item.products.id,

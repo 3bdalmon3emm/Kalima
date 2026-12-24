@@ -140,6 +140,30 @@ export const uploadProductUpdate = multer({
 ]);
 
 // ============================================
+// ORDER DESIGNS — files for print
+// ============================================
+
+const DESIGN_EXTENSIONS = /\.(pdf|jpe?g|png|webp|tiff?|svg|psd|ai|eps|cdr|zip|rar)$/i;
+
+/** The finished design of an order item. Checked by extension: browsers send
+ * design files without a reliable type. */
+export const uploadFinalDesign = multer({
+  storage: memoryStorage,
+  limits: { fileSize: 100 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    if (DESIGN_EXTENSIONS.test(file.originalname)) cb(null, true);
+    else cb(new BadRequestError("Invalid file type. Allowed: PDF, images, PSD, AI, EPS, CDR, ZIP or RAR"));
+  },
+}).single('file');
+
+/** Covers staff upload while changing an order: fields named cover_<item id>. */
+export const uploadOrderCovers = multer({
+  storage: memoryStorage,
+  fileFilter: imageFilter,
+  limits: { fileSize: 25 * 1024 * 1024, files: 20 },
+}).any();
+
+// ============================================
 // FAST BUY — payment screenshot + optional product image
 // ============================================
 

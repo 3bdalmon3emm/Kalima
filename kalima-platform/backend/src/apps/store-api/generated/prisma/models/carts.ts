@@ -31,6 +31,7 @@ export type CartsAvgAggregateOutputType = {
   user_id: number | null
   subtotal: runtime.Decimal | null
   discount: runtime.Decimal | null
+  cover_fees: runtime.Decimal | null
   total: runtime.Decimal | null
 }
 
@@ -39,6 +40,7 @@ export type CartsSumAggregateOutputType = {
   user_id: number | null
   subtotal: runtime.Decimal | null
   discount: runtime.Decimal | null
+  cover_fees: runtime.Decimal | null
   total: runtime.Decimal | null
 }
 
@@ -48,6 +50,7 @@ export type CartsMinAggregateOutputType = {
   status: string | null
   subtotal: runtime.Decimal | null
   discount: runtime.Decimal | null
+  cover_fees: runtime.Decimal | null
   total: runtime.Decimal | null
   created_at: Date | null
   updated_at: Date | null
@@ -61,6 +64,7 @@ export type CartsMaxAggregateOutputType = {
   status: string | null
   subtotal: runtime.Decimal | null
   discount: runtime.Decimal | null
+  cover_fees: runtime.Decimal | null
   total: runtime.Decimal | null
   created_at: Date | null
   updated_at: Date | null
@@ -74,6 +78,7 @@ export type CartsCountAggregateOutputType = {
   status: number
   subtotal: number
   discount: number
+  cover_fees: number
   total: number
   created_at: number
   updated_at: number
@@ -88,6 +93,7 @@ export type CartsAvgAggregateInputType = {
   user_id?: true
   subtotal?: true
   discount?: true
+  cover_fees?: true
   total?: true
 }
 
@@ -96,6 +102,7 @@ export type CartsSumAggregateInputType = {
   user_id?: true
   subtotal?: true
   discount?: true
+  cover_fees?: true
   total?: true
 }
 
@@ -105,6 +112,7 @@ export type CartsMinAggregateInputType = {
   status?: true
   subtotal?: true
   discount?: true
+  cover_fees?: true
   total?: true
   created_at?: true
   updated_at?: true
@@ -118,6 +126,7 @@ export type CartsMaxAggregateInputType = {
   status?: true
   subtotal?: true
   discount?: true
+  cover_fees?: true
   total?: true
   created_at?: true
   updated_at?: true
@@ -131,6 +140,7 @@ export type CartsCountAggregateInputType = {
   status?: true
   subtotal?: true
   discount?: true
+  cover_fees?: true
   total?: true
   created_at?: true
   updated_at?: true
@@ -231,6 +241,7 @@ export type CartsGroupByOutputType = {
   status: string
   subtotal: runtime.Decimal
   discount: runtime.Decimal
+  cover_fees: runtime.Decimal
   total: runtime.Decimal
   created_at: Date | null
   updated_at: Date | null
@@ -267,6 +278,7 @@ export type cartsWhereInput = {
   status?: Prisma.StringFilter<"carts"> | string
   subtotal?: Prisma.DecimalFilter<"carts"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"carts"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFilter<"carts"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"carts"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeNullableFilter<"carts"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"carts"> | Date | string | null
@@ -282,6 +294,7 @@ export type cartsOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  cover_fees?: Prisma.SortOrder
   total?: Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -300,6 +313,7 @@ export type cartsWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.StringFilter<"carts"> | string
   subtotal?: Prisma.DecimalFilter<"carts"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"carts"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFilter<"carts"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"carts"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeNullableFilter<"carts"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"carts"> | Date | string | null
@@ -315,6 +329,7 @@ export type cartsOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  cover_fees?: Prisma.SortOrder
   total?: Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -336,6 +351,7 @@ export type cartsScalarWhereWithAggregatesInput = {
   status?: Prisma.StringWithAggregatesFilter<"carts"> | string
   subtotal?: Prisma.DecimalWithAggregatesFilter<"carts"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalWithAggregatesFilter<"carts"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalWithAggregatesFilter<"carts"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalWithAggregatesFilter<"carts"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"carts"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"carts"> | Date | string | null
@@ -347,6 +363,7 @@ export type cartsCreateInput = {
   status?: string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -362,6 +379,7 @@ export type cartsUncheckedCreateInput = {
   status?: string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -374,6 +392,7 @@ export type cartsUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -389,6 +408,7 @@ export type cartsUncheckedUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -403,6 +423,7 @@ export type cartsCreateManyInput = {
   status?: string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -414,6 +435,7 @@ export type cartsUpdateManyMutationInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -427,6 +449,7 @@ export type cartsUncheckedUpdateManyInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -450,6 +473,7 @@ export type cartsCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  cover_fees?: Prisma.SortOrder
   total?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -462,6 +486,7 @@ export type cartsAvgOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  cover_fees?: Prisma.SortOrder
   total?: Prisma.SortOrder
 }
 
@@ -471,6 +496,7 @@ export type cartsMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  cover_fees?: Prisma.SortOrder
   total?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -484,6 +510,7 @@ export type cartsMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  cover_fees?: Prisma.SortOrder
   total?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -496,6 +523,7 @@ export type cartsSumOrderByAggregateInput = {
   user_id?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  cover_fees?: Prisma.SortOrder
   total?: Prisma.SortOrder
 }
 
@@ -564,6 +592,7 @@ export type cartsCreateWithoutUsersInput = {
   status?: string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -577,6 +606,7 @@ export type cartsUncheckedCreateWithoutUsersInput = {
   status?: string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -620,6 +650,7 @@ export type cartsScalarWhereInput = {
   status?: Prisma.StringFilter<"carts"> | string
   subtotal?: Prisma.DecimalFilter<"carts"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"carts"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFilter<"carts"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"carts"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeNullableFilter<"carts"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"carts"> | Date | string | null
@@ -631,6 +662,7 @@ export type cartsCreateWithoutCart_itemsInput = {
   status?: string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -645,6 +677,7 @@ export type cartsUncheckedCreateWithoutCart_itemsInput = {
   status?: string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -672,6 +705,7 @@ export type cartsUpdateWithoutCart_itemsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -686,6 +720,7 @@ export type cartsUncheckedUpdateWithoutCart_itemsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -698,6 +733,7 @@ export type cartsCreateManyUsersInput = {
   status?: string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
   updated_at?: Date | string | null
@@ -709,6 +745,7 @@ export type cartsUpdateWithoutUsersInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -722,6 +759,7 @@ export type cartsUncheckedUpdateWithoutUsersInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -735,6 +773,7 @@ export type cartsUncheckedUpdateManyWithoutUsersInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cover_fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -779,6 +818,7 @@ export type cartsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   status?: boolean
   subtotal?: boolean
   discount?: boolean
+  cover_fees?: boolean
   total?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -795,6 +835,7 @@ export type cartsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   status?: boolean
   subtotal?: boolean
   discount?: boolean
+  cover_fees?: boolean
   total?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -809,6 +850,7 @@ export type cartsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   status?: boolean
   subtotal?: boolean
   discount?: boolean
+  cover_fees?: boolean
   total?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -823,6 +865,7 @@ export type cartsSelectScalar = {
   status?: boolean
   subtotal?: boolean
   discount?: boolean
+  cover_fees?: boolean
   total?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -830,7 +873,7 @@ export type cartsSelectScalar = {
   is_deleted?: boolean
 }
 
-export type cartsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "status" | "subtotal" | "discount" | "total" | "created_at" | "updated_at" | "deleted_at" | "is_deleted", ExtArgs["result"]["carts"]>
+export type cartsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "status" | "subtotal" | "discount" | "cover_fees" | "total" | "created_at" | "updated_at" | "deleted_at" | "is_deleted", ExtArgs["result"]["carts"]>
 export type cartsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cart_items?: boolean | Prisma.carts$cart_itemsArgs<ExtArgs>
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
@@ -855,6 +898,7 @@ export type $cartsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     status: string
     subtotal: runtime.Decimal
     discount: runtime.Decimal
+    cover_fees: runtime.Decimal
     total: runtime.Decimal
     created_at: Date | null
     updated_at: Date | null
@@ -1290,6 +1334,7 @@ export interface cartsFieldRefs {
   readonly status: Prisma.FieldRef<"carts", 'String'>
   readonly subtotal: Prisma.FieldRef<"carts", 'Decimal'>
   readonly discount: Prisma.FieldRef<"carts", 'Decimal'>
+  readonly cover_fees: Prisma.FieldRef<"carts", 'Decimal'>
   readonly total: Prisma.FieldRef<"carts", 'Decimal'>
   readonly created_at: Prisma.FieldRef<"carts", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"carts", 'DateTime'>

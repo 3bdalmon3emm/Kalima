@@ -1,4 +1,4 @@
-import { Type } from "class-transformer";
+import { Transform, Type } from "class-transformer";
 import {
   IsArray,
   IsBoolean,
@@ -116,6 +116,12 @@ export class CreateProductDto {
   @IsString()
   @IsOptional()
   perks?: string;
+
+  /** We make a design for the customer. */
+  @Transform(({ value }) => (value === undefined ? undefined : value === true || value === "true"))
+  @IsBoolean()
+  @IsOptional()
+  is_design_product?: boolean;
 }
 
 // ============================================
@@ -207,6 +213,12 @@ export class UpdateProductDto {
   @IsString()
   @IsOptional()
   perks?: string;
+
+  /** We make a design for the customer. */
+  @Transform(({ value }) => (value === undefined ? undefined : value === true || value === "true"))
+  @IsBoolean()
+  @IsOptional()
+  is_design_product?: boolean;
 }
 
 export class UpdateProductRequiredFieldDto {

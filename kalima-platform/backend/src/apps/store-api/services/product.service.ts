@@ -65,6 +65,7 @@ const PRODUCT_LIST_SELECT = {
   description: true,
   serial: true,
   type: true,
+  is_design_product: true,
   price: true,
   is_archived: true,
   price_after_discount: true,
@@ -198,6 +199,7 @@ export class ProductService {
         thumbnail_id: thumbnailId,
         release_at: releaseAt,
         perks: dto.perks,
+        is_design_product: dto.is_design_product ?? false,
       },
       include: PRODUCT_INCLUDE,
     });
@@ -487,6 +489,7 @@ export class ProductService {
       data.release_at = releaseAt;
     }
     if (dto.perks !== undefined) data.perks = dto.perks;
+    if (dto.is_design_product !== undefined) data.is_design_product = dto.is_design_product;
 
     const updated = await this.db.products.update({
       where: { id },
@@ -1074,6 +1077,7 @@ export class ProductService {
           select: {
             label: true,
             field_type: true,
+            is_design: true,
           },
         },
       },

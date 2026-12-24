@@ -1,6 +1,7 @@
 import { dayRange } from "../utils/dayRange";
 import { Request, Response, NextFunction } from "express";
 import { prisma } from "../../../libs/db/prisma";
+import { orderRevenue, REVENUE_WHERE } from "../services/order-revenue.service";
 
 export const adminDashboardController = {
   /**
@@ -26,22 +27,25 @@ export const adminDashboardController = {
         };
       }
 
-      const [aggregates, confirmedAggregates, pendingCount] = await Promise.all(
+      // Money counts from the "paid" step on, minus refunds and returns.
+      const [aggregates, confirmedAggregates, pendingCount, paid, returned] = await Promise.all(
         [
           prisma.purchases.aggregate({
             _count: { id: true },
             _sum: { total: true },
             where: whereClause,
           }),
-          // Revenue and the average price come from confirmed orders only.
-          prisma.purchases.aggregate({
-            _count: { id: true },
-            _sum: { total: true },
-            _avg: { total: true },
+          prisma.purchases.count({
             where: { ...whereClause, status: "confirmed" },
           }),
           prisma.purchases.count({
             where: { ...whereClause, status: "pending" },
+          }),
+          orderRevenue(whereClause),
+          prisma.purchases.aggregate({
+            _count: { id: true },
+            _sum: { paid_amount: true },
+            where: { ...whereClause, status: "returned" },
           }),
         ],
       );
@@ -51,10 +55,14 @@ export const adminDashboardController = {
         data: {
           overview: {
             totalPurchases: aggregates._count.id,
-            totalRevenue: aggregates._sum.total || 0,
-            averagePrice: confirmedAggregates._avg.total || 0,
-            confirmedPurchases: confirmedAggregates._count.id,
-            confirmedRevenue: confirmedAggregates._sum.total || 0,
+            ordersValue: Number(aggregates._sum.total || 0),
+            totalRevenue: paid.revenue,
+            paidPurchases: paid.orders,
+            averagePrice: paid.orders > 0 ? paid.revenue / paid.orders : 0,
+            refundedAmount: paid.refunded,
+            returnedPurchases: returned._count.id,
+            returnedAmount: Number(returned._sum.paid_amount || 0),
+            confirmedPurchases: confirmedAggregates,
             pendingPurchases: pendingCount,
           },
         },
@@ -146,13 +154,12 @@ export const adminDashboardController = {
     _next: NextFunction,
   ): Promise<void> {
     try {
-      // Find top products based on purchase_items
+      // Items still in paid orders (not cancelled, returned or deleted).
       const items = await prisma.purchase_items.groupBy({
         by: ["product_id"],
         _count: { id: true },
-        _sum: {
-          price_at_purchase: true, // Assuming price per item at time of purchase is stored
-        },
+        _sum: { final_price: true },
+        where: { is_deleted: { not: true }, purchases: REVENUE_WHERE },
       });
 
       const productIds = items
@@ -175,10 +182,7 @@ export const adminDashboardController = {
               ? prod
               : { id: item.product_id, title: "Unknown Product" },
             timesPurchased: item._count.id,
-            // Calculate total value generated (this could vary based on how price is stored on purchase_items)
-            totalValue: item._sum.price_at_purchase
-              ? Number(item._sum.price_at_purchase)
-              : 0,
+            totalValue: Number(item._sum.final_price || 0),
           };
         })
         .sort((a, b) => b.totalValue - a.totalValue);

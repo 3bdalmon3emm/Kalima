@@ -18,6 +18,15 @@ class GeneralSettingsService {
     });
   }
 
+  /** What changing a booklet's cover to the customer's own design costs. */
+  async updateCoverChangeFee(fee: number) {
+    return prisma.general_settings.upsert({
+      where: { id: 1 },
+      create: { id: 1, cover_change_fee: fee },
+      update: { cover_change_fee: fee, updated_at: new Date() },
+    });
+  }
+
   async updateSendingNumber(number: string | null) {
     return prisma.general_settings.upsert({
       where: { id: 1 },

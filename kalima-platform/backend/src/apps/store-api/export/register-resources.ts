@@ -57,6 +57,7 @@ const PURCHASE_INCLUDE = {
       },
     },
   },
+  purchase_refunds: { select: { amount: true } },
   users: { select: { id: true, name: true, email: true, phone: true } },
   received_by_user: { select: { id: true, name: true } },
   confirmed_by_user: { select: { id: true, name: true } },
@@ -197,6 +198,10 @@ export function registerAllExportResources(): void {
 
       if (filters?.status) {
         where.status = filters.status as string;
+      }
+
+      if (filters?.designStatus) {
+        where.design_status = filters.designStatus as string;
       }
 
       if (filters?.startDate || filters?.endDate) {

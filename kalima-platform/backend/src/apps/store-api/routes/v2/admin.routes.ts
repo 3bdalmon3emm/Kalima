@@ -183,6 +183,11 @@ router.put(
   ...adminSubAdminAuth,
   whatsappController.updateReceivingNumber,
 );
+router.put(
+  "/general-settings/cover_change_fee",
+  ...adminSubAdminAuth,
+  whatsappController.updateCoverChangeFee,
+);
 
 // ============================================
 // WHATSAPP

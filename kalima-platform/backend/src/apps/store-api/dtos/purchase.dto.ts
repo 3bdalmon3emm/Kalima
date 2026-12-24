@@ -9,6 +9,7 @@ import {
   Min,
   MaxLength,
   ValidateIf,
+  IsIn,
 } from "class-validator";
 import { Type } from "class-transformer";
 
@@ -50,6 +51,13 @@ export class CreatePurchaseItemDto {
   @ValidateNested({ each: true })
   @Type(() => PurchaseItemRequiredFieldDto)
   required_fields?: PurchaseItemRequiredFieldDto[];
+
+  /** The cart line this came from, so covers can point at the new design lines. */
+  cart_item_id?: number;
+  is_design?: boolean;
+  cover_mode?: string | null;
+  design_cart_item_id?: number | null;
+  cover_fee?: number;
 }
 
 export class CreatePurchaseDto {
@@ -77,6 +85,9 @@ export class CreatePurchaseDto {
 
   @IsNumber()
   discount: number;
+
+  /** Cover change fees, already inside the total. */
+  cover_fees?: number;
 
   @IsNumber()
   total: number;
@@ -156,6 +167,11 @@ export class PurchaseFilterDto {
   @IsPositive()
   @Type(() => Number)
   productId?: number;
+
+  /** "pending" (waiting for designs) or "done". */
+  @IsOptional()
+  @IsIn(["pending", "done"])
+  designStatus?: string;
 
   // The customer's current account level.
   @IsOptional()

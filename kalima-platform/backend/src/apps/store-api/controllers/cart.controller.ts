@@ -2,7 +2,8 @@ import { Request, Response, NextFunction } from "express";
 import { validate } from "class-validator";
 import { plainToInstance } from "class-transformer";
 import { cartService } from "../services/cart.service";
-import { CheckoutDto, AddCartItemDto, UpdateCartItemDto, UpdateCartItemRequiredFieldsDto } from "../dtos/cart.dto";
+import { generalSettingsService } from "../services/general-settings.service";
+import { CheckoutDto, AddCartItemDto, UpdateCartItemDto, UpdateCartItemRequiredFieldsDto, UpdateCartItemCoverDto } from "../dtos/cart.dto";
 import { ValidationError, BadRequestError } from "../../../libs/errors";
 
 async function validateDto<T extends object>(DtoClass: new () => T, body: unknown): Promise<T> {
@@ -15,12 +16,38 @@ async function validateDto<T extends object>(DtoClass: new () => T, body: unknow
   return dto;
 }
 
+/** The current fee is read fresh: the cart itself may come from the cache. */
+async function withCoverFee<T extends object>(cart: T) {
+  const settings = await generalSettingsService.getSettings();
+  return { ...cart, cover_change_fee: Number(settings.cover_change_fee || 0) };
+}
+
 export const cartController = {
   async getCart(req: Request, res: Response, next: NextFunction) {
     try {
       const userId = (req.user as any).userId;
       const cart = await cartService.getActiveCartByUser(userId);
-      res.status(200).json({ success: true, data: cart });
+      res.status(200).json({ success: true, data: await withCoverFee(cart) });
+    } catch (err) {
+      next(err);
+    }
+  },
+
+  /** PATCH /items/:itemId/cover (and /fast-buy/...) — a booklet's cover choice */
+  async setItemCover(req: Request, res: Response, next: NextFunction) {
+    try {
+      const dto = await validateDto(UpdateCartItemCoverDto, req.body);
+      const cart_item_id = Number(req.params.itemId);
+      if (!Number.isInteger(cart_item_id) || cart_item_id <= 0) throw new BadRequestError("Invalid cart item ID");
+      const userId = (req.user as any).userId;
+      const cartStatus = req.path.includes("/fast-buy/") ? "fastbuy" : "active";
+      const cart = await cartService.setCartItemCover(
+        userId,
+        { ...dto, cart_item_id },
+        req.file as Express.Multer.File | undefined,
+        cartStatus,
+      );
+      res.status(200).json({ success: true, data: await withCoverFee(cart) });
     } catch (err) {
       next(err);
     }
@@ -188,7 +215,7 @@ export const cartController = {
     try {
       const userId = (req.user as any).userId;
       const cart = await cartService.getActiveCartByUser(userId, "fastbuy");
-      res.status(200).json({ success: true, data: cart });
+      res.status(200).json({ success: true, data: await withCoverFee(cart) });
     } catch (err) {
       next(err);
     }

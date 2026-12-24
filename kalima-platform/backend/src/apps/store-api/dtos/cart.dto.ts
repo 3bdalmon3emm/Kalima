@@ -9,6 +9,7 @@ import {
   Min,
   MaxLength,
   IsNotEmpty,
+  IsIn,
 } from "class-validator";
 import { Type } from "class-transformer";
 
@@ -121,6 +122,24 @@ export class UpdateCartItemRequiredFieldsDto {
   @ValidateNested({ each: true })
   @Type(() => CartItemRequiredFieldDto)
   required_fields: CartItemRequiredFieldDto[];
+}
+
+/** A booklet's cover: the customer's image, a design of the cart, or none. */
+export class UpdateCartItemCoverDto {
+  @IsIn(["own", "order_design", "none"])
+  mode: "own" | "order_design" | "none";
+
+  @IsOptional()
+  @IsInt()
+  @IsPositive()
+  @Type(() => Number)
+  design_item_id?: number;
+
+  @IsOptional()
+  @IsInt()
+  @IsPositive()
+  @Type(() => Number)
+  field_definition_id?: number;
 }
 
 export class UpdateCartItemRequiredFieldImageDto {

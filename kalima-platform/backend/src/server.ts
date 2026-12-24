@@ -123,6 +123,10 @@ app.use("/uploads/question-bank", (req, res, next) => {
   if (!isR2Enabled()) return next();
   res.status(403).json({ success: false, message: "Question bank files cannot be downloaded directly" });
 });
+// Finished designs go out through the orders API only.
+app.use("/uploads/final-designs", (_req, res) => {
+  res.status(403).json({ success: false, message: "Design files cannot be downloaded directly" });
+});
 app.use("/uploads", makeUploadsHandler(uploadsRoot));
 
 app.get("/health", (_, res) => {
