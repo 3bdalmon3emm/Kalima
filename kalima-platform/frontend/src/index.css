@@ -111,6 +111,37 @@
   outline-offset: 3px;
 }
 
+.e-booklet-video-watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Every stop below keeps text up to 88% of the video's width inside it. */
+.e-booklet-video-watermark span {
+  position: absolute;
+  max-width: 88%;
+  overflow: hidden;
+  padding: 0.15em 0.5em;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: clamp(0.8rem, 2.4vw, 1.5rem);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.75);
+  white-space: nowrap;
+  animation: e-booklet-watermark-drift 40s ease-in-out infinite;
+}
+
+@keyframes e-booklet-watermark-drift {
+  0%, 100% { left: 4%; top: 10%; transform: translate(0, 0); }
+  20% { left: 96%; top: 32%; transform: translate(-100%, 0); }
+  40% { left: 10%; top: 76%; transform: translate(0, -100%); }
+  60% { left: 50%; top: 48%; transform: translate(-50%, -50%); }
+  80% { left: 94%; top: 80%; transform: translate(-100%, -100%); }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 :root {

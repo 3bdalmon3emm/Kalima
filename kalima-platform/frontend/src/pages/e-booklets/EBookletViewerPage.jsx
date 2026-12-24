@@ -27,6 +27,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import HotspotVideoWatermark from "@/components/e-booklets/HotspotVideoWatermark";
 import useAuth from "@/hooks/auth/useAuth";
 import useRole from "@/hooks/useRole";
 import { useEBookletViewer } from "@/hooks/useEBookletAccess";
@@ -80,7 +81,7 @@ const CONFETTI_PIECES = [
   { x: 126, y: -130, rotate: 76, color: "bg-cyan-400", delay: 0.03, size: "h-2 w-2" },
 ];
 const HOTSPOT_YOUTUBE_IFRAME_ALLOW =
-  "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; web-share";
 
 const getHotspotColorClass = (hotspot) => {
   const color = hotspot?.display_behavior?.color;
@@ -281,7 +282,7 @@ function HotspotMarker({ hotspot, active, onOpen, t, pageDimensions }) {
   );
 }
 
-function AssetBlock({ block, hotspot, viewer, t, instanceId }) {
+function AssetBlock({ block, hotspot, viewer, t, instanceId, teacherName }) {
   const [assetUrl, setAssetUrl] = useState(null);
   const [assetLoading, setAssetLoading] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -365,12 +366,13 @@ function AssetBlock({ block, hotspot, viewer, t, instanceId }) {
 
   if (block.type === "video") {
     return (
-      <video
-        src={assetUrl}
-        controls
-        controlsList="nodownload noplaybackrate"
+      <HotspotVideoPlayer
+        // The type only picks the player; the browser reads the real format.
+        src={{ src: assetUrl, type: "video/mp4" }}
+        title={block.title}
         autoPlay={Boolean(block.autoplay)}
-        className="max-h-[84vh] w-full rounded-md bg-black"
+        teacherName={teacherName}
+        t={t}
       />
     );
   }
@@ -396,17 +398,37 @@ function AssetBlock({ block, hotspot, viewer, t, instanceId }) {
   );
 }
 
-function YoutubeHotspotPlayer({ block, t }) {
+function YoutubeHotspotPlayer({ block, t, teacherName }) {
+  const videoId = getYouTubeVideoId(block.video_id || block.youtube_url);
+  if (!videoId) {
+    return <p className="text-sm text-muted-foreground">{t("viewer.assetUnavailable")}</p>;
+  }
+  return (
+    <HotspotVideoPlayer
+      youtube
+      src={`youtube/${videoId}`}
+      title={block.title}
+      autoPlay={Boolean(block.autoplay)}
+      teacherName={teacherName}
+      t={t}
+    />
+  );
+}
+
+/**
+ * Plays an uploaded or YouTube video. Every kind of fullscreen keeps the
+ * watermark: the video element alone never goes fullscreen, its box does.
+ */
+function HotspotVideoPlayer({ src, title, autoPlay, teacherName, youtube = false, t }) {
   const playerRef = useRef(null);
   const containerRef = useRef(null);
   const [fallbackFullscreen, setFallbackFullscreen] = useState(false);
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
-  const videoId = getYouTubeVideoId(block.video_id || block.youtube_url);
   const isFullscreen = fallbackFullscreen || nativeFullscreen || isDocumentFullscreenActive();
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || !videoId) return undefined;
+    if (!container || !youtube) return undefined;
 
     const updateYouTubeIframe = () => {
       container
@@ -424,7 +446,7 @@ function YoutubeHotspotPlayer({ block, t }) {
     });
 
     return () => observer.disconnect();
-  }, [videoId]);
+  }, [youtube]);
 
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -458,8 +480,8 @@ function YoutubeHotspotPlayer({ block, t }) {
   }, [fallbackFullscreen]);
 
   const toggleFullscreen = async (event) => {
-    event.preventDefault();
-    event.stopPropagation();
+    event?.preventDefault?.();
+    event?.stopPropagation?.();
 
     if (isFullscreen) {
       if (fallbackFullscreen) {
@@ -472,7 +494,7 @@ function YoutubeHotspotPlayer({ block, t }) {
     }
 
     try {
-      if (typeof playerRef.current?.enterFullscreen === "function") {
+      if (youtube && typeof playerRef.current?.enterFullscreen === "function") {
         await playerRef.current.enterFullscreen("prefer-media", event.nativeEvent || event);
         setNativeFullscreen(true);
         return;
@@ -494,9 +516,13 @@ function YoutubeHotspotPlayer({ block, t }) {
     setFallbackFullscreen(true);
   };
 
-  if (!videoId) {
-    return <p className="text-sm text-muted-foreground">{t("viewer.assetUnavailable")}</p>;
-  }
+  // The player's own button, double click and "f" key.
+  const ownFullscreen = youtube
+    ? {}
+    : {
+        onMediaEnterFullscreenRequest: (_target, event) => toggleFullscreen(event),
+        onMediaExitFullscreenRequest: (_target, event) => toggleFullscreen(event),
+      };
 
   return (
     <div
@@ -507,20 +533,32 @@ function YoutubeHotspotPlayer({ block, t }) {
         <MediaPlayer
           ref={playerRef}
           className="e-booklet-youtube-hotspot-media h-full w-full"
-          title={block.title || t("admin.editor.hotspots.types.video")}
-          src={`youtube/${videoId}`}
+          title={title || t("admin.editor.hotspots.types.video")}
+          src={src}
           playsInline
-          autoPlay={Boolean(block.autoplay)}
+          autoPlay={autoPlay}
           aspectRatio="16/9"
           fullscreenOrientation="landscape"
+          {...ownFullscreen}
         >
           <MediaProvider
+            mediaProps={{ disablePictureInPicture: true, controlsList: "nodownload" }}
             iframeProps={{
               allow: HOTSPOT_YOUTUBE_IFRAME_ALLOW,
               allowFullScreen: false,
             }}
           />
-          <DefaultVideoLayout icons={defaultLayoutIcons} />
+          <DefaultVideoLayout
+            icons={defaultLayoutIcons}
+            // A floating or cast video would play without the watermark.
+            slots={{
+              pipButton: null,
+              airPlayButton: null,
+              googleCastButton: null,
+              ...(youtube ? {} : { fullscreenButton: null }),
+            }}
+          />
+          <HotspotVideoWatermark name={teacherName} />
           <button
             type="button"
             className="e-booklet-youtube-hotspot-fullscreen-button"
@@ -623,7 +661,7 @@ function QuestionAnswerBlock({ block, t }) {
   );
 }
 
-function ContentBlock({ block, hotspot, viewer, t, instanceId }) {
+function ContentBlock({ block, hotspot, viewer, t, instanceId, teacherName }) {
   if (block.type === "text") {
     const text = block.text_content || block.text || hotspot.text_content || t("viewer.noText");
     return (
@@ -633,10 +671,10 @@ function ContentBlock({ block, hotspot, viewer, t, instanceId }) {
     );
   }
   if (["image", "audio", "video", "file"].includes(block.type) && block.source !== "youtube") {
-    return <AssetBlock block={block} hotspot={hotspot} viewer={viewer} t={t} instanceId={instanceId} />;
+    return <AssetBlock block={block} hotspot={hotspot} viewer={viewer} t={t} instanceId={instanceId} teacherName={teacherName} />;
   }
   if (block.type === "video" && block.source === "youtube") {
-    return <YoutubeHotspotPlayer block={block} t={t} />;
+    return <YoutubeHotspotPlayer block={block} t={t} teacherName={teacherName} />;
   }
   if (block.type === "link") {
     const safeUrl = getSafeExternalUrl(block.url);
@@ -1171,7 +1209,7 @@ export default function EBookletViewerPage({ previewMode = false }) {
                               className={contentHotspotBlocks.length > 1 ? "rounded-md border bg-background/80 p-3" : ""}
                               key={`${block.type}-${block.asset_file_id || index}`}
                             >
-                              <ContentBlock block={block} hotspot={contentHotspot} viewer={viewer} t={t} instanceId={instanceId} />
+                              <ContentBlock block={block} hotspot={contentHotspot} viewer={viewer} t={t} instanceId={instanceId} teacherName={instance?.teacher?.name} />
                               {block.supplementary_text && (
                                 <p className="mt-2 whitespace-pre-wrap text-xs text-muted-foreground">{block.supplementary_text}</p>
                               )}
