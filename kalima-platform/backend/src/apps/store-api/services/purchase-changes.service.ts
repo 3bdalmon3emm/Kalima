@@ -122,7 +122,7 @@ class PurchaseChangesService {
           mode: "own",
           design_item_id: null,
           // Replacing the image is not a new cover change.
-          fee: item.cover_mode === "own" ? Number(item.cover_fee) : feeNow,
+          fee: item.cover_mode === "own" ? Number(item.cover_fee) : feeNow * item.quantity,
           field_id,
         });
       } else if (change.mode === "order_design") {

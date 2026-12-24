@@ -585,19 +585,18 @@ class CartService {
         });
       }
 
-      // Batch: delete old + insert all new in one call each
+      // Batch: replace the sent fields only. Adding a booklet that is already in
+      // the cart must keep the cover image uploaded for it.
       await this.db.cart_item_required_fields.deleteMany({
-        where: { cart_item_id: cartItem.id },
+        where: { cart_item_id: cartItem.id, field_definition_id: { in: defIds } },
       });
       await this.db.cart_item_required_fields.createMany({ data: fieldsData });
     }
 
     const cacheKeyUserId =
       cartStatus === "fastbuy" ? `fastbuy:${user_id}` : user_id;
-    await Promise.all([
-      this.#recalculateAndSaveCart(cart.id),
-      invalidateCartCache(cacheKeyUserId as any),
-    ]);
+    await this.#recalculateAndSaveCart(cart.id);
+    await invalidateCartCache(cacheKeyUserId as any);
     return cartItem;
   }
 
@@ -1234,7 +1233,7 @@ class CartService {
 
   /**
    * Settles each line's cover: a booklet with the customer's own image pays the
-   * change fee once, one that uses a design of this cart pays nothing, and one
+   * change fee for every copy, one that uses a design of this cart pays nothing, and one
    * whose design left the cart goes back to "no choice". Updates the rows and
    * the passed items.
    */
@@ -1245,6 +1244,7 @@ class CartService {
       cover_mode: string | null;
       design_item_id: number | null;
       cover_fee: Prisma.Decimal | number;
+      quantity: number;
     }>,
   ): Promise<void> {
     if (items.length === 0) return;
@@ -1299,7 +1299,7 @@ class CartService {
       const next = {
         cover_mode: usesDesign ? "order_design" : hasOwn ? "own" : null,
         design_item_id: usesDesign ? item.design_item_id : null,
-        cover_fee: !usesDesign && hasOwn ? fee : 0,
+        cover_fee: !usesDesign && hasOwn ? fee * item.quantity : 0,
       };
       if (
         next.cover_mode !== item.cover_mode ||

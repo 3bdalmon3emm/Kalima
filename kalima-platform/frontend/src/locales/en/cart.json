@@ -153,7 +153,7 @@
     "needsChoice": "Choose one",
     "original": "The booklet's original cover",
     "own": "I have a design",
-    "ownFee": "Cover change fee: {{fee}} EGP",
+    "ownFee": "Cover change fee: {{fee}} EGP per copy",
     "orderDesign": "Use a design from this order",
     "noFee": "No fee",
     "free": "Free",

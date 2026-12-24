@@ -1227,8 +1227,8 @@
     },
     "coverFee": {
       "title": "Cover change fee",
-      "description": "Added to each booklet the customer uploads their own cover for.",
-      "label": "Fee (EGP)",
+      "description": "Added to every copy of a booklet the customer uploads their own cover for.",
+      "label": "Fee per copy (EGP)",
       "save": "Save"
     }
   },
