@@ -545,8 +545,7 @@
       "confirmRemoveSampleDescription": "هل أنت متأكد من رغبتك في حذف ملف العينة هذا؟ لا يمكن التراجع عن هذا الإجراء وسيتم حذف الملف نهائياً من هذا المنتج.",
       "uploading": "جاري الرفع...",
       "processing": "جاري المعالجة...",
-      "selectChildCategory": "اختر الفئة الثانوية",
-      "selectGrandchildCategory": "اختر الفئة الثالثة"
+      "selectChildCategory": "اختر الفئة الثانوية"
     },
     "reviews": {
       "title": "المراجعات",
@@ -870,8 +869,7 @@
       "parentCategory": "الفئة الأب",
       "selectParentCategory": "اختر الفئة الأب...",
       "rootLevel": "تصنيف رئيسي",
-      "isArchived": "مؤرشف",
-      "depthWarning": "الحد الأقصى لعمق الفئات هو 3 مستويات."
+      "isArchived": "مؤرشف"
     },
     "actions": {
       "edit": "تعديل",

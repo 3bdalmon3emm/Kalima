@@ -62,9 +62,18 @@ export const categoryController = {
   // GET ALL (Public — any authenticated user)
   // ============================================
 
+  getHierarchy: (activeOnly: boolean) => async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const data = await categoryService.getHierarchy(activeOnly);
+      res.json({ success: true, data });
+    } catch (error) {
+      next(error);
+    }
+  },
+
   /**
    * GET /categories?active=true
-   * Returns tree structure (roots with nested children up to 3 levels).
+   * Returns a page of categories with a two-generation preview.
    */
   async getAllCategories(
     req: Request,

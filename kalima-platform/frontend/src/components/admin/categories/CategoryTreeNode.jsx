@@ -30,19 +30,9 @@ export default function CategoryTreeNode({
   const children = childrenMap[category.id] || [];
   const hasLoadedChildren = !!childrenMap[category.id];
 
-  const indentClass =
-    depth === 0 ? "" : depth === 1 ? "ms-8" : depth === 2 ? "ms-16" : "ms-24";
-
-  let hasChildren = depth < 2;
-  const knownChildCount = category.sub_categories
-    ? category.sub_categories.length
-    : null;
-
-  if (hasLoadedChildren) {
-    hasChildren = children.length > 0;
-  } else if (knownChildCount !== null) {
-    hasChildren = knownChildCount > 0;
-  }
+  const hasChildren = hasLoadedChildren
+    ? children.length > 0
+    : category.sub_categories?.length !== 0;
 
   const getExpandIcon = () => {
     if (isLoadingChildren) {
@@ -58,7 +48,7 @@ export default function CategoryTreeNode({
     <React.Fragment>
       <TableRow>
         <TableCell truncate className="w-full" title={category.description ? `${category.title}: ${category.description}` : category.title}>
-          <div className={`flex items-start gap-2 py-1 ${indentClass}`}>
+          <div className="flex items-start gap-2 py-1" style={{ marginInlineStart: `min(${depth * 1.25}rem, 45%)` }}>
             <div className="pt-0.5 shrink-0">
               {hasChildren ? (
                 <button

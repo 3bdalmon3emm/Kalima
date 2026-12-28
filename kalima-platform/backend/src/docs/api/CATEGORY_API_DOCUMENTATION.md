@@ -53,7 +53,7 @@ These two endpoints are intentionally public and do **not** require a JWT.
 
 ### Get All Categories (Tree)
 
-Returns root-level categories (with nested children up to **3 levels deep**) and supports optional pagination and active filtering.
+Returns categories across all levels (with two generations of nested previews) and supports optional pagination and active filtering.
 
 **Endpoint:** `GET /`  
 **Auth Required:** Yes (any role)
@@ -129,7 +129,7 @@ Returns root-level categories (with nested children up to **3 levels deep**) and
 
 ### Get Category by ID
 
-Returns a single category with its nested children (up to 3 levels) and linked product IDs.
+Returns a single category with a two-generation preview and linked product IDs.
 
 **Endpoint:** `GET /:id`  
 **Auth Required:** Yes (any role)
@@ -233,14 +233,13 @@ Creates a new category. Optionally nest it under a parent category.
 
 | Status | Condition                                          |
 | ------ | -------------------------------------------------- |
-| 400    | Maximum nesting depth of 3 exceeded                |
 | 400    | Validation errors (empty title, invalid parent_id) |
 | 404    | Parent category not found                          |
 
 ```json
 {
   "success": false,
-  "error": "Maximum nesting depth of 3 reached. Cannot create a child under this category."
+  "error": "Parent category not found"
 }
 ```
 
@@ -316,7 +315,6 @@ Updates a category's title, description, parent, or active status.
 | ------ | ------------------------------------------------------- |
 | 400    | Category cannot be its own parent                       |
 | 400    | Cannot move under one of its own descendants (circular) |
-| 400    | Moving would exceed max nesting depth of 3              |
 | 404    | Category not found                                      |
 | 404    | Parent category not found                               |
 
@@ -409,9 +407,9 @@ DELETE /categories/5?deleteProducts=false   → unlink products, delete category
 ### Tree Structure
 
 - Categories form a **tree** (self-referencing via `parent_id`).
-- **Maximum nesting depth: 3 levels** (root → child → grandchild).
+- There is no fixed nesting limit.
 - Root categories have `parent_id = null`.
-- The `GET /` endpoint returns the full tree structure starting from root nodes.
+- `GET /hierarchy` returns active categories as flat rows with `id`, `title` and `parent_id`. Follow parent links to build the tree. Admins can include archived categories with `GET /hierarchy/all`.
 
 ### Archive Cascade
 
@@ -432,7 +430,6 @@ When moving a category to a new parent (`parent_id` update):
 
 1. A category **cannot be its own parent**.
 2. A category **cannot be moved under one of its own descendants** (prevents circular references).
-3. The resulting tree depth **must not exceed 3 levels** (the new parent's depth + the subtree's depth is validated).
 
 ### Many-to-Many Products
 
@@ -480,7 +477,7 @@ When moving a category to a new parent (`parent_id` update):
 
 | Status | Error Type          | Description                                 |
 | ------ | ------------------- | ------------------------------------------- |
-| 400    | BadRequestError     | Invalid input, depth exceeded, circular ref |
+| 400    | BadRequestError     | Invalid input, circular reference |
 | 400    | ValidationError     | DTO validation failed                       |
 | 401    | UnauthorizedError   | Missing or invalid JWT token                |
 | 403    | ForbiddenError      | Insufficient role permissions               |

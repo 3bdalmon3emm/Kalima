@@ -140,16 +140,24 @@ export default function useAdminCategories() {
 
   const fetchChildren = useCallback(
     async (parentId, active) => {
-      const query = active && active !== "all" ? `?active=${active}` : "";
-      const res = await apiMutate({
-        endpoint: `/categories/${parentId}/children${query}`,
-        method: "get",
-      });
+      const query = new URLSearchParams({ limit: 100 });
+      if (active && active !== "all") query.set("active", active);
+      const children = [];
+      let res;
+      do {
+        res = await apiMutate({
+          endpoint: `/categories/${parentId}/children?${query}`,
+          method: "get",
+        });
+        if (!res?.success || !res.data.length) break;
+        children.push(...res.data);
+        query.set("page", String(res.page + 1));
+      } while (children.length < res.total);
 
       if (res?.success) {
         setState((prev) => ({
           ...prev,
-          childrenMap: { ...prev.childrenMap, [parentId]: res.data || [] },
+          childrenMap: { ...prev.childrenMap, [parentId]: children },
         }));
       }
       return res;

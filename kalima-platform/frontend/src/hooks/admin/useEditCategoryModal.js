@@ -56,7 +56,7 @@ export default function useEditCategoryModal({
         };
 
         await updateCategory(category.id, data);
-        onSuccess(false); // Pass false for edits so we don't necessarily trigger refetch
+        onSuccess(data.parent_id !== (category.parent?.id ?? category.parent_id ?? null));
       } catch (error) {
         console.error(error);
       } finally {

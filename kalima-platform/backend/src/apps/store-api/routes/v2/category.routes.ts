@@ -19,6 +19,8 @@ const adminAuth = [
 router.get("/export", ...adminAuth, makeExportHandler("categories"));
 
 // Public / unauthenticated helpers
+router.get("/hierarchy", categoryController.getHierarchy(true));
+router.get("/hierarchy/all", ...adminAuth, categoryController.getHierarchy(false));
 router.get("/roots", categoryController.getRootCategories);
 router.get("/:id/children", categoryController.getChildrenByParent);
 

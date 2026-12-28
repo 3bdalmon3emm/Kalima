@@ -1,3 +1,4 @@
+import { categoryOptions } from "@/lib/categoryTree";
 import { useTranslation } from 'react-i18next';
 import { Search, Package, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -50,7 +51,7 @@ export default function ProductFilters({
                     </SelectTrigger>
                     <SelectContent>
                         <SelectItem value="all">{t('products.filters.allCategories')}</SelectItem>
-                        {categories.map((cat) => (
+                        {categoryOptions(categories).map((cat) => (
                             <SelectItem key={cat.id} value={cat.id.toString()}>
                                 {cat.title}
                             </SelectItem>
