@@ -39,7 +39,7 @@ import {
     TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { useAdminProducts } from '@/hooks/admin/useAdminProducts';
-import { useCategories } from '@/hooks/useCategories';
+import CategoryPicker from '@/components/admin/products/CategoryPicker';
 import GalleryManager from '@/components/admin/products/GalleryManager';
 import ThumbnailManager from '@/components/admin/products/ThumbnailManager';
 import FileUploadProgress from '@/components/admin/settings/FileUploadProgress';
@@ -126,11 +126,6 @@ export default function EditProductPage() {
         removeGalleryVideo,
     } = useAdminProducts();
 
-    const {
-        categories: roots = [],
-        childCategories = {},
-        fetchChildCategories = async () => [],
-    } = useCategories();
 
     const [selectedFieldDefId, setSelectedFieldDefId] = useState('');
 
@@ -143,18 +138,6 @@ export default function EditProductPage() {
 
     // Category state
     const [pickedCategory, setPickedCategory] = useState(null);
-    const [selectedRootId, setSelectedRootId] = useState('');
-    const [selectedChildId, setSelectedChildId] = useState('');
-    const [selectedGrandchildId, setSelectedGrandchildId] = useState('');
-    const [childrenLoading, setChildrenLoading] = useState(false);
-    const [grandchildrenLoading, setGrandchildrenLoading] = useState(false);
-
-    const currentChildren = selectedRootId ? (childCategories[selectedRootId] ?? undefined) : undefined;
-    const hasChildren = currentChildren && currentChildren.length > 0;
-
-    // Grandchildren: stored in childCategories keyed by the selected child id
-    const currentGrandchildren = selectedChildId ? (childCategories[selectedChildId] ?? undefined) : undefined;
-    const hasGrandchildren = currentGrandchildren && currentGrandchildren.length > 0;
 
     const form = useForm({
         resolver: zodResolver(editProductSchema),
@@ -218,63 +201,12 @@ export default function EditProductPage() {
             } else {
                 setPickedCategory(null);
             }
-            setSelectedRootId('');
-            setSelectedChildId('');
-            setSelectedGrandchildId('');
             setSelectedFieldDefId('');
         }
     }, [selectedProduct, form]);
 
-    // ─── Category helpers ──────────────────────────────────────────────────────
-
-    const handleRootChange = async (rootId) => {
-        setSelectedRootId(rootId);
-        setSelectedChildId('');
-        setSelectedGrandchildId('');
-        if (rootId && !childCategories[rootId]) {
-            setChildrenLoading(true);
-            await fetchChildCategories(parseInt(rootId));
-            setChildrenLoading(false);
-        }
-        const label = roots.find(r => r.id === parseInt(rootId))?.title;
-        setPickedCategory(rootId ? { id: parseInt(rootId), title: label } : null);
-    };
-
-    const handleChildChange = async (childId) => {
-        setSelectedChildId(childId);
-        setSelectedGrandchildId('');
-        if (childId) {
-            const label = currentChildren?.find(c => c.id === parseInt(childId))?.title;
-            setPickedCategory({ id: parseInt(childId), title: label });
-            // Fetch grandchildren if not already cached
-            if (!childCategories[childId]) {
-                setGrandchildrenLoading(true);
-                await fetchChildCategories(parseInt(childId));
-                setGrandchildrenLoading(false);
-            }
-        } else {
-            const label = roots.find(r => r.id === parseInt(selectedRootId))?.title;
-            setPickedCategory(selectedRootId ? { id: parseInt(selectedRootId), title: label } : null);
-        }
-    };
-
-    const handleGrandchildChange = (grandchildId) => {
-        setSelectedGrandchildId(grandchildId);
-        if (grandchildId) {
-            const label = currentGrandchildren?.find(g => g.id === parseInt(grandchildId))?.title;
-            setPickedCategory({ id: parseInt(grandchildId), title: label });
-        } else {
-            // Revert to child selection
-            const label = currentChildren?.find(c => c.id === parseInt(selectedChildId))?.title;
-            setPickedCategory(selectedChildId ? { id: parseInt(selectedChildId), title: label } : null);
-        }
-    };
-
     const handleClearCategory = () => {
         setPickedCategory(null);
-        setSelectedRootId('');
-        setSelectedChildId('');
-        setSelectedGrandchildId('');
     };
 
     // ─── Upload Handlers ───────────────────────────────────────────────────────
@@ -888,80 +820,12 @@ export default function EditProductPage() {
                             <p className="text-sm text-muted-foreground">{t('products.detail.noCategories')}</p>
                         )}
 
-                        {/* Cascading root → child → grandchild selects */}
-                        <div className="flex flex-col gap-2">
-                            <Select
-                                dir={i18n.dir()}
-                                value={selectedRootId}
-                                onValueChange={handleRootChange}
-                                disabled={actionLoading || roots.length === 0}
-                            >
-                                <SelectTrigger data-testid="edit-product-category-root-select">
-                                    <SelectValue placeholder={t('products.detail.selectCategory')} />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {roots.map((cat) => (
-                                        <SelectItem key={cat.id} value={cat.id.toString()}>
-                                            {cat.title}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-
-                            {selectedRootId && (
-                                childrenLoading ? (
-                                    <div className="flex items-center gap-1.5 text-sm text-muted-foreground px-2 py-2">
-                                        <LoadingSpinner className="h-4 w-4 text-primary-foreground" />
-                                        <span>{t('common.loading')}</span>
-                                    </div>
-                                ) : hasChildren ? (
-                                    <Select
-                                        dir={i18n.dir()}
-                                        value={selectedChildId}
-                                        onValueChange={handleChildChange}
-                                        disabled={actionLoading || !currentChildren?.length}
-                                    >
-                                        <SelectTrigger data-testid="edit-product-category-child-select">
-                                            <SelectValue placeholder={t('products.detail.selectChildCategory', 'Subcategory (optional)')} />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            {currentChildren.map((child) => (
-                                                <SelectItem key={child.id} value={child.id.toString()}>
-                                                    {child.title}
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
-                                ) : null
-                            )}
-
-                            {selectedChildId && (
-                                grandchildrenLoading ? (
-                                    <div className="flex items-center gap-1.5 text-sm text-muted-foreground px-2 py-2">
-                                        <LoadingSpinner className="h-4 w-4 text-primary-foreground" />
-                                        <span>{t('common.loading')}</span>
-                                    </div>
-                                ) : hasGrandchildren ? (
-                                    <Select
-                                        dir={i18n.dir()}
-                                        value={selectedGrandchildId}
-                                        onValueChange={handleGrandchildChange}
-                                        disabled={actionLoading || !currentGrandchildren?.length}
-                                    >
-                                        <SelectTrigger data-testid="edit-product-category-grandchild-select">
-                                            <SelectValue placeholder={t('products.detail.selectGrandchildCategory', 'Sub-subcategory (optional)')} />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            {currentGrandchildren.map((gc) => (
-                                                <SelectItem key={gc.id} value={gc.id.toString()}>
-                                                    {gc.title}
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
-                                ) : null
-                            )}
-                        </div>
+                        <CategoryPicker
+                            value={pickedCategory}
+                            onChange={setPickedCategory}
+                            testId="edit-product-category"
+                            disabled={actionLoading}
+                        />
                     </div>
 
                     {/* ── Section: Required Fields ── */}

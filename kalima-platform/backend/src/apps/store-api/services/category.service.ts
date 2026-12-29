@@ -8,8 +8,6 @@ import { BadRequestError, NotFoundError } from "../../../libs/errors";
 // CONSTANTS
 // ============================================
 
-const MAX_NESTING_DEPTH = 1000;
-
 const SUB_CATEGORIES_SELECT = {
   id: true,
   title: true,
@@ -64,20 +62,13 @@ class CategoryService {
   // ============================================
 
   async createCategory(dto: CreateCategoryDto): Promise<categories> {
-    // If parent_id is provided, validate it exists and check depth
+    // If parent_id is provided, validate it exists
     if (dto.parent_id) {
       const parent = await this.db.categories.findUnique({
         where: { id: dto.parent_id },
       });
       if (!parent) {
         throw new NotFoundError("Parent category not found");
-      }
-
-      const depth = await this.getCategoryDepth(dto.parent_id);
-      if (depth >= MAX_NESTING_DEPTH) {
-        throw new BadRequestError(
-          `Maximum nesting depth of ${MAX_NESTING_DEPTH} reached. Cannot create a child under this category.`,
-        );
       }
     }
 
@@ -96,8 +87,17 @@ class CategoryService {
   // READ — ALL (with tree structure)
   // ============================================
 
+  // Flat rows avoid a fixed join depth and keep the response linear in size.
+  async getHierarchy(activeOnly: boolean) {
+    return this.db.categories.findMany({
+      where: activeOnly ? { active: true } : {},
+      select: { id: true, title: true, parent_id: true },
+      orderBy: [{ created_at: "desc" }, { id: "desc" }],
+    });
+  }
+
   /**
-   * Returns all root categories with nested children (up to 3 levels).
+   * Returns a page of categories with a two-generation preview.
    * If active filter is provided, only returns matching categories.
    */
   async getAllCategories(filters?: {
@@ -119,9 +119,6 @@ class CategoryService {
     if (filters?.active !== undefined) {
       where.active = filters.active;
     }
-
-    // Get root categories (no parent) with 3 levels of nesting
-    // where.parent_id = null;
 
     const [data, total] = await Promise.all([
       this.db.categories.findMany({
@@ -248,7 +245,7 @@ class CategoryService {
       throw new NotFoundError("Category not found");
     }
 
-    // If changing parent, validate depth
+    // If changing parent, prevent cycles
     if (dto.parent_id !== undefined) {
       if (dto.parent_id === id) {
         throw new BadRequestError("A category cannot be its own parent");
@@ -267,15 +264,6 @@ class CategoryService {
         if (isDescendant) {
           throw new BadRequestError(
             "Cannot move a category under one of its own descendants",
-          );
-        }
-
-        // Check depth: depth of new parent + depth of this subtree
-        const parentDepth = await this.getCategoryDepth(dto.parent_id);
-        const subtreeDepth = await this.getSubtreeDepth(id);
-        if (parentDepth + subtreeDepth > MAX_NESTING_DEPTH) {
-          throw new BadRequestError(
-            `Moving this category would exceed the maximum nesting depth of ${MAX_NESTING_DEPTH}`,
           );
         }
       }
@@ -354,44 +342,6 @@ class CategoryService {
   // ============================================
 
   /**
-   * Returns the depth level of a category (1 = root, 2 = child, 3 = grandchild).
-   */
-  private async getCategoryDepth(categoryId: number): Promise<number> {
-    let depth = 1;
-    let currentId: number | null = categoryId;
-
-    while (currentId) {
-      const cat = await this.db.categories.findUnique({
-        where: { id: currentId },
-        select: { parent_id: true },
-      });
-      if (!cat || !cat.parent_id) break;
-      depth++;
-      currentId = cat.parent_id;
-    }
-
-    return depth;
-  }
-
-  /**
-   * Returns the max depth of the subtree rooted at categoryId (1 = leaf).
-   */
-  private async getSubtreeDepth(categoryId: number): Promise<number> {
-    const children = await this.db.categories.findMany({
-      where: { parent_id: categoryId },
-      select: { id: true },
-    });
-
-    if (children.length === 0) return 1;
-
-    const childDepths = await Promise.all(
-      children.map((c) => this.getSubtreeDepth(c.id)),
-    );
-
-    return 1 + Math.max(...childDepths);
-  }
-
-  /**
    * Checks if `possibleDescendantId` is a descendant of `ancestorId`.
    */
   private async isDescendantOf(
@@ -400,7 +350,10 @@ class CategoryService {
   ): Promise<boolean> {
     let currentId: number | null = possibleDescendantId;
 
+    const visited = new Set<number>();
     while (currentId) {
+      if (visited.has(currentId)) throw new BadRequestError("Circular category hierarchy");
+      visited.add(currentId);
       const cat = await this.db.categories.findUnique({
         where: { id: currentId },
         select: { parent_id: true },

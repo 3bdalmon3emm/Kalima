@@ -7,11 +7,16 @@ export default function useCategoryTree({
   const [expandedIds, setExpandedIds] = useState(new Set());
   const [loadingChildren, setLoadingChildren] = useState(new Set());
 
-  // Reset expanded nodes if the global filter changes
+  // A root refresh invalidates the cached expanded branches.
+  const emptyCache = Object.keys(childrenMap).length === 0;
   useEffect(() => {
     setExpandedIds(new Set());
     setLoadingChildren(new Set());
   }, [statusFilter]);
+
+  useEffect(() => {
+    if (emptyCache) setExpandedIds(new Set());
+  }, [emptyCache]);
 
   const handleToggleExpand = useCallback(
     async (id) => {

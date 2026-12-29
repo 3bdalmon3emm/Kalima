@@ -34,7 +34,7 @@ function CategoryItem({ category, selectedId, onSelect, depth = 0 }) {
             ? "bg-primary text-primary-foreground"
             : "text-foreground hover:bg-muted",
         )}
-        style={{ paddingInlineStart: `${depth * 12 + 12}px` }}
+        style={{ paddingInlineStart: `min(${depth * 12 + 12}px, 45%)` }}
         data-testid={`market-category-${category.id}-button`}
       >
         {hasChildren && (

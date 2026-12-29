@@ -660,8 +660,7 @@
       "confirmRemoveSampleDescription": "Are you sure you want to remove this sample file? This action cannot be undone and will permanently delete sample from this product.",
       "uploading": "Uploading...",
       "processing": "Processing...",
-      "selectChildCategory": "Select secondary category",
-      "selectGrandchildCategory": "Select tertiary category"
+      "selectChildCategory": "Select secondary category"
     },
     "reviews": {
       "title": "Reviews",
@@ -985,8 +984,7 @@
       "parentCategory": "Parent Category (Optional)",
       "selectParentCategory": "Select Parent...",
       "rootLevel": "Root Level",
-      "isArchived": "Archived",
-      "depthWarning": "Maximum category depth is 3 levels."
+      "isArchived": "Archived"
     },
     "actions": {
       "edit": "Edit",

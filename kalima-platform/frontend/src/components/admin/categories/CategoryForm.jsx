@@ -71,6 +71,7 @@ export default function CategoryForm({
           disabled={allCategoriesDisabled}
         >
           <SelectTrigger
+            className="w-full max-w-full whitespace-normal data-[size=default]:h-auto min-h-9 text-start [&>[data-slot=select-value]]:line-clamp-none"
             id="category-parent"
             data-testid="category-parent-select"
           >
@@ -78,7 +79,7 @@ export default function CategoryForm({
               placeholder={t("categories.form.selectParentCategory")}
             />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="max-w-[min(90vw,26rem)]">
             <SelectItem value="none" className="text-muted-foreground italic">
               {t("categories.form.rootLevel")}
             </SelectItem>
