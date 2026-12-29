@@ -983,6 +983,8 @@
       "descriptionPlaceholder": "Optional description",
       "parentCategory": "Parent Category (Optional)",
       "selectParentCategory": "Select Parent...",
+      "searchParent": "Search by category or parent name...",
+      "noParentFound": "No category found",
       "rootLevel": "Root Level",
       "isArchived": "Archived"
     },

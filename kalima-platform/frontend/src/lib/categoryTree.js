@@ -9,17 +9,32 @@ export function buildCategoryTree(rows) {
   return roots;
 }
 
+/** Flat list in display order; `title` is the full path, `name` and `parents` are its parts. */
 export function categoryOptions(roots, excludeId) {
   const options = [];
-  const stack = roots.map(node => ({ node, path: "" })).reverse();
+  const stack = roots.map(node => ({ node, parents: [] })).reverse();
   while (stack.length) {
-    const { node, path } = stack.pop();
+    const { node, parents } = stack.pop();
     if (String(node.id) === String(excludeId)) continue;
-    const title = path ? `${path} / ${node.title}` : node.title;
-    options.push({ id: String(node.id), title });
+    const path = [...parents, node.title];
+    options.push({ id: String(node.id), title: path.join(" / "), name: node.title, parents });
     for (let i = node.sub_categories.length - 1; i >= 0; i--) {
-      stack.push({ node: node.sub_categories[i], path: title });
+      stack.push({ node: node.sub_categories[i], parents: path });
     }
   }
   return options;
 }
+
+export const getSubCategories = (category) =>
+  Array.isArray(category?.sub_categories) ? category.sub_categories : [];
+
+/** Path from the root to the category with this id, or [] when it is not in the tree. */
+export const findCategoryPath = (categories, id) => {
+  if (id === null || id === undefined || id === "") return [];
+  for (const category of categories) {
+    if (String(category.id) === String(id)) return [category];
+    const below = findCategoryPath(getSubCategories(category), id);
+    if (below.length > 0) return [category, ...below];
+  }
+  return [];
+};

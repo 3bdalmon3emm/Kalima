@@ -5,14 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import ParentCategoryPicker from "./ParentCategoryPicker";
 
 export default function CategoryForm({
   formData,
@@ -20,7 +14,7 @@ export default function CategoryForm({
   isEdit,
   parentOptions,
 }) {
-  const { t, i18n } = useTranslation("admin");
+  const { t } = useTranslation("admin");
   const { title, description, parentId, active } = formData;
   const { validParents, allCategoriesDisabled } = parentOptions;
 
@@ -64,33 +58,13 @@ export default function CategoryForm({
         <Label htmlFor="category-parent">
           {t("categories.form.parentCategory")}
         </Label>
-        <Select
-          dir={i18n.dir()}
+        <ParentCategoryPicker
+          id="category-parent"
           value={parentId}
-          onValueChange={(val) => onChange("parentId", val)}
+          onChange={(val) => onChange("parentId", val)}
+          options={validParents}
           disabled={allCategoriesDisabled}
-        >
-          <SelectTrigger
-            className="w-full max-w-full whitespace-normal data-[size=default]:h-auto min-h-9 text-start [&>[data-slot=select-value]]:line-clamp-none"
-            id="category-parent"
-            data-testid="category-parent-select"
-          >
-            <SelectValue
-              placeholder={t("categories.form.selectParentCategory")}
-            />
-          </SelectTrigger>
-          <SelectContent className="max-w-[min(90vw,26rem)]">
-            <SelectItem value="none" className="text-muted-foreground italic">
-              {t("categories.form.rootLevel")}
-            </SelectItem>
-            {validParents.map((parent) => (
-              <SelectItem key={parent.id} value={parent.id}>
-                {parent.title}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-       
+        />
       </div>
 
       {/* Active Toggle (Edit only) */}

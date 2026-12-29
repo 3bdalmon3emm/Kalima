@@ -22,7 +22,9 @@
     "allSubSections": "جميع الأقسام الفرعية"
   },
   "sidebar": {
-    "allCategories": "جميع الفئات"
+    "allCategories": "جميع الفئات",
+    "back": "رجوع",
+    "browse": "الفئات"
   },
   "loading": {
     "products": "جارٍ تحميل المنتجات..."

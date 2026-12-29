@@ -2,16 +2,26 @@ import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { LayoutGrid, ChevronRight, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { findCategoryPath } from "@/lib/categoryTree";
+import MobileCategoryPicker from "./MobileCategoryPicker";
 
 /**
  * Recursive Category Item Component
  */
-function CategoryItem({ category, selectedId, onSelect, depth = 0 }) {
+function CategoryItem({ category, selectedId, openIds, onSelect, depth = 0 }) {
   const hasChildren =
     category.sub_categories && category.sub_categories.length > 0;
   const isSelected = String(selectedId) === String(category.id);
-  const [isExpanded, setIsExpanded] = useState(isSelected || false);
+  const isOnPath = openIds.has(category.id);
+  const [isExpanded, setIsExpanded] = useState(isOnPath);
+
+  // Keep the chosen category visible when it is picked outside the tree.
+  const [wasOnPath, setWasOnPath] = useState(isOnPath);
+  if (isOnPath !== wasOnPath) {
+    setWasOnPath(isOnPath);
+    if (isOnPath) setIsExpanded(true);
+  }
 
   const handleToggle = (e) => {
     if (hasChildren) {
@@ -28,13 +38,14 @@ function CategoryItem({ category, selectedId, onSelect, depth = 0 }) {
     <div className="flex flex-col">
       <button
         onClick={handleSelect}
+        title={category.title ?? category.name}
         className={cn(
           "flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors text-start w-full group",
           isSelected
             ? "bg-primary text-primary-foreground"
             : "text-foreground hover:bg-muted",
         )}
-        style={{ paddingInlineStart: `min(${depth * 12 + 12}px, 45%)` }}
+        style={{ paddingInlineStart: `${Math.min(depth, 8) * 12 + 12}px` }}
         data-testid={`market-category-${category.id}-button`}
       >
         {hasChildren && (
@@ -62,6 +73,7 @@ function CategoryItem({ category, selectedId, onSelect, depth = 0 }) {
               key={child.id}
               category={child}
               selectedId={selectedId}
+              openIds={openIds}
               onSelect={onSelect}
               depth={depth + 1}
             />
@@ -87,6 +99,10 @@ export default function CategorySidebar({
   loading = false,
 }) {
   const { t } = useTranslation("market");
+  const openIds = useMemo(
+    () => new Set(findCategoryPath(categories, selectedId).map((cat) => cat.id)),
+    [categories, selectedId],
+  );
 
   return (
     <motion.aside
@@ -95,7 +111,17 @@ export default function CategorySidebar({
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="w-full md:w-64 shrink-0"
     >
-      <nav className="flex flex-col gap-1">
+      {!loading && (
+        <div className="md:hidden">
+          <MobileCategoryPicker
+            categories={categories}
+            selectedId={selectedId}
+            onSelect={onSelect}
+          />
+        </div>
+      )}
+
+      <nav className={cn("flex-col gap-1 md:flex", loading ? "flex" : "hidden")}>
         {/* All Categories */}
         <button
           onClick={() => onSelect(null)}
@@ -134,6 +160,7 @@ export default function CategorySidebar({
                 <CategoryItem
                   category={cat}
                   selectedId={selectedId}
+                  openIds={openIds}
                   onSelect={onSelect}
                   depth={0}
                 />

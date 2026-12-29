@@ -5,10 +5,11 @@ import CategorySidebar from "@/components/MarketPage/CategorySidebar";
 import ProductGrid from "@/components/MarketPage/ProductGrid";
 import { useProducts } from "@/hooks/useProducts";
 import { useCategories } from "@/hooks/useCategories";
-import { ShieldAlert } from "lucide-react";
+import { ChevronRight, ShieldAlert } from "lucide-react";
 import useAuth from "@/hooks/auth/useAuth";
 import useRole from "@/hooks/useRole";
 import { cn } from "@/lib/utils";
+import { findCategoryPath, getSubCategories } from "@/lib/categoryTree";
 
 export default function MarketPage() {
   const { t } = useTranslation(["market", "product"]);
@@ -34,35 +35,12 @@ export default function MarketPage() {
 
   const { categories, loading: categoriesLoading } = useCategories();
 
-  // Helper to find a category in the nested tree
-  const findCategoryById = (id, list) => {
-    for (const cat of list) {
-      if (String(cat.id) === String(id)) return cat;
-      if (cat.sub_categories?.length) {
-        const found = findCategoryById(id, cat.sub_categories);
-        if (found) return found;
-      }
-    }
-    return null;
-  };
-
-  const selectedCategoryObj = filters.category_id
-    ? findCategoryById(filters.category_id, categories)
-    : null;
-  const pillsContext = selectedCategoryObj || null;
-  const currentPills = pillsContext?.sub_categories || [];
+  const selectedPath = findCategoryPath(categories, filters.category_id);
+  const currentPills = getSubCategories(selectedPath.at(-1));
 
   const handleCategorySelect = (id) => {
     setCategory(id);
     // If it's a new root selection from sidebar, we should scroll or just let it update.
-  };
-
-  const handleBackNavigation = () => {
-    if (selectedCategoryObj && selectedCategoryObj.parent_id) {
-      setCategory(selectedCategoryObj.parent_id);
-    } else {
-      setCategory(null);
-    }
   };
 
   return (
@@ -97,25 +75,39 @@ export default function MarketPage() {
           <div className="flex-1 min-w-0">
             {/* Navigation Header / Pills */}
             <div className="flex flex-col gap-4 mb-6">
-              {/* Active Category Display & Back Button */}
-              {selectedCategoryObj && (
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              {/* Path to the chosen category; every step can be clicked */}
+              {selectedPath.length > 0 && (
+                <nav
+                  className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted-foreground"
+                  data-testid="market-category-path"
+                >
                   <button
-                    onClick={handleBackNavigation}
-                    className="hover:text-foreground transition-colors flex items-center gap-1"
+                    onClick={() => setCategory(null)}
+                    className="hover:text-foreground transition-colors"
                   >
-                    <span>{t("common.back", "رجوع")}</span>
+                    {t("sidebar.allCategories")}
                   </button>
-                  <span>/</span>
-                  <span className="font-semibold text-foreground">
-                    {selectedCategoryObj.title}
-                  </span>
-                </div>
+                  {selectedPath.map((category, i) => (
+                    <React.Fragment key={category.id}>
+                      <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+                      {i === selectedPath.length - 1 ? (
+                        <span className="font-semibold text-foreground">{category.title}</span>
+                      ) : (
+                        <button
+                          onClick={() => setCategory(category.id)}
+                          className="hover:text-foreground transition-colors"
+                        >
+                          {category.title}
+                        </button>
+                      )}
+                    </React.Fragment>
+                  ))}
+                </nav>
               )}
 
               {/* Subcategory Pills */}
               {currentPills.length > 0 && (
-                <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
+                <div className="hidden md:flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
                   {currentPills.map((child) => (
                     <button
                       key={child.id}

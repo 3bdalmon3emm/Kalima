@@ -22,7 +22,9 @@
     "allSubSections": "All SubSections"
   },
   "sidebar": {
-    "allCategories": "All Categories"
+    "allCategories": "All Categories",
+    "back": "Back",
+    "browse": "Categories"
   },
   "loading": {
     "products": "Loading products..."

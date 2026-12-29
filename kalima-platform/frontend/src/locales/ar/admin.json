@@ -983,6 +983,8 @@
       "descriptionPlaceholder": "وصف اختياري",
       "parentCategory": "الفئة الأب",
       "selectParentCategory": "اختر الفئة الأب...",
+      "searchParent": "ابحث باسم الفئة أو اسم فئة أعلى منها...",
+      "noParentFound": "لا توجد فئة بهذا الاسم",
       "rootLevel": "تصنيف رئيسي",
       "isArchived": "مؤرشف"
     },
