@@ -28,7 +28,11 @@ export default function CategoryPicker({ value, onChange, disabled, testId }) {
         key={path[index - 1]?.id ?? "root"}
         dir={i18n.dir()}
         value={String(path[index]?.id ?? "")}
-        onValueChange={id => onChange(choices.find(node => String(node.id) === id))}
+        // The select reports an empty value while its options load; that is not a choice.
+        onValueChange={id => {
+          const picked = choices.find(node => String(node.id) === id);
+          if (picked) onChange(picked);
+        }}
         disabled={disabled || loading || !choices.length}
       >
         <SelectTrigger className="w-full" data-testid={`${testId}-${level}-select`}>
