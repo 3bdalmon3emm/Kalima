@@ -26,7 +26,8 @@ export default function CartItemsTable({
   updateCartItemRequiredFieldsImage,
   setCartItemCover,
   designItems,
-  coverFee
+  coverFee,
+  onPickingDesignChange
 }) {
   const { t } = useTranslation('cart');
 
@@ -119,6 +120,7 @@ export default function CartItemsTable({
             setCartItemCover={setCartItemCover}
             designItems={designItems}
             coverFee={coverFee}
+            onPickingDesignChange={onPickingDesignChange}
             onOpenChange={handleOpenChange}
           />
         ))}

@@ -19,6 +19,7 @@ export default function CartItem({
     setCartItemCover,
     designItems,
     coverFee,
+    onPickingDesignChange,
     onOpenChange
 }) {
     const { t, i18n } = useTranslation('cart');
@@ -146,6 +147,7 @@ export default function CartItem({
                 fee={coverFee}
                 baseURL={baseURL}
                 onChange={setCartItemCover}
+                onPickingChange={onPickingDesignChange}
             />
 
             {/* Required Fields Section */}
