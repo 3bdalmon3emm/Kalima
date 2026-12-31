@@ -99,7 +99,7 @@ export default function StoreStatsCards({ startDate = null, endDate = null }) {
                         <stat.icon className={`h-4 w-4 shrink-0 ${stat.color} ${i18n.dir() === 'rtl' ? 'scale-x-[-1]' : ''}`} />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-lg sm:text-xl lg:text-2xl font-bold truncate" title={stat.value}>
+                        <div className="text-lg sm:text-xl font-bold break-words" title={stat.value}>
                             {stat.value}
                         </div>
                         {stat.note && <p className="mt-1 text-xs text-muted-foreground">{stat.note}</p>}
