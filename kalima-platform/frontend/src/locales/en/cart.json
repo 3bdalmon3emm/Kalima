@@ -156,7 +156,7 @@
     "ownFee": "+{{fee}} EGP per copy",
     "orderDesign": "A design from this order",
     "addDesignFirst": "Want us to design the cover? Add a design product to the cart first.",
-    "whichDesign": "Which design?",
+    "whichDesign": "Choose the design",
     "designNumber": "Design {{number}}",
     "applied": "Used on this booklet: {{design}}",
     "chooseDesignFirst": "Choose which design goes on the booklet first",
