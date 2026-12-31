@@ -349,6 +349,8 @@
       "download": "تحميل التصميم",
       "removeFile": "مسح الملف",
       "uploaded": "تم رفع التصميم",
+      "timelineNumber": "تم رفع تصميم {{number}}",
+      "timelineOwn": "تم رفع غلاف من تصميم العميل",
       "tooLarge": "الملف أكبر من {{size}} ميجا",
       "status": {
         "all": "كل التصاميم",

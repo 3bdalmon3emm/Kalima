@@ -349,6 +349,8 @@
       "download": "Download design",
       "removeFile": "Remove file",
       "uploaded": "Design uploaded",
+      "timelineNumber": "Design {{number}} uploaded",
+      "timelineOwn": "Cover from the customer's own design uploaded",
       "tooLarge": "The file is larger than {{size}} MB",
       "status": {
         "all": "All designs",
